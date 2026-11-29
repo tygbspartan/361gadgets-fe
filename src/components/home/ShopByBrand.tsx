@@ -15,7 +15,7 @@ export function BrandTile({ brand }: { brand: HomeBrand }) {
     <Link
       href={`${ROUTES.BRAND}/${brand.slug}`}
       data-cursor={`Shop ${brand.name}`}
-      className="surface-card hover-lift group flex aspect-3/2 w-full flex-col items-center justify-center gap-3 rounded-2xl p-4 lg:p-5"
+      className={`surface-card hover-lift group flex aspect-3/2 w-full flex-col items-center justify-center gap-3 rounded-2xl p-4 lg:p-5 ${brand.logoUrl ? "brand-tile-logo" : ""}`}
     >
       {brand.logoUrl ? (
         <span className="relative block h-3/5 w-4/5">
@@ -29,7 +29,7 @@ export function BrandTile({ brand }: { brand: HomeBrand }) {
         </span>
       ) : null}
       <span
-        className={`font-montserrat text-[12px] font-semibold uppercase tracking-[0.08em] text-[#111111] lg:text-[13px] ${
+        className={`font-montserrat text-[12px] font-semibold uppercase tracking-[0.08em] text-ink lg:text-[13px] ${
           brand.logoUrl ? "sr-only" : ""
         }`}
       >
@@ -61,7 +61,7 @@ export default function ShopByBrand({ brands: all }: { brands: HomeBrand[] }) {
       <div className="mt-6 text-center">
         <Link
           href={ROUTES.BRANDS}
-          className="font-montserrat text-[12px] font-semibold uppercase tracking-[0.12em] text-[#111111] underline-offset-4 hover:underline lg:text-[13px]"
+          className="font-montserrat text-[12px] font-semibold uppercase tracking-[0.12em] text-ink underline-offset-4 hover:underline lg:text-[13px]"
         >
           View all brands
         </Link>

@@ -43,20 +43,20 @@ export default function ProductReviewsList({ reviews }: Props) {
                       icon="hugeicons:user-ai"
                       width={24}
                       height={24}
-                      className="text-[#747373] shrink-0"
+                      className="text-ink-3 shrink-0"
                     />
-                    <span className="font-montserrat font-semibold text-[14px] lg:text-base leading-none text-black">
+                    <span className="font-montserrat font-semibold text-[14px] lg:text-base leading-none text-ink">
                       {displayName}
                     </span>
                     {review.isVerifiedPurchase && (
-                      <span className="flex items-center gap-1 rounded-full border border-[#9CA3AF] bg-[#F3F4F6] px-2.5 py-0.5">
-                        <Icon icon="material-symbols:verified-outline" className="shrink-0 text-black w-4.5 h-4.5 lg:w-5 lg:h-5" />
-                        <span className="font-inter font-medium text-[12px] lg:text-[14px] leading-5.5 text-[#374151]">
+                      <span className="flex items-center gap-1 rounded-full border border-line-2 bg-surface-2 px-2.5 py-0.5">
+                        <Icon icon="material-symbols:verified-outline" className="shrink-0 text-ink w-4.5 h-4.5 lg:w-5 lg:h-5" />
+                        <span className="font-inter font-medium text-[12px] lg:text-[14px] leading-5.5 text-ink">
                           Verified Buyer
                         </span>
                       </span>
                     )}
-                    <span className="font-montserrat font-normal text-[12px] lg:text-sm leading-none text-[#747373]">
+                    <span className="font-montserrat font-normal text-[12px] lg:text-sm leading-none text-ink-3">
                       {timeAgo(review.createdAt)}
                     </span>
                     {/* Rating — right on desktop */}
@@ -68,7 +68,7 @@ export default function ProductReviewsList({ reviews }: Props) {
                   <div className="lg:hidden mt-0.75">
                     <StarDisplay rating={review.rating} size={20} />
                   </div>
-                  <p className="mt-1.25 font-inter font-normal text-[14px] lg:text-base leading-6 tracking-[0.02em] text-justify text-[#4B4B4B]">
+                  <p className="mt-1.25 font-inter font-normal text-[14px] lg:text-base leading-6 tracking-[0.02em] text-justify text-ink-2">
                     {review.comment}
                   </p>
 
@@ -76,20 +76,20 @@ export default function ProductReviewsList({ reviews }: Props) {
                   {review.followupReview && (
                     <div className="flex flex-col gap-2.5 mt-3.75">
                       <div className="flex items-center gap-2.5">
-                        <span className="font-inter font-semibold text-[16px] leading-6 tracking-[0.02em] text-black">
+                        <span className="font-inter font-semibold text-[16px] leading-6 tracking-[0.02em] text-ink">
                           Follow up
                         </span>
-                        <span className="font-montserrat font-normal text-[14px] leading-none text-[#454545]">
+                        <span className="font-montserrat font-normal text-[14px] leading-none text-ink-2">
                           {timeAgo(review.followupReview.createdAt)}
                         </span>
                       </div>
-                      <p className="font-inter font-normal text-[16px] leading-6 tracking-[0.02em] text-justify text-[#4B4B4B]">
+                      <p className="font-inter font-normal text-[16px] leading-6 tracking-[0.02em] text-justify text-ink-2">
                         {review.followupReview.comment}
                       </p>
                     </div>
                   )}
                 </div>
-                <hr className="mt-3.75 border-[#AFAFAF]" />
+                <hr className="mt-3.75 border-line-2" />
               </div>
             );
           })}

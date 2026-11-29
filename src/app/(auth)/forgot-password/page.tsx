@@ -8,8 +8,8 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 
 const INPUT =
-  "w-full h-11 border border-[#C9C9C9] rounded-[5px] px-3 bg-white font-inter font-normal text-sm text-black placeholder:text-[#9CA3AF] outline-none focus:border-primary transition-colors";
-const LABEL = "font-montserrat font-normal text-[14px] leading-tight text-black";
+  "w-full h-11 border border-line-2 rounded-[5px] px-3 bg-surface font-inter font-normal text-sm text-ink placeholder:text-ink-4 outline-none focus:border-primary transition-colors";
+const LABEL = "font-montserrat font-normal text-[14px] leading-tight text-ink";
 
 export default function ForgotPasswordPage() {
   const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
@@ -30,17 +30,17 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="w-108.25 bg-white rounded-[5px] border-[0.5px] border-[#EDE9E9] shadow-[0px_2px_2px_0px_#0000001A] px-10 py-8.75 flex flex-col">
+    <div className="w-108.25 bg-surface rounded-[5px] border-[0.5px] border-line shadow-[0px_2px_2px_0px_#0000001A] px-10 py-8.75 flex flex-col">
       {success ? (
         /* ── Success state ── */
         <>
-          <h1 className="font-montserrat font-semibold text-[28px] leading-[1.3] tracking-[-0.01em] text-center text-black">
+          <h1 className="font-montserrat font-semibold text-[28px] leading-[1.3] tracking-[-0.01em] text-center text-ink">
             Check Your Email
           </h1>
           <div className="mt-7.5 flex flex-col items-center gap-4 text-center">
             <Icon icon="mdi:check-circle-outline" width={52} height={52} className="text-green-500" />
-            <p className="font-inter font-normal text-[16px] leading-tight text-[#000000B2]">
-              If an account exists for <strong className="text-black">{email}</strong>, a reset link has been sent. Please check your inbox and spam folder.
+            <p className="font-inter font-normal text-[16px] leading-tight text-ink-2">
+              If an account exists for <strong className="text-ink">{email}</strong>, a reset link has been sent. Please check your inbox and spam folder.
             </p>
           </div>
           <Link
@@ -54,12 +54,12 @@ export default function ForgotPasswordPage() {
         /* ── Form state ── */
         <>
           {/* Title */}
-          <h1 className="font-montserrat font-semibold text-[28px] leading-[1.3] tracking-[-0.01em] text-center text-black">
+          <h1 className="font-montserrat font-semibold text-[28px] leading-[1.3] tracking-[-0.01em] text-center text-ink">
             Forgot Password?
           </h1>
 
           {/* Description — 30px below title */}
-          <p className="mt-7.5 font-inter font-normal text-[16px] leading-tight text-justify text-[#000000B2]">
+          <p className="mt-7.5 font-inter font-normal text-[16px] leading-tight text-justify text-ink-2">
             Don&apos;t worry! It happens. Please enter the email associated with your account.
           </p>
 
@@ -96,7 +96,7 @@ export default function ForgotPasswordPage() {
             </button>
 
             {/* Remember your password — 30px below button */}
-            <p className="mt-7.5 font-montserrat font-normal text-[14px] leading-tight text-center text-[#000000B2]">
+            <p className="mt-7.5 font-montserrat font-normal text-[14px] leading-tight text-center text-ink-2">
               Remember your password?{" "}
               <Link
                 href={ROUTES.LOGIN}

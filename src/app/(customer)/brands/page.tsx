@@ -49,13 +49,13 @@ export default async function BrandsPage() {
 
       <div className="flex justify-center">
         <div className="w-fit">
-          <h1 className="text-center font-montserrat text-[22px] font-semibold leading-tight text-black lg:text-[28px]">
+          <h1 className="text-center font-montserrat text-[22px] font-semibold leading-tight text-ink lg:text-[28px]">
             Shop by Brand
           </h1>
           <div className="heading-rule -mx-5 mt-2" />
         </div>
       </div>
-      <p className="mx-auto mt-4 max-w-2xl text-center font-inter text-[14px] leading-6 text-[#555555] lg:text-[15px]">
+      <p className="mx-auto mt-4 max-w-2xl text-center font-inter text-[14px] leading-6 text-ink-2 lg:text-[15px]">
         Every brand we carry, all genuine. Pick a brand to see its products available in Nepal, with
         cash on delivery and delivery to every district.
       </p>

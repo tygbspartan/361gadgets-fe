@@ -67,10 +67,10 @@ export default function ProfileOrdersPage() {
 
   const STATUS_STYLES: Record<string, { cls: string; label: string }> = {
     pending:    { cls: "bg-[#FFFBEB] border-[#FBBF24] text-[#FBBF24]",   label: "Pending" },
-    confirmed:  { cls: "bg-[#ECFDF5] border-[#34D399] text-[#34D399]",   label: "Confirmed" },
+    confirmed:  { cls: "bg-success-soft border-[#34D399] text-[#34D399]",   label: "Confirmed" },
     processing: { cls: "bg-[#EEF2FF] border-[#818CF8] text-[#818CF8]",   label: "Processing" },
     shipped:    { cls: "bg-[#E27A301A] border-[#E27A30] text-[#E27A30]", label: "Shipped" },
-    delivered:  { cls: "bg-[#ECFDF5] border-[#0B6343] text-[#0B6343]",   label: "Delivered" },
+    delivered:  { cls: "bg-success-soft border-[#0B6343] text-[#0B6343]",   label: "Delivered" },
     cancelled:  { cls: "bg-[#FEF2F2] border-[#F87171] text-[#F87171]",   label: "Cancelled" },
   };
 
@@ -78,7 +78,7 @@ export default function ProfileOrdersPage() {
     <div className="flex flex-col gap-5">
       {/* Title — centered on mobile */}
       <div className="w-fit mx-auto lg:mx-0 text-center">
-        <h1 className="font-montserrat font-medium text-[18px] lg:text-[24px] leading-none text-black">
+        <h1 className="font-montserrat font-medium text-[18px] lg:text-[24px] leading-none text-ink">
           My Orders
         </h1>
         <div className="heading-rule -mx-4 mt-1.5" />
@@ -113,18 +113,18 @@ export default function ProfileOrdersPage() {
               return (
                 <div
                   key={order.id}
-                  className="border border-[#E2E4E5] rounded-lg px-5 lg:px-8 py-5 flex flex-col gap-3.75"
+                  className="border border-line rounded-lg px-5 lg:px-8 py-5 flex flex-col gap-3.75"
                 >
                   {/* Card Header — order number (+ status on desktop) + date */}
                   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="break-all font-montserrat font-semibold text-[18px] lg:text-[20px] leading-7 text-black">
+                      <span className="break-all font-montserrat font-semibold text-[18px] lg:text-[20px] leading-7 text-ink">
                         {order.orderNumber}
                       </span>
                       {/* Status — right of order number on desktop */}
                       <span className="hidden lg:inline-flex">{statusBadge}</span>
                     </div>
-                    <span className="font-montserrat font-normal text-[12px] lg:text-[16px] leading-4 lg:leading-none text-[#454545]">
+                    <span className="font-montserrat font-normal text-[12px] lg:text-[16px] leading-4 lg:leading-none text-ink-2">
                       {formatDate(order.createdAt)}
                     </span>
                   </div>
@@ -143,7 +143,7 @@ export default function ProfileOrdersPage() {
                           <div className="flex items-start gap-5 py-2.5 lg:py-4">
                             {/* Image + bubble */}
                             <div className="relative shrink-0 w-17.5 h-17.5 lg:w-18.75 lg:h-18.75">
-                              <Link href={item.product?.slug ? `${ROUTES.PRODUCT}/${item.product.slug}` : "#"} className="block w-full h-full overflow-hidden bg-[#F8F8F8] border border-[#C9C9C9]">
+                              <Link href={item.product?.slug ? `${ROUTES.PRODUCT}/${item.product.slug}` : "#"} className="block w-full h-full overflow-hidden bg-photo border border-line-2">
                                 {item.productImage ? (
                                   <Image
                                     src={item.productImage}
@@ -170,11 +170,11 @@ export default function ProfileOrdersPage() {
                                 </p>
                               </Link>
                               {item.product?.brand && (
-                                <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-[#4B4B4B]">
+                                <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-ink-2">
                                   {item.product.brand.name}
                                 </p>
                               )}
-                              <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-[#4B4B4B]">
+                              <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-ink-2">
                                 Rs. {price.toLocaleString("en-NP")} × {item.quantity}
                               </p>
                             </div>
@@ -184,26 +184,26 @@ export default function ProfileOrdersPage() {
                               {reviewedProductIds.has(item.productId) ? (
                                 <Link
                                   href={item.product?.slug ? `${ROUTES.PRODUCT}/${item.product.slug}` : "#"}
-                                  className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none underline text-[#4B4B4B] hover:text-primary transition-colors"
+                                  className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none underline text-ink-2 hover:text-primary transition-colors"
                                 >
                                   View review
                                 </Link>
                               ) : (
                                 <Link
                                   href={item.product?.slug ? `${ROUTES.PRODUCT}/${item.product.slug}#write-review` : "#"}
-                                  className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none underline text-[#4B4B4B] hover:text-primary transition-colors"
+                                  className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none underline text-ink-2 hover:text-primary transition-colors"
                                 >
                                   Leave a review
                                 </Link>
                               )}
-                              <span className="font-montserrat font-semibold text-[12px] lg:text-[16px] leading-none text-black">
+                              <span className="font-montserrat font-semibold text-[12px] lg:text-[16px] leading-none text-ink">
                                 Rs. {itemTotal.toLocaleString("en-NP")}
                               </span>
                             </div>
                           </div>
 
                           {/* Divider after every item */}
-                          <div className="border-t border-[#B9B7B7]" />
+                          <div className="border-t border-line-2" />
                         </div>
                       );
                     })}
@@ -215,15 +215,15 @@ export default function ProfileOrdersPage() {
                       onClick={() => handleReorder(order)}
                       disabled={isReordering}
                       data-cursor-disabled="Adding to cart…"
-                      className="flex items-center justify-center border border-black bg-white text-black font-inter font-medium text-[10px] lg:text-base leading-none lg:leading-6 uppercase rounded-[3px] h-6 lg:h-auto px-3.25 lg:px-3.75 py-0 lg:py-1.5 hover:bg-gray-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="flex items-center justify-center border border-ink bg-surface text-ink font-inter font-medium text-[10px] lg:text-base leading-none lg:leading-6 uppercase rounded-[3px] h-6 lg:h-auto px-3.25 lg:px-3.75 py-0 lg:py-1.5 hover:bg-gray-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {isReordering ? "Adding…" : "Reorder"}
                     </button>
                     <div className="flex items-center gap-2">
-                      <span className="font-inter font-normal text-[14px] lg:text-[16px] leading-none text-[#4B4B4B]">
+                      <span className="font-inter font-normal text-[14px] lg:text-[16px] leading-none text-ink-2">
                         Total:
                       </span>
-                      <span className="font-inter font-semibold text-[16px] lg:text-[20px] leading-none text-black">
+                      <span className="font-inter font-semibold text-[16px] lg:text-[20px] leading-none text-ink">
                         Rs. {total.toLocaleString("en-NP")}
                       </span>
                     </div>

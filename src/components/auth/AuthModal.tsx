@@ -17,10 +17,10 @@ import { isPrivileged } from "@/constants/roles";
 type Tab = "signin" | "register";
 
 const INPUT =
-  "w-full h-11 border border-[#C9C9C9] rounded-[5px] px-3 bg-white font-inter font-normal text-sm text-black placeholder:text-[#9CA3AF] outline-none focus:border-primary transition-colors";
+  "w-full h-11 border border-line-2 rounded-[5px] px-3 bg-surface font-inter font-normal text-sm text-ink placeholder:text-ink-4 outline-none focus:border-primary transition-colors";
 
 const LABEL =
-  "font-montserrat font-normal text-[14px] leading-tight text-black";
+  "font-montserrat font-normal text-[14px] leading-tight text-ink";
 
 function GoogleG() {
   return (
@@ -58,7 +58,7 @@ function PasswordInput({
       <button
         type="button"
         onClick={() => setShow((s) => !s)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-foreground transition-colors"
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-4 hover:text-foreground transition-colors"
       >
         <Icon icon={show ? "mdi:eye-off-outline" : "mdi:eye-outline"} width={18} height={18} />
       </button>
@@ -78,14 +78,14 @@ function Field({ label, children }: { label: React.ReactNode; children: React.Re
 function OtherOptions({ onGoogle }: { onGoogle: () => void }) {
   return (
     <>
-      <p className="mt-7.5 font-montserrat font-normal text-[14px] leading-tight text-center text-[#000000B2]">
+      <p className="mt-7.5 font-montserrat font-normal text-[14px] leading-tight text-center text-ink-2">
         Other sign in options
       </p>
       <div className="mt-3.75 flex justify-center">
         <button
           type="button"
           onClick={onGoogle}
-          className="w-12.5 h-12.5 rounded-full border border-[#E5E5E5] bg-white flex items-center justify-center hover:bg-gray-50 shadow-sm transition-colors"
+          className="w-12.5 h-12.5 rounded-full border border-line bg-surface flex items-center justify-center hover:bg-gray-50 shadow-sm transition-colors"
         >
           <GoogleG />
         </button>
@@ -173,14 +173,14 @@ export default function AuthModal({ defaultTab = "signin" }: { defaultTab?: Tab 
   };
 
   return (
-    <div className="w-108.25 bg-white rounded-[5px] border-[0.5px] border-[#EDE9E9] shadow-[0px_2px_2px_0px_#0000001A] px-10 py-8.75">
+    <div className="w-108.25 bg-surface rounded-[5px] border-[0.5px] border-line shadow-[0px_2px_2px_0px_#0000001A] px-10 py-8.75">
       {/* Title */}
-      <h1 className="font-montserrat font-semibold text-[28px] leading-[1.3] tracking-[-0.01em] text-center text-black mb-7.5">
+      <h1 className="font-montserrat font-semibold text-[28px] leading-[1.3] tracking-[-0.01em] text-center text-ink mb-7.5">
         {tab === "signin" ? "Welcome Back!" : "Create an Account"}
       </h1>
 
       {/* Toggle */}
-      <div className="flex bg-black/5 border border-black/10 rounded-[10px] p-1">
+      <div className="flex bg-ink/5 border border-ink/10 rounded-[10px] p-1">
         {(["signin", "register"] as const).map((t) => (
           <button
             key={t}
@@ -189,7 +189,7 @@ export default function AuthModal({ defaultTab = "signin" }: { defaultTab?: Tab 
             className={`flex-1 py-2 font-montserrat font-medium text-[14px] leading-tight rounded-[9px] transition-all ${
               tab === t
                 ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-[#9a9aa4] hover:text-foreground"
+                : "text-ink-3 hover:text-foreground"
             }`}
           >
             {t === "signin" ? "Sign in" : "Register"}
@@ -232,7 +232,7 @@ export default function AuthModal({ defaultTab = "signin" }: { defaultTab?: Tab 
           {/* Forgot password — 10px below password input */}
           <Link
             href={ROUTES.FORGOT_PASSWORD}
-            className="self-end mt-2.5 font-montserrat font-normal text-[14px] leading-tight text-black hover:text-primary transition-colors"
+            className="self-end mt-2.5 font-montserrat font-normal text-[14px] leading-tight text-ink hover:text-primary transition-colors"
           >
             Forgot password?
           </Link>
@@ -256,8 +256,8 @@ export default function AuthModal({ defaultTab = "signin" }: { defaultTab?: Tab 
         regSuccess ? (
           <div className="flex flex-col items-center gap-4 py-6 text-center mt-7.5">
             <Icon icon="mdi:check-circle-outline" width={48} height={48} className="text-green-500" />
-            <h2 className="font-montserrat font-semibold text-[18px] text-black">Registration Successful!</h2>
-            <p className="font-inter text-sm text-[#4B4B4B]">
+            <h2 className="font-montserrat font-semibold text-[18px] text-ink">Registration Successful!</h2>
+            <p className="font-inter text-sm text-ink-2">
               We've sent a verification email to <strong>{reg.email}</strong>.<br />
               Please check your inbox.
             </p>

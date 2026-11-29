@@ -196,7 +196,7 @@ function ProductListingContent() {
           {/* Desktop: Title + Sort */}
           <div className="hidden lg:flex items-center justify-between mb-5">
             <div className="w-fit">
-              <h1 className="font-montserrat font-medium text-[24px] leading-none text-black">
+              <h1 className="font-montserrat font-medium text-[24px] leading-none text-ink">
                 {pageTitle}
               </h1>
               <div className="heading-rule -mx-4 mt-1.5" />
@@ -208,10 +208,10 @@ function ProductListingContent() {
           <div className="lg:hidden flex items-center justify-between mt-5 mb-5">
             <button
               onClick={() => setMobileFiltersOpen((o) => !o)}
-              className="flex items-center gap-2 border border-[#D4D4D4] rounded-[5px] p-2.5"
+              className="flex items-center gap-2 border border-line-2 rounded-[5px] p-2.5"
             >
-              <Icon icon="ci:filter" width={16} height={16} className="text-black" />
-              <span className="font-inter font-normal text-[12px] leading-none text-black">
+              <Icon icon="ci:filter" width={16} height={16} className="text-ink" />
+              <span className="font-inter font-normal text-[12px] leading-none text-ink">
                 Filter
               </span>
             </button>
@@ -282,7 +282,7 @@ function ProductListingContent() {
                 }
 
                 const navClass =
-                  "px-3 py-2 flex items-center gap-1 border border-[#E9E9E9] rounded-sm font-inter font-normal text-[14px] leading-5 text-[#313131] hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors";
+                  "px-3 py-2 flex items-center gap-1 border border-line rounded-sm font-inter font-normal text-[14px] leading-5 text-ink hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors";
 
                 return (
                   <div className="mt-12 flex justify-center sm:justify-end">
@@ -302,7 +302,7 @@ function ProductListingContent() {
                         item === "ellipsis" ? (
                           <span
                             key={`ellipsis-${idx}`}
-                            className="px-1 font-inter font-normal text-[14px] leading-5 text-[#313131]"
+                            className="px-1 font-inter font-normal text-[14px] leading-5 text-ink"
                           >
                             …
                           </span>
@@ -313,7 +313,7 @@ function ProductListingContent() {
                             className={`px-3 py-2 flex items-center justify-center border rounded-sm font-inter text-[14px] leading-5 transition-colors ${
                               item === cur
                                 ? "bg-primary text-primary-foreground border-primary font-bold"
-                                : "border-[#E9E9E9] text-[#313131] hover:border-primary hover:text-primary font-normal"
+                                : "border-line text-ink hover:border-primary hover:text-primary font-normal"
                             }`}
                           >
                             {item}

@@ -18,7 +18,7 @@ export default function ProfileNav() {
     <div className="flex flex-col">
       {/* Heading */}
       <div className="w-fit mb-5">
-        <h2 className="font-montserrat font-medium text-[20px] leading-7 text-black">
+        <h2 className="font-montserrat font-medium text-[20px] leading-7 text-ink">
           User Settings
         </h2>
         <div className="heading-rule -mx-4 mt-1" />
@@ -33,7 +33,7 @@ export default function ProfileNav() {
               <Link
                 href={item.href}
                 className={`flex items-center gap-3 py-3 font-inter font-medium text-[16px] leading-7 transition-colors ${
-                  isActive ? "text-primary" : "text-black hover:text-primary"
+                  isActive ? "text-primary" : "text-ink hover:text-primary"
                 }`}
               >
                 <Icon icon={item.icon} width={20} height={20} className="shrink-0" />

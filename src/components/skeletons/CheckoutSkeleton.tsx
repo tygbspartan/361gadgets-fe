@@ -19,7 +19,7 @@ export default function CheckoutSkeleton() {
           <Skeleton className="h-6 w-40 mt-4" />
           <Skeleton className="h-24 w-full" />
         </div>
-        <div className="space-y-4 rounded-xl border border-[#E5E5E5] p-5">
+        <div className="space-y-4 rounded-xl border border-line p-5">
           <Skeleton className="h-6 w-36" />
           {Array.from({ length: 2 }).map((_, i) => (
             <div key={i} className="flex gap-3">

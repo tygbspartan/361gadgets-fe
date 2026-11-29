@@ -21,9 +21,9 @@ const mapHref =
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONTACT.address}, Nepal`)}`;
 
 const card = "surface-card rounded-2xl p-5 lg:p-6";
-const label = "font-montserrat text-[15px] font-semibold text-[#111111] lg:text-[16px]";
-const body = "mt-1.5 font-inter text-[14px] leading-6 text-[#555555] lg:text-[15px]";
-const actionLink = "mt-3 inline-block font-inter text-[14px] font-medium text-[#111111] underline underline-offset-4 hover:text-(--brand-accent)";
+const label = "font-montserrat text-[15px] font-semibold text-ink lg:text-[16px]";
+const body = "mt-1.5 font-inter text-[14px] leading-6 text-ink-2 lg:text-[15px]";
+const actionLink = "mt-3 inline-block font-inter text-[14px] font-medium text-ink underline underline-offset-4 hover:text-(--brand-accent)";
 
 export default function ContactPage() {
   const url = `${SITE_URL}/contact`;
@@ -43,13 +43,13 @@ export default function ContactPage() {
 
       <div className="flex justify-center">
         <div className="w-fit">
-          <h1 className="text-center font-montserrat text-[22px] font-semibold leading-tight text-black lg:text-[28px]">
+          <h1 className="text-center font-montserrat text-[22px] font-semibold leading-tight text-ink lg:text-[28px]">
             Contact Us
           </h1>
           <div className="heading-rule -mx-5 mt-2" />
         </div>
       </div>
-      <p className="mx-auto mt-4 max-w-2xl text-center font-inter text-[14px] leading-6 text-[#555555] lg:text-[15px]">
+      <p className="mx-auto mt-4 max-w-2xl text-center font-inter text-[14px] leading-6 text-ink-2 lg:text-[15px]">
         Questions about a product, an order, delivery or a return? Call, email or message us and
         we&apos;ll help.
       </p>
@@ -112,7 +112,7 @@ export default function ContactPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-(--hairline-strong) text-[#111111] transition-colors hover:border-[#111111]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-(--hairline-strong) text-ink transition-colors hover:border-ink"
               >
                 <Icon icon={s.icon} width={20} height={20} />
               </a>
@@ -122,32 +122,32 @@ export default function ContactPage() {
       </section>
 
       {/* Quick answers */}
-      <section className="mx-auto mt-12 max-w-5xl rounded-2xl bg-[#F5F5F5] px-6 py-8 lg:px-10" aria-labelledby="help-heading">
+      <section className="mx-auto mt-12 max-w-5xl rounded-2xl bg-surface-2 px-6 py-8 lg:px-10" aria-labelledby="help-heading">
         <h2 id="help-heading" className={label}>
           Looking for something specific?
         </h2>
-        <ul className="mt-3 space-y-2 font-inter text-[14px] leading-6 text-[#555555] lg:text-[15px]">
+        <ul className="mt-3 space-y-2 font-inter text-[14px] leading-6 text-ink-2 lg:text-[15px]">
           <li>
             Track or review an order in{" "}
-            <Link href={ROUTES.ORDERS_HISTORY} className="font-medium text-[#111111] underline underline-offset-4">
+            <Link href={ROUTES.ORDERS_HISTORY} className="font-medium text-ink underline underline-offset-4">
               My Orders
             </Link>
             .
           </li>
           <li>
             Delivery, payment and returns are explained in our{" "}
-            <Link href={ROUTES.POLICIES} className="font-medium text-[#111111] underline underline-offset-4">
+            <Link href={ROUTES.POLICIES} className="font-medium text-ink underline underline-offset-4">
               Policies
             </Link>
             .
           </li>
           <li>
             Browse{" "}
-            <Link href={ROUTES.PRODUCTS} className="font-medium text-[#111111] underline underline-offset-4">
+            <Link href={ROUTES.PRODUCTS} className="font-medium text-ink underline underline-offset-4">
               all products
             </Link>{" "}
             or{" "}
-            <Link href={ROUTES.BRANDS} className="font-medium text-[#111111] underline underline-offset-4">
+            <Link href={ROUTES.BRANDS} className="font-medium text-ink underline underline-offset-4">
               shop by brand
             </Link>
             .

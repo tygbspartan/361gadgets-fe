@@ -30,7 +30,7 @@ export default function ProductSort() {
         <select
           value={sortValue}
           onChange={(e) => handleSortChange(e.target.value)}
-          className="w-35 pl-2.5 pr-7 py-2.5 border border-[#D4D4D4] rounded-[5px] bg-background font-inter font-normal text-[12px] text-foreground focus:outline-none cursor-pointer appearance-none"
+          className="w-35 pl-2.5 pr-7 py-2.5 border border-line-2 rounded-[5px] bg-background font-inter font-normal text-[12px] text-foreground focus:outline-none cursor-pointer appearance-none"
         >
           <option value="createdAt-desc">Newest</option>
           <option value="createdAt-asc">Oldest</option>

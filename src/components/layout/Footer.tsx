@@ -6,7 +6,7 @@ import FooterSitemap from "@/components/layout/FooterSitemap";
 /* The studio that built the site, credited in the bottom bar. */
 const FIBISPACE_URL = "https://fibispace.com";
 
-const headingClass = "font-montserrat text-xl font-medium text-gray-200 lg:text-[22px]";
+const headingClass = "font-montserrat text-xl font-medium text-white/90 lg:text-[22px]";
 
 export default function Footer() {
   return (
@@ -19,7 +19,7 @@ export default function Footer() {
      * Below md everything is centred in one column; from md it's two columns,
      * left-aligned.
      */
-    <footer id="site-footer" className="flex min-h-dvh flex-col bg-(--chrome-dark) text-gray-400">
+    <footer id="site-footer" className="flex min-h-dvh flex-col bg-(--chrome-dark) text-white/60">
       {/* Top padding keeps the wordmark clear of the navbar, which stays over
           the footer as just the (white) logo — see stepAside in Navbar. */}
       <div className="page-wrapper @container flex flex-1 flex-col justify-center pt-20 text-center md:text-left lg:pt-28 short:lg:pt-24">
@@ -35,7 +35,7 @@ export default function Footer() {
           361 Gadgets
         </p>
 
-        <p className="mt-6 font-inter text-sm text-gray-400 lg:text-base short:mt-4">
+        <p className="mt-6 font-inter text-sm text-white/60 lg:text-base short:mt-4">
           {BRAND.description.trim()}
         </p>
 
@@ -96,7 +96,7 @@ export default function Footer() {
 
       {/* Copyright and the site credit: side by side with a divider on wider
           screens, one above the other on phones. */}
-      <div className="flex flex-col items-center justify-center gap-2 px-4 pt-6 pb-8 text-center font-inter short:pt-4 short:pb-5 text-sm text-gray-400 sm:flex-row sm:gap-4 sm:text-base">
+      <div className="flex flex-col items-center justify-center gap-2 px-4 pt-6 pb-8 text-center font-inter short:pt-4 short:pb-5 text-sm text-white/60 sm:flex-row sm:gap-4 sm:text-base">
         <p>
           All Rights Reserved @{new Date().getFullYear()} {BRAND.name}.
         </p>

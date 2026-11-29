@@ -93,7 +93,7 @@ export default function ProductGridCard({ product }: Props) {
         >
           <div
             ref={imgRef}
-            className="relative w-full aspect-square overflow-hidden rounded-xl bg-linear-to-br from-gray-50 to-gray-100 ring-1 ring-black/5 transition-shadow duration-300 group-hover:ring-(--hairline)"
+            className="relative w-full aspect-square overflow-hidden rounded-xl bg-linear-to-br from-photo to-photo-2 ring-1 ring-ink/5 transition-shadow duration-300 group-hover:ring-(--hairline)"
           >
             {primaryImg ? (
               <>
@@ -125,8 +125,8 @@ export default function ProductGridCard({ product }: Props) {
               data-cursor={compared ? "Remove from compare" : "Compare"}
               className={`absolute top-2 left-2 h-5.5 @[13.5rem]:h-8.5 rounded-full border shadow-(--elev-1) flex items-center gap-1 px-1.5 @[13.5rem]:px-2.5 font-inter text-[9px] @[13.5rem]:text-[11px] font-semibold uppercase tracking-[0.06em] transition-[opacity,background-color,color] duration-300 ${
                 compared
-                  ? "opacity-100 bg-[#111111] text-white border-[#111111]"
-                  : "opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 bg-white/85 backdrop-blur text-foreground border-black/10 hover:bg-white"
+                  ? "opacity-100 bg-ink text-on-ink border-ink"
+                  : "opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 bg-surface/85 backdrop-blur text-foreground border-ink/10 hover:bg-surface"
               }`}
             >
               <Icon icon={compared ? "mdi:check" : "mdi:compare-horizontal"} className="w-3 h-3 @[13.5rem]:w-4 @[13.5rem]:h-4" />
@@ -134,7 +134,7 @@ export default function ProductGridCard({ product }: Props) {
             </button>
             <button
               onClick={handleWishlist}
-              className="group/heart absolute top-2 right-2 w-5.5 h-5.5 @[13.5rem]:w-8.5 @[13.5rem]:h-8.5 rounded-full bg-white/85 backdrop-blur border border-black/10 shadow-(--elev-1) flex items-center justify-center p-1 @[13.5rem]:p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white"
+              className="group/heart absolute top-2 right-2 w-5.5 h-5.5 @[13.5rem]:w-8.5 @[13.5rem]:h-8.5 rounded-full bg-surface/85 backdrop-blur border border-ink/10 shadow-(--elev-1) flex items-center justify-center p-1 @[13.5rem]:p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-surface"
               aria-label="Add to wishlist"
               data-cursor={inWishlist ? "In wishlist" : "Add to wishlist"}
             >
@@ -178,7 +178,7 @@ export default function ProductGridCard({ product }: Props) {
                 Rs. {product.price.toLocaleString()}
               </span>
               {hasDiscount && (
-                <span className="whitespace-nowrap font-montserrat font-semibold text-[10px] @[13.5rem]:text-[13px] line-through text-[#747373]">
+                <span className="whitespace-nowrap font-montserrat font-semibold text-[10px] @[13.5rem]:text-[13px] line-through text-ink-3">
                   Rs. {product.originalPrice!.toLocaleString()}
                 </span>
               )}
@@ -196,7 +196,7 @@ export default function ProductGridCard({ product }: Props) {
             onClick={handleAddToCart}
             disabled={isOOS}
             data-cursor-disabled="Out of stock"
-            className="btn-accent mt-2.25 w-full font-inter font-semibold text-[10px] @[13.5rem]:text-base leading-none @[13.5rem]:leading-6 uppercase tracking-wide rounded-[8px] h-7 @[13.5rem]:h-auto px-2 @[13.5rem]:px-2.5 py-0 @[13.5rem]:py-2 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed disabled:grayscale"
+            className="btn-accent btn-cart mt-2.25 w-full font-inter font-semibold text-[10px] @[13.5rem]:text-base leading-none @[13.5rem]:leading-6 uppercase tracking-wide rounded-[8px] h-7 @[13.5rem]:h-auto px-2 @[13.5rem]:px-2.5 py-0 @[13.5rem]:py-2 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed disabled:grayscale"
           >
             {isOOS ? "OUT OF STOCK" : "ADD TO CART"}
           </button>

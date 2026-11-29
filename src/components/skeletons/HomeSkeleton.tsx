@@ -10,12 +10,12 @@ export default function HomeSkeleton() {
   return (
     <div className="-mt-12.5" role="status" aria-label="Loading">
       <div className="flex min-h-[calc(100svh-var(--nav-h))] flex-col items-center justify-center gap-5 bg-(--hero-bg) px-6">
-        <Skeleton className="h-12 w-4/5 max-w-2xl bg-black/5 lg:h-20" />
-        <Skeleton className="h-12 w-3/5 max-w-xl bg-black/5 lg:h-20" />
-        <Skeleton className="mt-4 h-4 w-72 max-w-full bg-black/5" />
+        <Skeleton className="h-12 w-4/5 max-w-2xl bg-ink/5 lg:h-20" />
+        <Skeleton className="h-12 w-3/5 max-w-xl bg-ink/5 lg:h-20" />
+        <Skeleton className="mt-4 h-4 w-72 max-w-full bg-ink/5" />
         <div className="mt-6 flex gap-3">
-          <Skeleton className="h-12 w-40 rounded-full bg-black/5" />
-          <Skeleton className="h-12 w-36 rounded-full bg-black/5" />
+          <Skeleton className="h-12 w-40 rounded-full bg-ink/5" />
+          <Skeleton className="h-12 w-36 rounded-full bg-ink/5" />
         </div>
       </div>
       <BrandStripSkeleton />

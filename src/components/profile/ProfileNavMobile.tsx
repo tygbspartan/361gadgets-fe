@@ -21,10 +21,10 @@ export default function ProfileNavMobile() {
     <div className="lg:hidden relative w-fit">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 border border-[#D4D4D4] rounded-[5px] p-1.25"
+        className="flex items-center gap-2 border border-line-2 rounded-[5px] p-1.25"
       >
-        <Icon icon="lsicon:setting-outline" width={16} height={16} className="text-black" />
-        <span className="font-inter font-normal text-[12px] leading-7 text-black align-middle">
+        <Icon icon="lsicon:setting-outline" width={16} height={16} className="text-ink" />
+        <span className="font-inter font-normal text-[12px] leading-7 text-ink align-middle">
           User Settings
         </span>
       </button>
@@ -33,7 +33,7 @@ export default function ProfileNavMobile() {
         <>
           {/* Click-outside catcher */}
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute left-0 top-full mt-1 z-20 min-w-44 bg-white border border-[#D4D4D4] rounded-[5px] shadow-md overflow-hidden">
+          <div className="absolute left-0 top-full mt-1 z-20 min-w-44 bg-surface border border-line-2 rounded-[5px] shadow-md overflow-hidden">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href;
               return (
@@ -42,7 +42,7 @@ export default function ProfileNavMobile() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={`flex items-center gap-2 px-3 py-2.5 font-inter font-medium text-[12px] transition-colors ${
-                    isActive ? "text-primary" : "text-black hover:bg-gray-50"
+                    isActive ? "text-primary" : "text-ink hover:bg-gray-50"
                   }`}
                 >
                   <Icon icon={item.icon} width={16} height={16} className="shrink-0" />

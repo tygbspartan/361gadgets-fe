@@ -38,7 +38,7 @@ export default function AboutSection({ headingLevel = 2 }: { headingLevel?: 1 | 
   return (
     <section aria-labelledby="about-heading">
       <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16 xl:gap-20">
-        <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-[#ececec] lg:aspect-square">
+        <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-surface-3 lg:aspect-square">
           <Image
             src={ABOUT.image.src}
             alt={ABOUT.image.alt}
@@ -50,18 +50,18 @@ export default function AboutSection({ headingLevel = 2 }: { headingLevel?: 1 | 
         </div>
 
         <div className="max-w-xl">
-          <p className="font-inter text-[11px] font-medium uppercase tracking-[0.22em] text-[#555555] lg:text-[12px]">
+          <p className="font-inter text-[11px] font-medium uppercase tracking-[0.22em] text-ink-2 lg:text-[12px]">
             {ABOUT.eyebrow}
           </p>
           <Heading
             id="about-heading"
-            className="mt-3 font-montserrat text-[28px] font-bold uppercase leading-[1.02] tracking-[-0.02em] text-[#111111] sm:text-[34px] lg:text-[42px] xl:text-[48px]"
+            className="mt-3 font-montserrat text-[28px] font-bold uppercase leading-[1.02] tracking-[-0.02em] text-ink sm:text-[34px] lg:text-[42px] xl:text-[48px]"
           >
             {ABOUT.heading}
             <span className="text-(--brand-accent)">.</span>
           </Heading>
 
-          <div className="mt-5 space-y-4 font-inter text-[14px] leading-relaxed text-[#555555] lg:mt-6 lg:text-[16px]">
+          <div className="mt-5 space-y-4 font-inter text-[14px] leading-relaxed text-ink-2 lg:mt-6 lg:text-[16px]">
             {ABOUT.paragraphs.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
@@ -69,7 +69,7 @@ export default function AboutSection({ headingLevel = 2 }: { headingLevel?: 1 | 
 
           <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
             {ABOUT.points.map((point) => (
-              <li key={point} className="flex items-center gap-2.5 font-inter text-[13px] font-medium text-[#111111] lg:text-[14px]">
+              <li key={point} className="flex items-center gap-2.5 font-inter text-[13px] font-medium text-ink lg:text-[14px]">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--brand-accent)_12%,transparent)]">
                   <Check className="h-3 w-3 text-(--brand-accent)" strokeWidth={3} />
                 </span>
@@ -81,14 +81,14 @@ export default function AboutSection({ headingLevel = 2 }: { headingLevel?: 1 | 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link
               href={ROUTES.PRODUCTS}
-              className="hero-btn inline-flex items-center gap-2 rounded-full bg-[#111111] px-8 py-3.5 font-montserrat text-[13px] font-semibold uppercase tracking-[0.08em] text-white lg:text-[14px]"
+              className="hero-btn inline-flex items-center gap-2 rounded-full bg-ink px-8 py-3.5 font-montserrat text-[13px] font-semibold uppercase tracking-[0.08em] text-on-ink lg:text-[14px]"
             >
               Shop Now
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href={`tel:${CONTACT.phone.tel}`}
-              className="font-montserrat text-[12px] font-semibold uppercase tracking-[0.12em] text-[#111111] underline-offset-4 hover:underline lg:text-[13px]"
+              className="font-montserrat text-[12px] font-semibold uppercase tracking-[0.12em] text-ink underline-offset-4 hover:underline lg:text-[13px]"
             >
               Call {CONTACT.phone.label}
             </a>

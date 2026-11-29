@@ -79,10 +79,10 @@ export function SectionHeading({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center border-b-[0.5px] border-[#B9B7B7] pb-3 mb-6">
+    <div className="flex items-center border-b-[0.5px] border-line-2 pb-3 mb-6">
       <div className="relative pb-2">
         <div className="flex items-center gap-2">
-          <Icon icon={icon} width={20} height={20} className="text-black" />
+          <Icon icon={icon} width={20} height={20} className="text-ink" />
           <span className="font-inter font-medium text-base leading-none tracking-normal">
             {children}
           </span>
@@ -98,7 +98,7 @@ export function SectionHeading({
 export function PdpHeading({ children }: { children: React.ReactNode }) {
   return (
     <div className="w-fit mx-auto lg:mx-0 mb-5">
-      <h2 className="font-montserrat font-medium text-[18px] lg:text-2xl leading-tight text-black text-center lg:text-left">
+      <h2 className="font-montserrat font-medium text-[18px] lg:text-2xl leading-tight text-ink text-center lg:text-left">
         {children}
       </h2>
       <div className="heading-rule -mx-4 mt-1.5" />

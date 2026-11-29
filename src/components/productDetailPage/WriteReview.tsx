@@ -47,7 +47,7 @@ export default function WriteReview({ productId, isAuthenticated, onReviewSubmit
         <PdpHeading>Write a review!</PdpHeading>
 
         {hasReviewed ? (
-          <p className="font-inter font-normal text-[12px] lg:text-[16px] leading-6 text-[#4B4B4B]">
+          <p className="font-inter font-normal text-[12px] lg:text-[16px] leading-6 text-ink-2">
             Thank you for reviewing the product!
           </p>
         ) : (
@@ -55,7 +55,7 @@ export default function WriteReview({ productId, isAuthenticated, onReviewSubmit
           <StarSelector value={rating} onChange={setRating} />
 
           <div className="flex flex-col gap-2.5">
-            <label className="font-montserrat font-normal text-[12px] lg:text-base leading-none text-black">
+            <label className="font-montserrat font-normal text-[12px] lg:text-base leading-none text-ink">
               Review Title
             </label>
             <input
@@ -63,12 +63,12 @@ export default function WriteReview({ productId, isAuthenticated, onReviewSubmit
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Summarise your experience"
-              className="w-full h-8.75 lg:h-10 border border-[#C9C9C9] rounded-[3px] px-3 font-montserrat font-normal text-[12px] lg:text-base outline-none focus:border-primary transition-colors"
+              className="w-full h-8.75 lg:h-10 border border-line-2 rounded-[3px] px-3 font-montserrat font-normal text-[12px] lg:text-base outline-none focus:border-primary transition-colors"
             />
           </div>
 
           <div className="flex flex-col gap-2.5">
-            <label className="font-montserrat font-normal text-[12px] lg:text-base leading-none text-black">
+            <label className="font-montserrat font-normal text-[12px] lg:text-base leading-none text-ink">
               Description
             </label>
             <textarea
@@ -76,7 +76,7 @@ export default function WriteReview({ productId, isAuthenticated, onReviewSubmit
               onChange={(e) => setComment(e.target.value)}
               placeholder="Share your experience with this product..."
               rows={4}
-              className="w-full border border-[#C9C9C9] rounded-[3px] px-3 py-2.5 font-montserrat font-normal text-[12px] lg:text-base outline-none focus:border-primary transition-colors resize-none"
+              className="w-full border border-line-2 rounded-[3px] px-3 py-2.5 font-montserrat font-normal text-[12px] lg:text-base outline-none focus:border-primary transition-colors resize-none"
             />
           </div>
 

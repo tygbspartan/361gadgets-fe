@@ -28,13 +28,13 @@ export default function CompareTray() {
       aria-label="Products to compare"
       className="fixed inset-x-0 bottom-0 z-40 px-3 pb-3 sm:px-6 sm:pb-5 pointer-events-none"
     >
-      <div className="pointer-events-auto mx-auto flex max-w-3xl items-center gap-3 rounded-2xl border border-black/10 bg-white/95 p-2.5 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.35)] backdrop-blur sm:gap-4 sm:p-3">
+      <div className="pointer-events-auto mx-auto flex max-w-3xl items-center gap-3 rounded-2xl border border-ink/10 bg-surface/95 p-2.5 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.35)] backdrop-blur sm:gap-4 sm:p-3">
         <div className="hidden shrink-0 sm:block">
-          <p className="font-montserrat text-[13px] font-semibold text-[#111111]">
+          <p className="font-montserrat text-[13px] font-semibold text-ink">
             Compare ({items.length}/{COMPARE_MAX})
           </p>
           {items[0]?.categoryName && (
-            <p className="max-w-36 truncate font-inter text-[11px] text-[#666666]">{items[0].categoryName}</p>
+            <p className="max-w-36 truncate font-inter text-[11px] text-ink-3">{items[0].categoryName}</p>
           )}
         </div>
 
@@ -48,7 +48,7 @@ export default function CompareTray() {
                     <Link
                       href={`${ROUTES.PRODUCT}/${item.slug}`}
                       title={item.name}
-                      className="block h-full w-full overflow-hidden rounded-lg border border-black/10 bg-gray-50"
+                      className="block h-full w-full overflow-hidden rounded-lg border border-ink/10 bg-photo"
                     >
                       {item.imageUrl ? (
                         <Image src={item.imageUrl} alt={item.name} width={56} height={56} className="h-full w-full object-cover" />
@@ -58,13 +58,13 @@ export default function CompareTray() {
                       type="button"
                       onClick={() => remove(item.id)}
                       aria-label={`Remove ${item.name} from comparison`}
-                      className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#111111] text-white shadow"
+                      className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-on-ink shadow"
                     >
                       <Icon icon="mdi:close" width={12} height={12} />
                     </button>
                   </>
                 ) : (
-                  <div aria-hidden className="h-full w-full rounded-lg border border-dashed border-black/20" />
+                  <div aria-hidden className="h-full w-full rounded-lg border border-dashed border-ink/20" />
                 )}
               </li>
             );
@@ -74,7 +74,7 @@ export default function CompareTray() {
         <button
           type="button"
           onClick={clear}
-          className="hidden shrink-0 font-inter text-[12px] font-medium text-[#666666] underline-offset-4 hover:text-[#111111] hover:underline sm:block"
+          className="hidden shrink-0 font-inter text-[12px] font-medium text-ink-3 underline-offset-4 hover:text-ink hover:underline sm:block"
         >
           Clear
         </button>
@@ -86,7 +86,7 @@ export default function CompareTray() {
             Compare {items.length}
           </Link>
         ) : (
-          <span className="shrink-0 rounded-[8px] bg-gray-100 px-3 py-2.5 font-inter text-[11px] font-medium text-[#666666] sm:text-[12px]">
+          <span className="shrink-0 rounded-[8px] bg-gray-100 px-3 py-2.5 font-inter text-[11px] font-medium text-ink-3 sm:text-[12px]">
             Add 1 more
           </span>
         )}
@@ -94,7 +94,7 @@ export default function CompareTray() {
           type="button"
           onClick={clear}
           aria-label="Clear comparison"
-          className="shrink-0 text-[#666666] sm:hidden"
+          className="shrink-0 text-ink-3 sm:hidden"
         >
           <Icon icon="mdi:close" width={18} height={18} />
         </button>

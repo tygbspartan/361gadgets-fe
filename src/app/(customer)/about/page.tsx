@@ -43,7 +43,7 @@ const REASONS = [
   },
 ];
 
-const sectionTitle = "font-montserrat text-[20px] font-semibold text-[#111111] lg:text-[24px]";
+const sectionTitle = "font-montserrat text-[20px] font-semibold text-ink lg:text-[24px]";
 
 export default async function AboutPage() {
   const categories = await getTopCategories(6);
@@ -77,8 +77,8 @@ export default async function AboutPage() {
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--brand-accent)_10%,transparent)]">
                 <Icon className="h-5 w-5 text-(--brand-accent)" />
               </span>
-              <h3 className="mt-4 font-montserrat text-[16px] font-semibold text-[#111111]">{title}</h3>
-              <p className="mt-2 font-inter text-[14px] leading-6 text-[#555555]">{text}</p>
+              <h3 className="mt-4 font-montserrat text-[16px] font-semibold text-ink">{title}</h3>
+              <p className="mt-2 font-inter text-[14px] leading-6 text-ink-2">{text}</p>
             </li>
           ))}
         </ul>
@@ -95,7 +95,7 @@ export default async function AboutPage() {
               <li key={c.slug}>
                 <Link
                   href={`${ROUTES.CATEGORY}/${c.slug}`}
-                  className="inline-block rounded-full border border-(--hairline-strong) px-5 py-2.5 font-inter text-[14px] font-medium text-[#111111] transition-colors hover:border-[#111111]"
+                  className="inline-block rounded-full border border-(--hairline-strong) px-5 py-2.5 font-inter text-[14px] font-medium text-ink transition-colors hover:border-ink"
                 >
                   {c.name}
                 </Link>
@@ -104,7 +104,7 @@ export default async function AboutPage() {
             <li>
               <Link
                 href={ROUTES.BRANDS}
-                className="inline-block rounded-full border border-(--hairline-strong) px-5 py-2.5 font-inter text-[14px] font-medium text-[#111111] transition-colors hover:border-[#111111]"
+                className="inline-block rounded-full border border-(--hairline-strong) px-5 py-2.5 font-inter text-[14px] font-medium text-ink transition-colors hover:border-ink"
               >
                 All brands
               </Link>
@@ -115,17 +115,17 @@ export default async function AboutPage() {
 
       {/* Where we are */}
       <section className="page-wrapper mt-17.5" aria-labelledby="where-heading">
-        <div className="rounded-2xl bg-[#F5F5F5] px-6 py-8 lg:px-10 lg:py-10">
+        <div className="rounded-2xl bg-surface-2 px-6 py-8 lg:px-10 lg:py-10">
           <h2 id="where-heading" className={sectionTitle}>
             Where to find us
           </h2>
-          <p className="mt-3 max-w-2xl font-inter text-[14px] leading-6 text-[#555555] lg:text-[15px]">
+          <p className="mt-3 max-w-2xl font-inter text-[14px] leading-6 text-ink-2 lg:text-[15px]">
             We&apos;re based in {CONTACT.address}. Order online any time, or get in touch with questions
             about a product, an order or delivery.
           </p>
           <Link
             href={ROUTES.CONTACT}
-            className="hero-btn mt-6 inline-flex items-center rounded-full bg-[#111111] px-8 py-3.5 font-montserrat text-[13px] font-semibold uppercase tracking-[0.08em] text-white lg:text-[14px]"
+            className="hero-btn mt-6 inline-flex items-center rounded-full bg-ink px-8 py-3.5 font-montserrat text-[13px] font-semibold uppercase tracking-[0.08em] text-on-ink lg:text-[14px]"
           >
             Contact us
           </Link>

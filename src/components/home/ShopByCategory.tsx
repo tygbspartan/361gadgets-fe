@@ -33,7 +33,7 @@ function CategoryCard({ category }: { category: HomeCategoryTile }) {
         <div className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-white transition-transform duration-500 group-hover:scale-x-100" />
 
         <div className="absolute inset-0 flex items-end justify-center p-4">
-          <span className="font-montserrat font-semibold text-[16px] sm:text-[20px] lg:text-[22px] leading-tight text-white uppercase text-center tracking-[0.04em] transition-colors duration-300 group-hover:text-gray-300">
+          <span className="font-montserrat font-semibold text-[16px] sm:text-[20px] lg:text-[22px] leading-tight text-white uppercase text-center tracking-[0.04em] transition-colors duration-300 group-hover:text-white/75">
             {category.name}
           </span>
         </div>

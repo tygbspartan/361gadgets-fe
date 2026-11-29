@@ -56,10 +56,10 @@ export default function OrderSummary({
   onCheckout,
 }: Props) {
   return (
-    <div className="border border-[#E2E4E5] rounded-lg p-6 flex flex-col gap-5">
+    <div className="border border-line rounded-lg p-6 flex flex-col gap-5">
       {/* Header */}
       <div>
-        <h2 className="font-montserrat font-semibold text-[18px] lg:text-[20px] leading-none text-black">
+        <h2 className="font-montserrat font-semibold text-[18px] lg:text-[20px] leading-none text-ink">
           Order Summary
         </h2>
       </div>
@@ -81,11 +81,11 @@ export default function OrderSummary({
           return (
             <div
               key={item.id}
-              className="flex items-start gap-3.75 lg:gap-6 py-2.5 lg:py-4 border-b border-[#B9B7B7]"
+              className="flex items-start gap-3.75 lg:gap-6 py-2.5 lg:py-4 border-b border-line-2"
             >
               {/* Image + quantity bubble */}
               <div className="relative shrink-0 w-17.5 h-17.5 lg:w-30 lg:h-30">
-                <div className="relative w-full h-full border border-[#E2E4E5] overflow-hidden bg-[#F8F8F8]">
+                <div className="relative w-full h-full border border-line overflow-hidden bg-photo">
                   {imageUrl ? (
                     <Image
                       src={imageUrl}
@@ -111,18 +111,18 @@ export default function OrderSummary({
                   {product.name}
                 </p>
                 {product.brand && (
-                  <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-[#4B4B4B]">
+                  <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-ink-2">
                     {product.brand.name}
                   </p>
                 )}
-                <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-[#4B4B4B]">
+                <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-ink-2">
                   Rs. {price.toLocaleString()} × {item.quantity}
                 </p>
               </div>
 
               {/* Item total */}
               <div className="shrink-0 self-center">
-                <span className="font-montserrat font-semibold text-[12px] lg:text-[16px] leading-none text-black">
+                <span className="font-montserrat font-semibold text-[12px] lg:text-[16px] leading-none text-ink">
                   Rs. {itemTotal.toLocaleString()}
                 </span>
               </div>
@@ -133,7 +133,7 @@ export default function OrderSummary({
 
       {/* Discount Code */}
       <div>
-        <p className="font-inter font-normal text-[10px] lg:text-[14px] leading-none text-[#4B4B4B] mb-2">
+        <p className="font-inter font-normal text-[10px] lg:text-[14px] leading-none text-ink-2 mb-2">
           Discount Code
         </p>
 
@@ -215,28 +215,28 @@ export default function OrderSummary({
       </div>
 
       {/* Price Breakdown */}
-      <div className="flex flex-col gap-2.5 pb-4 border-b border-[#B9B7B7]">
+      <div className="flex flex-col gap-2.5 pb-4 border-b border-line-2">
         <div className="flex justify-between items-center">
-          <span className="font-inter font-medium text-[11px] lg:text-[16px] leading-none text-[#4B4B4B]">
+          <span className="font-inter font-medium text-[11px] lg:text-[16px] leading-none text-ink-2">
             Sub-Total
           </span>
-          <span className="font-inter lg:font-montserrat font-medium lg:font-semibold text-[11px] lg:text-[16px] leading-none text-[#4B4B4B]">
+          <span className="font-inter lg:font-montserrat font-medium lg:font-semibold text-[11px] lg:text-[16px] leading-none text-ink-2">
             {fmt(subtotal)}
           </span>
         </div>
         <div className="flex justify-between items-center">
-          <span className="font-inter font-medium text-[11px] lg:text-[16px] leading-none text-[#4B4B4B]">
+          <span className="font-inter font-medium text-[11px] lg:text-[16px] leading-none text-ink-2">
             {appliedDiscount ? `Discount (${appliedDiscount.code})` : "Discount"}
           </span>
-          <span className="font-inter lg:font-montserrat font-medium lg:font-semibold text-[11px] lg:text-[16px] leading-none text-[#4B4B4B]">
+          <span className="font-inter lg:font-montserrat font-medium lg:font-semibold text-[11px] lg:text-[16px] leading-none text-ink-2">
             {appliedDiscount ? `- ${fmt(discountAmount)}` : fmt(0)}
           </span>
         </div>
         <div className="flex justify-between items-center">
-          <span className="font-inter font-medium text-[11px] lg:text-[16px] leading-none text-[#4B4B4B]">
+          <span className="font-inter font-medium text-[11px] lg:text-[16px] leading-none text-ink-2">
             Shipping
           </span>
-          <span className="font-inter lg:font-montserrat font-medium lg:font-semibold text-[11px] lg:text-[16px] leading-none text-[#4B4B4B]">
+          <span className="font-inter lg:font-montserrat font-medium lg:font-semibold text-[11px] lg:text-[16px] leading-none text-ink-2">
             {fmt(shippingCost)}
           </span>
         </div>
@@ -244,10 +244,10 @@ export default function OrderSummary({
 
       {/* Total */}
       <div className="flex justify-between items-center -mt-2.5">
-        <span className="font-inter lg:font-montserrat font-bold text-[12px] lg:text-[20px] leading-none text-black">
+        <span className="font-inter lg:font-montserrat font-bold text-[12px] lg:text-[20px] leading-none text-ink">
           Total
         </span>
-        <span className="font-inter lg:font-montserrat font-bold text-[12px] lg:text-[20px] leading-none text-black">
+        <span className="font-inter lg:font-montserrat font-bold text-[12px] lg:text-[20px] leading-none text-ink">
           {fmt(total)}
         </span>
       </div>

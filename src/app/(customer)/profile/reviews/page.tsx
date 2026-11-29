@@ -119,7 +119,7 @@ export default function ProfileReviewsPage() {
       <div className="flex flex-col gap-5">
         {/* Title — centered on mobile */}
         <div className="w-fit mx-auto lg:mx-0 text-center">
-          <h1 className="font-montserrat font-medium text-[18px] lg:text-[24px] leading-none text-black">
+          <h1 className="font-montserrat font-medium text-[18px] lg:text-[24px] leading-none text-ink">
             My Reviews
           </h1>
           <div className="heading-rule -mx-4 mt-1.5" />
@@ -152,14 +152,14 @@ export default function ProfileReviewsPage() {
               return (
                 <div
                   key={review.id}
-                  className="border border-[#E2E4E5] rounded-lg px-5 lg:px-8 py-5 flex flex-col gap-3.75"
+                  className="border border-line rounded-lg px-5 lg:px-8 py-5 flex flex-col gap-3.75"
                 >
                   {/* Card Header */}
                   <div className="flex items-center justify-between">
-                    <span className="font-montserrat font-semibold text-[18px] lg:text-[20px] leading-7 text-black">
+                    <span className="font-montserrat font-semibold text-[18px] lg:text-[20px] leading-7 text-ink">
                       Review
                     </span>
-                    <span className="font-montserrat font-normal text-[12px] lg:text-[16px] leading-4 lg:leading-none text-[#454545]">
+                    <span className="font-montserrat font-normal text-[12px] lg:text-[16px] leading-4 lg:leading-none text-ink-2">
                       {formatDate(review.createdAt)}
                     </span>
                   </div>
@@ -168,7 +168,7 @@ export default function ProfileReviewsPage() {
                   <div className="flex items-start gap-5 mt-1.25">
                     <Link
                       href={productHref}
-                      className="relative shrink-0 w-17.5 h-17.5 lg:w-18.75 lg:h-18.75 block overflow-hidden bg-[#F8F8F8] border border-[#C9C9C9]"
+                      className="relative shrink-0 w-17.5 h-17.5 lg:w-18.75 lg:h-18.75 block overflow-hidden bg-photo border border-line-2"
                     >
                       {primaryImage ? (
                         <Image
@@ -189,7 +189,7 @@ export default function ProfileReviewsPage() {
                         </p>
                       </Link>
                       {review.product?.brand && (
-                        <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-[#4B4B4B]">
+                        <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-ink-2">
                           {review.product.brand.name}
                         </p>
                       )}
@@ -200,21 +200,21 @@ export default function ProfileReviewsPage() {
                   {/* Review comment + follow-up */}
                   <div className="flex flex-col gap-3.75">
                     {review.comment && (
-                      <p className="font-inter font-normal text-[14px] lg:text-[16px] leading-6 tracking-[0.02em] text-justify break-words [overflow-wrap:anywhere] text-[#4B4B4B]">
+                      <p className="font-inter font-normal text-[14px] lg:text-[16px] leading-6 tracking-[0.02em] text-justify break-words [overflow-wrap:anywhere] text-ink-2">
                         {review.comment}
                       </p>
                     )}
                     {hasFollowup && followup && followup.isApproved && (
                       <div className="flex flex-col gap-3.75">
                         <div className="flex items-center justify-between gap-2.5">
-                          <span className="font-inter font-semibold text-[16px] leading-6 tracking-[0.02em] text-black">
+                          <span className="font-inter font-semibold text-[16px] leading-6 tracking-[0.02em] text-ink">
                             Follow up
                           </span>
-                          <span className="font-montserrat font-normal text-[12px] lg:text-[14px] leading-4 lg:leading-none text-[#454545]">
+                          <span className="font-montserrat font-normal text-[12px] lg:text-[14px] leading-4 lg:leading-none text-ink-2">
                             {formatDate(followup.createdAt)}
                           </span>
                         </div>
-                        <p className="font-inter font-normal text-[14px] lg:text-[16px] leading-6 tracking-[0.02em] text-justify break-words [overflow-wrap:anywhere] text-[#4B4B4B]">
+                        <p className="font-inter font-normal text-[14px] lg:text-[16px] leading-6 tracking-[0.02em] text-justify break-words [overflow-wrap:anywhere] text-ink-2">
                           {followup.comment}
                         </p>
                       </div>
@@ -222,14 +222,14 @@ export default function ProfileReviewsPage() {
                   </div>
 
                   {/* Divider */}
-                  <div className="border-t border-[#B9B7B7]" />
+                  <div className="border-t border-line-2" />
 
                   {/* Buttons */}
                   <div className="flex items-center gap-5">
                     {canFollowUp && (
                       <button
                         onClick={() => openFollowupModal(review.id)}
-                        className="flex items-center justify-center border border-black bg-white text-black font-inter font-medium text-[10px] lg:text-base leading-none lg:leading-6 uppercase rounded-[3px] h-6 lg:h-auto px-3.25 lg:px-3.75 py-0 lg:py-1.5 hover:bg-gray-50 transition-colors"
+                        className="flex items-center justify-center border border-ink bg-surface text-ink font-inter font-medium text-[10px] lg:text-base leading-none lg:leading-6 uppercase rounded-[3px] h-6 lg:h-auto px-3.25 lg:px-3.75 py-0 lg:py-1.5 hover:bg-gray-50 transition-colors"
                       >
                         Add Follow-up
                       </button>
@@ -238,7 +238,7 @@ export default function ProfileReviewsPage() {
                       onClick={() => setDeleteConfirm({ id: review.id, productId: review.productId })}
                       disabled={isDeleting}
                       data-cursor-disabled="Deleting…"
-                      className="flex items-center justify-center border border-black bg-white text-black font-inter font-medium text-[10px] lg:text-base leading-none lg:leading-6 uppercase rounded-[3px] h-6 lg:h-auto px-3.25 lg:px-3.75 py-0 lg:py-1.5 hover:bg-gray-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="flex items-center justify-center border border-ink bg-surface text-ink font-inter font-medium text-[10px] lg:text-base leading-none lg:leading-6 uppercase rounded-[3px] h-6 lg:h-auto px-3.25 lg:px-3.75 py-0 lg:py-1.5 hover:bg-gray-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {isDeleting ? "Deleting…" : "Delete Review"}
                     </button>
@@ -256,14 +256,14 @@ export default function ProfileReviewsPage() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
           onClick={(e) => { if (e.target === e.currentTarget) setDeleteConfirm(null); }}
         >
-          <div className="bg-white rounded-lg w-128.75 p-6.25 flex flex-col gap-5 relative mx-4">
+          <div className="bg-surface rounded-lg w-128.75 p-6.25 flex flex-col gap-5 relative mx-4">
             <button
               onClick={() => setDeleteConfirm(null)}
               className="absolute top-4 right-4 text-gray-400 hover:text-foreground transition-colors"
             >
               <Icon icon="material-symbols:close" width={20} height={20} />
             </button>
-            <h3 className="font-inter font-semibold text-[18px] leading-7 text-black">
+            <h3 className="font-inter font-semibold text-[18px] leading-7 text-ink">
               Are you sure you want to delete?
             </h3>
             <div className="flex justify-end">
@@ -284,14 +284,14 @@ export default function ProfileReviewsPage() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
           onClick={(e) => { if (e.target === e.currentTarget) closeFollowupModal(); }}
         >
-          <div className="bg-white rounded-lg w-128.75 p-6.25 flex flex-col gap-5 relative mx-4">
+          <div className="bg-surface rounded-lg w-128.75 p-6.25 flex flex-col gap-5 relative mx-4">
             <button
               onClick={closeFollowupModal}
               className="absolute top-4 right-4 text-gray-400 hover:text-foreground transition-colors"
             >
               <Icon icon="material-symbols:close" width={20} height={20} />
             </button>
-            <h3 className="font-inter font-semibold text-[18px] leading-7 text-black">
+            <h3 className="font-inter font-semibold text-[18px] leading-7 text-ink">
               Post a follow up?
             </h3>
             <div className="flex flex-col gap-1.5">
@@ -300,7 +300,7 @@ export default function ProfileReviewsPage() {
                 onChange={(e) => setFollowupComment(e.target.value)}
                 placeholder="How has the product held up?"
                 rows={4}
-                className="w-full border border-[#C9C9C9] rounded-[5px] px-3 py-2.5 font-inter font-normal text-base outline-none focus:border-primary transition-colors resize-none"
+                className="w-full border border-line-2 rounded-[5px] px-3 py-2.5 font-inter font-normal text-base outline-none focus:border-primary transition-colors resize-none"
               />
             </div>
             {followupError && (

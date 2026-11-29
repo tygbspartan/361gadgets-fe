@@ -26,7 +26,7 @@ interface Row {
 }
 
 const rs = (n: number) => `Rs. ${n.toLocaleString()}`;
-const dash = <span className="text-[#AAAAAA]">—</span>;
+const dash = <span className="text-ink-4">—</span>;
 
 /** Ids from ?ids=1,2,3 (a shared link), else the ones picked on this device. */
 function useCompareIds(): number[] {
@@ -82,12 +82,12 @@ export default function CompareView() {
           p.reviewCount ? (
             <div key={p.id} className="flex flex-wrap items-center gap-1.5">
               <StarDisplay rating={p.averageRating ?? 0} size={14} />
-              <span className="text-[#555555]">
+              <span className="text-ink-2">
                 {p.averageRating?.toFixed(1)} ({p.reviewCount})
               </span>
             </div>
           ) : (
-            <span key={p.id} className="text-[#888888]">No reviews yet</span>
+            <span key={p.id} className="text-ink-3">No reviews yet</span>
           )
         ),
       },
@@ -95,7 +95,7 @@ export default function CompareView() {
         label: "Availability",
         compareKey: products.map(stock),
         cells: products.map((p) => (
-          <span key={p.id} className={p.stockQuantity <= 0 ? "text-(--brand-accent)" : "text-[#1B7A3D]"}>
+          <span key={p.id} className={p.stockQuantity <= 0 ? "text-(--brand-accent)" : "text-success"}>
             {stock(p)}
           </span>
         )),
@@ -130,9 +130,9 @@ export default function CompareView() {
   if (ids.length < 2) {
     return (
       <div className="page-wrapper py-10 text-center">
-        <Icon icon="mdi:compare-horizontal" className="mx-auto h-12 w-12 text-[#BBBBBB]" />
-        <h1 className="mt-4 font-montserrat text-[22px] font-semibold text-black lg:text-[26px]">Compare products</h1>
-        <p className="mx-auto mt-3 max-w-md font-inter text-[14px] leading-6 text-[#555555]">
+        <Icon icon="mdi:compare-horizontal" className="mx-auto h-12 w-12 text-ink-4" />
+        <h1 className="mt-4 font-montserrat text-[22px] font-semibold text-ink lg:text-[26px]">Compare products</h1>
+        <p className="mx-auto mt-3 max-w-md font-inter text-[14px] leading-6 text-ink-2">
           Pick 2 or 3 products of the same type with the <strong>Compare</strong> button on any product,
           then come back here to see them side by side.
         </p>
@@ -151,8 +151,8 @@ export default function CompareView() {
   if (isError || products.length < 2) {
     return (
       <div className="page-wrapper py-10 text-center">
-        <h1 className="font-montserrat text-[22px] font-semibold text-black">Compare products</h1>
-        <p className="mt-3 font-inter text-[14px] text-[#555555]">
+        <h1 className="font-montserrat text-[22px] font-semibold text-ink">Compare products</h1>
+        <p className="mt-3 font-inter text-[14px] text-ink-2">
           {isError
             ? "We couldn't load these products. Please try again."
             : "Some of these products are no longer available. Pick another one to compare."}
@@ -174,80 +174,80 @@ export default function CompareView() {
       ? "grid-cols-[7.5rem_repeat(3,11rem)] lg:grid-cols-[12rem_repeat(3,minmax(0,1fr))]"
       : "grid-cols-[7.5rem_repeat(2,11rem)] lg:grid-cols-[12rem_repeat(2,minmax(0,1fr))]";
   const labelCell =
-    "sticky left-0 z-10 bg-[#F6F6F6] px-3 py-3 font-inter text-[12px] font-medium text-[#111111] lg:px-4 lg:text-[14px]";
-  const valueCell = "px-3 py-3 font-inter text-[13px] leading-5 text-[#333333] break-words lg:px-4 lg:text-[14px]";
+    "sticky left-0 z-10 bg-surface-2 px-3 py-3 font-inter text-[12px] font-medium text-ink lg:px-4 lg:text-[14px]";
+  const valueCell = "px-3 py-3 font-inter text-[13px] leading-5 text-ink break-words lg:px-4 lg:text-[14px]";
 
   return (
     <div className="page-wrapper">
       <div className="flex justify-center">
         <div className="w-fit">
-          <h1 className="text-center font-montserrat text-[22px] font-semibold leading-tight text-black lg:text-[28px]">
+          <h1 className="text-center font-montserrat text-[22px] font-semibold leading-tight text-ink lg:text-[28px]">
             Compare Products
           </h1>
           <div className="heading-rule -mx-5 mt-2" />
         </div>
       </div>
       {products[0]?.category?.name && (
-        <p className="mt-3 text-center font-inter text-[14px] text-[#555555]">{products[0].category.name}</p>
+        <p className="mt-3 text-center font-inter text-[14px] text-ink-2">{products[0].category.name}</p>
       )}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <label className="inline-flex cursor-pointer items-center gap-2 font-inter text-[13px] font-medium text-[#111111] lg:text-sm">
+        <label className="inline-flex cursor-pointer items-center gap-2 font-inter text-[13px] font-medium text-ink lg:text-sm">
           <input
             type="checkbox"
             checked={onlyDiff}
             onChange={(e) => setOnlyDiff(e.target.checked)}
-            className="h-4 w-4 accent-[#111111]"
+            className="h-4 w-4 accent-ink"
           />
           Show only differences
         </label>
         {cols < COMPARE_MAX && products[0]?.category?.slug && (
           <Link
             href={`${ROUTES.CATEGORY}/${products[0].category.slug}`}
-            className="font-inter text-[13px] font-medium text-[#111111] underline underline-offset-4 lg:text-sm"
+            className="font-inter text-[13px] font-medium text-ink underline underline-offset-4 lg:text-sm"
           >
             + Add another {products[0].category.name ?? "product"}
           </Link>
         )}
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-xl border border-[#E5E5E5]">
+      <div className="mt-4 overflow-x-auto rounded-xl border border-line">
         <div className={`grid min-w-max lg:min-w-0 ${grid}`}>
           {/* Product header: image, name, price, add to cart, remove */}
-          <div className={`${labelCell} border-b border-[#EBEBEB]`} />
+          <div className={`${labelCell} border-b border-line`} />
           {products.map((p) => {
             const img = p.images?.find((i) => i.isPrimary)?.imageUrl ?? p.images?.[0]?.imageUrl;
             const original = p.originalPrice && p.originalPrice > p.price ? p.originalPrice : null;
             const oos = p.stockQuantity <= 0;
             return (
-              <div key={p.id} className="relative flex flex-col gap-2 border-b border-[#EBEBEB] p-3 lg:p-4">
+              <div key={p.id} className="relative flex flex-col gap-2 border-b border-line p-3 lg:p-4">
                 <button
                   type="button"
                   onClick={() => removeProduct(p.id)}
                   aria-label={`Remove ${p.name} from comparison`}
-                  className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-black/10 bg-white text-[#555555] shadow-(--elev-1) hover:text-[#111111]"
+                  className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-ink/10 bg-surface text-ink-2 shadow-(--elev-1) hover:text-ink"
                 >
                   <Icon icon="mdi:close" width={14} height={14} />
                 </button>
-                <Link href={`${ROUTES.PRODUCT}/${p.slug}`} className="relative mx-auto block aspect-square w-full max-w-36 overflow-hidden rounded-xl bg-gray-50 lg:max-w-48">
+                <Link href={`${ROUTES.PRODUCT}/${p.slug}`} className="relative mx-auto block aspect-square w-full max-w-36 overflow-hidden rounded-xl bg-photo lg:max-w-48">
                   {img ? (
                     <Image src={img} alt={p.name} fill sizes="(min-width: 1024px) 192px, 144px" className="object-cover" />
                   ) : null}
                 </Link>
                 <Link
                   href={`${ROUTES.PRODUCT}/${p.slug}`}
-                  className="font-montserrat text-[13px] font-medium leading-snug text-[#111111] line-clamp-2 hover:underline lg:text-[15px]"
+                  className="font-montserrat text-[13px] font-medium leading-snug text-ink line-clamp-2 hover:underline lg:text-[15px]"
                 >
                   {p.name}
                 </Link>
                 <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="font-inter text-[15px] font-bold text-[#111111] lg:text-[17px]">{rs(p.price)}</span>
+                  <span className="font-inter text-[15px] font-bold text-ink lg:text-[17px]">{rs(p.price)}</span>
                   {original && (
-                    <span className="font-inter text-[12px] text-[#888888] line-through">{rs(original)}</span>
+                    <span className="font-inter text-[12px] text-ink-3 line-through">{rs(original)}</span>
                   )}
                 </div>
                 {original && (
-                  <span className="w-fit rounded bg-[#E7F6EC] px-1.5 py-0.5 font-inter text-[11px] font-semibold text-[#1B7A3D]">
+                  <span className="w-fit rounded bg-success-soft px-1.5 py-0.5 font-inter text-[11px] font-semibold text-success">
                     Save {rs(original - p.price)}
                     {p.discountPercentage ? ` (${p.discountPercentage}%)` : ""}
                   </span>
@@ -256,7 +256,7 @@ export default function CompareView() {
                   type="button"
                   onClick={() => addToCart(p)}
                   disabled={oos}
-                  className="btn-accent mt-auto h-9 rounded-[8px] font-inter text-[12px] font-semibold uppercase tracking-wide disabled:cursor-not-allowed disabled:opacity-40 lg:h-10 lg:text-[13px]"
+                  className="btn-accent btn-cart mt-auto h-9 rounded-[8px] font-inter text-[12px] font-semibold uppercase tracking-wide disabled:cursor-not-allowed disabled:opacity-40 lg:h-10 lg:text-[13px]"
                 >
                   {oos ? "Out of stock" : "Add to cart"}
                 </button>
@@ -267,16 +267,16 @@ export default function CompareView() {
           {/* Detail rows */}
           {visibleRows.map((row) => (
             <div key={row.label} className="contents">
-              <div className={`${labelCell} border-b border-[#EBEBEB]`}>{row.label}</div>
+              <div className={`${labelCell} border-b border-line`}>{row.label}</div>
               {row.cells.map((cell, i) => (
-                <div key={i} className={`${valueCell} border-b border-[#EBEBEB]`}>
+                <div key={i} className={`${valueCell} border-b border-line`}>
                   {cell}
                 </div>
               ))}
             </div>
           ))}
           {onlyDiff && visibleRows.length === 0 && (
-            <div className="col-span-full px-4 py-6 text-center font-inter text-[14px] text-[#555555]">
+            <div className="col-span-full px-4 py-6 text-center font-inter text-[14px] text-ink-2">
               These products don&apos;t differ in any listed detail other than price.
             </div>
           )}

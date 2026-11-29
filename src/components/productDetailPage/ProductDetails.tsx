@@ -117,7 +117,7 @@ export default function ProductDetails({
       <div className="w-full lg:w-[60%] flex flex-col lg:flex-row gap-3">
 
         {/* Main image — top on mobile, right on desktop */}
-        <div ref={mainImgRef} className="order-1 lg:order-2 w-full lg:flex-1 relative aspect-square overflow-hidden rounded-[10px] bg-[#F8F8F8] shadow-(--elev-2)">
+        <div ref={mainImgRef} className="order-1 lg:order-2 w-full lg:flex-1 relative aspect-square overflow-hidden rounded-[10px] bg-photo shadow-(--elev-2)">
           {mainImage ? (
             <Image
               src={mainImage.imageUrl}
@@ -142,7 +142,7 @@ export default function ProductDetails({
                 onClick={() => setSelectedImageIndex(idx)}
                 aria-label={`Show image ${idx + 1}`}
                 data-cursor={selectedImageIndex === idx ? "Showing" : "Show"}
-                className={`relative thumb-strip-item aspect-square overflow-hidden bg-[#F8F8F8] border-[0.5px] border-[#C9C9C9] transition-all ${
+                className={`relative thumb-strip-item aspect-square overflow-hidden bg-photo border-[0.5px] border-line-2 transition-all ${
                   selectedImageIndex === idx
                     ? "shadow-[0px_2px_4px_0px_#00000026]"
                     : "opacity-60 hover:opacity-90"
@@ -164,22 +164,22 @@ export default function ProductDetails({
       <div className="w-full lg:w-[40%] flex flex-col gap-0 lg:gap-6.25">
 
         {/* Stock status */}
-        <p className="font-inter font-normal text-[14px] lg:text-base leading-none uppercase tracking-normal text-[#4B4B4B]">
+        <p className="font-inter font-normal text-[14px] lg:text-base leading-none uppercase tracking-normal text-ink-2">
           {stockLabel}
         </p>
 
         {/* Name + Price (6px gap) */}
         <div className="flex flex-col gap-1.5 mt-2.5 lg:mt-0">
-          <h1 className="font-montserrat font-normal text-[18px] lg:text-2xl leading-tight text-black">
+          <h1 className="font-montserrat font-normal text-[18px] lg:text-2xl leading-tight text-ink">
             {product.name}
           </h1>
           <div className="flex items-center gap-2.5 flex-wrap">
             {hasDiscount && (
-              <span className="font-montserrat font-medium text-[14px] lg:text-[22px] leading-none text-[#B1A6A6] line-through">
+              <span className="font-montserrat font-medium text-[14px] lg:text-[22px] leading-none text-ink-3 line-through">
                 Rs. {product.originalPrice!.toLocaleString()}
               </span>
             )}
-            <span className="font-montserrat font-medium text-[20px] lg:text-[22px] leading-none text-black">
+            <span className="font-montserrat font-medium text-[20px] lg:text-[22px] leading-none text-ink">
               Rs. {product.price.toLocaleString()}
             </span>
             {hasDiscount && (
@@ -193,7 +193,7 @@ export default function ProductDetails({
         {/* Rating + share + wishlist */}
         <div className="flex items-center gap-3 mt-5 lg:mt-0">
           <StarDisplay rating={summary?.averageRating ?? 0} size={24} />
-          <span className="font-inter font-medium text-[20px] leading-none text-[#4B4B4B]">
+          <span className="font-inter font-medium text-[20px] leading-none text-ink-2">
             ({summary?.totalReviews ?? 0})
           </span>
           <div className="ml-auto flex items-center gap-4">
@@ -234,9 +234,9 @@ export default function ProductDetails({
         {/* Color selector (only when the product has color variants) */}
         {hasColors && (
           <div className="flex flex-col gap-2.5 mt-5 lg:mt-4">
-            <span className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-[#4B4B4B]">
+            <span className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink-2">
               Color:{" "}
-              <span className="font-medium text-black">
+              <span className="font-medium text-ink">
                 {selectedColor?.name ?? "Select"}
               </span>
             </span>
@@ -256,12 +256,12 @@ export default function ProductDetails({
                     }}
                     disabled={oos}
                     className={`relative h-9 w-9 rounded-full border-2 transition-all ${
-                      active ? "border-black" : "border-[#D4D4D4]"
+                      active ? "border-ink" : "border-line-2"
                     } ${oos ? "opacity-40 cursor-not-allowed" : "hover:border-primary"}`}
                     style={{ backgroundColor: color.hexCode || "#e5e7eb" }}
                   >
                     {oos && (
-                      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-black/60">
+                      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-ink/60">
                         ✕
                       </span>
                     )}
@@ -274,7 +274,7 @@ export default function ProductDetails({
 
         {/* Select Quantity + stepper + add to cart */}
         <div className="flex flex-col gap-2.5 mt-5 lg:mt-4">
-          <span className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-[#4B4B4B]">
+          <span className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink-2">
             Select Quantity
           </span>
           <div className="flex items-center gap-2.5">
@@ -283,18 +283,18 @@ export default function ProductDetails({
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 disabled={isOOS || quantity <= 1}
                 data-cursor-disabled={isOOS ? "Out of stock" : "Minimum is 1"}
-                className="w-10 h-10 border border-[#D4D4D4] rounded-[3px] flex items-center justify-center font-inter font-normal text-base uppercase disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-10 h-10 border border-line-2 rounded-[3px] flex items-center justify-center font-inter font-normal text-base uppercase disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 −
               </button>
-              <div className="w-10 h-10 border border-[#D4D4D4] rounded-[3px] flex items-center justify-center font-inter font-normal text-base uppercase">
+              <div className="w-10 h-10 border border-line-2 rounded-[3px] flex items-center justify-center font-inter font-normal text-base uppercase">
                 {quantity}
               </div>
               <button
                 onClick={() => setQuantity((q) => Math.min(effectiveStock, q + 1))}
                 disabled={isOOS || quantity >= effectiveStock}
                 data-cursor-disabled={isOOS ? "Out of stock" : `Only ${effectiveStock} in stock`}
-                className="w-10 h-10 border border-[#D4D4D4] rounded-[3px] flex items-center justify-center font-inter font-normal text-base uppercase disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-10 h-10 border border-line-2 rounded-[3px] flex items-center justify-center font-inter font-normal text-base uppercase disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 +
               </button>
@@ -303,7 +303,7 @@ export default function ProductDetails({
               onClick={handleAddToCart}
               disabled={isOOS}
               data-cursor-disabled="Out of stock"
-              className="btn-accent shrink-0 whitespace-nowrap h-10 min-w-40 font-inter font-semibold text-[14px] lg:text-base leading-none uppercase tracking-wide rounded-[8px] px-6 disabled:opacity-40 disabled:cursor-not-allowed disabled:grayscale"
+              className="btn-accent btn-cart shrink-0 whitespace-nowrap h-10 min-w-40 font-inter font-semibold text-[14px] lg:text-base leading-none uppercase tracking-wide rounded-[8px] px-6 disabled:opacity-40 disabled:cursor-not-allowed disabled:grayscale"
             >
               {isOOS ? "OUT OF STOCK" : "ADD TO CART"}
             </button>
@@ -315,7 +315,7 @@ export default function ProductDetails({
               type="button"
               onClick={() => void toggleCompare(product)}
               aria-pressed={mounted && isCompared(product.id)}
-              className="inline-flex items-center gap-1.5 font-inter text-[13px] lg:text-sm font-medium text-[#111111] underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-1.5 font-inter text-[13px] lg:text-sm font-medium text-ink underline-offset-4 hover:underline"
             >
               <Icon
                 icon={mounted && isCompared(product.id) ? "mdi:check-circle" : "mdi:compare-horizontal"}
@@ -343,12 +343,12 @@ export default function ProductDetails({
           </p>
           {product.brand && (
             <div className="flex flex-col gap-1.25">
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-black">Brand</p>
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-[#4B4B4B]">
+              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink">Brand</p>
+              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-ink-2">
                 {product.brand.slug ? (
                   <Link
                     href={`${ROUTES.BRAND}/${product.brand.slug}`}
-                    className="underline-offset-4 hover:text-black hover:underline"
+                    className="underline-offset-4 hover:text-ink hover:underline"
                   >
                     {product.brand.name}
                   </Link>
@@ -360,12 +360,12 @@ export default function ProductDetails({
           )}
           {product.category && (
             <div className="flex flex-col gap-1.25">
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-black">Product Type</p>
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-[#4B4B4B]">
+              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink">Product Type</p>
+              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-ink-2">
                 {product.category.slug ? (
                   <Link
                     href={`${ROUTES.CATEGORY}/${product.category.slug}`}
-                    className="underline-offset-4 hover:text-black hover:underline"
+                    className="underline-offset-4 hover:text-ink hover:underline"
                   >
                     {product.category.name}
                   </Link>
@@ -377,16 +377,16 @@ export default function ProductDetails({
           )}
           {product.countryOfOrigin && (
             <div className="flex flex-col gap-1.25">
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-black">Country of Origin</p>
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-[#4B4B4B]">
+              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink">Country of Origin</p>
+              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-ink-2">
                 {product.countryOfOrigin}
               </p>
             </div>
           )}
           {product.longDescription && (
             <div className="flex flex-col gap-1.25">
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-black">Description</p>
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-[#4B4B4B] whitespace-pre-line">
+              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink">Description</p>
+              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-ink-2 whitespace-pre-line">
                 {product.longDescription}
               </p>
             </div>

@@ -7,6 +7,8 @@ import { BRAND } from "@/config/brand";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, buildSiteJsonLd } from "@/lib/seo/jsonld";
 import { HERO_BOOT_SCRIPT, SCROLL_TOP_ON_RELOAD_SCRIPT } from "@/components/home/heroCircuit";
+import { THEME_BOOT_SCRIPT } from "@/lib/themeBoot";
+import ThemeSync from "@/components/providers/ThemeSync";
 
 const poppins = Poppins({
   weight: ["300", "400", "500", "600", "700"],
@@ -74,10 +76,12 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCROLL_TOP_ON_RELOAD_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: HERO_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body className={`${poppins.className} ${inter.variable} ${montserrat.variable}`}>
         {/* Store + website, on every page (product/category pages add their own). */}
         <JsonLd data={buildSiteJsonLd()} />
+        <ThemeSync />
         <ReduxProvider>
           <ConfirmProvider>{children}</ConfirmProvider>
         </ReduxProvider>

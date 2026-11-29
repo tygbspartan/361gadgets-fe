@@ -27,6 +27,38 @@ import SearchDropdown from "@/components/search/SearchDropdown";
 import { BRAND } from "@/config/brand";
 import WishlistFlyout from "@/components/wishlist/WishlistFlyout";
 import CartFlyout from "@/components/cart/CartFlyout";
+import { setTheme, useTheme } from "@/lib/theme";
+
+/* Dark mode switch in the account menu. The menu stays open so the shopper
+   sees the change and can flip it back. */
+function ThemeMenuItem() {
+  const theme = useTheme();
+  const dark = theme === "dark";
+  return (
+    <DropdownMenuItem
+      onSelect={(e) => {
+        e.preventDefault();
+        setTheme(dark ? "light" : "dark");
+      }}
+      role="menuitemcheckbox"
+      aria-checked={dark}
+      className="cursor-pointer justify-between"
+    >
+      <span className="flex items-center gap-2">
+        <Icon icon={dark ? "ph:moon-fill" : "ph:sun-bold"} className="h-4 w-4" />
+        Dark mode
+      </span>
+      <span
+        aria-hidden
+        className={`relative h-4.5 w-8 rounded-full transition-colors ${dark ? "bg-ink" : "bg-line-2"}`}
+      >
+        <span
+          className={`absolute top-0.5 h-3.5 w-3.5 rounded-full bg-surface shadow transition-[left] ${dark ? "left-4" : "left-0.5"}`}
+        />
+      </span>
+    </DropdownMenuItem>
+  );
+}
 
 interface Category {
   id: number;
@@ -261,7 +293,7 @@ export default function Navbar() {
         )} ${stepAside ? "bg-transparent" : "glass"}`}
       >
 
-        {/* ── Top Bar ── 91px via .nav-top-bar */}
+        {/* ── Top Bar ── 80px via .nav-top-bar */}
         <div ref={topBarRef} className="nav-top-bar">
           <div className="page-wrapper h-full">
             <div className="grid grid-cols-3 items-center h-full">
@@ -277,8 +309,8 @@ export default function Navbar() {
                 </button>
                 <div ref={searchContainerRef} className="hidden lg:flex items-center relative">
                 {searchOpen ? (
-                  <div className="flex items-center gap-2 w-112.5 h-10 border border-black rounded-[20px] px-3 bg-white">
-                    <Icon icon="ic:outline-search" width={18} height={18} className="text-black shrink-0" />
+                  <div className="flex items-center gap-2 w-112.5 h-10 border border-ink rounded-[20px] px-3 bg-surface">
+                    <Icon icon="ic:outline-search" width={18} height={18} className="text-ink shrink-0" />
                     <input
                       autoFocus
                       type="text"
@@ -286,14 +318,14 @@ export default function Navbar() {
                       onChange={(e) => setSearchQuery(e.target.value)}
                       onKeyDown={handleSearchKeyDown}
                       placeholder="Type here to search"
-                      className="flex-1 outline-none text-sm text-black bg-transparent placeholder:text-gray-400"
+                      className="flex-1 outline-none text-sm text-ink bg-transparent placeholder:text-gray-400"
                     />
                     <button
                       onClick={closeSearch}
                       className="shrink-0 hover:opacity-60 transition-opacity"
                       aria-label="Close search"
                     >
-                      <X className="h-4 w-4 text-black" />
+                      <X className="h-4 w-4 text-ink" />
                     </button>
                   </div>
                 ) : (
@@ -308,7 +340,7 @@ export default function Navbar() {
 
                 {/* Search dropdown */}
                 {searchOpen && debouncedQuery.length >= 3 && (
-                  <div className="absolute top-full left-0 mt-2 w-112.5 bg-white rounded-lg shadow-lg border border-[#E2E4E5] overflow-hidden z-50">
+                  <div className="absolute top-full left-0 mt-2 w-112.5 bg-surface rounded-lg shadow-lg border border-line overflow-hidden z-50">
                     {searchFetching ? (
                       <SearchResultsSkeleton />
                     ) : searchResults && searchResults.length > 0 ? (
@@ -323,9 +355,9 @@ export default function Navbar() {
                                 key={product.id}
                                 href={`${ROUTES.PRODUCT}/${product.slug}`}
                                 onClick={closeSearch}
-                                className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors border-b border-[#F0F0F0] last:border-0"
+                                className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors border-b border-line last:border-0"
                               >
-                                <div className="relative shrink-0 w-10 h-10 border border-[#E2E4E5] bg-[#F8F8F8] overflow-hidden rounded">
+                                <div className="relative shrink-0 w-10 h-10 border border-line bg-photo overflow-hidden rounded">
                                   {primaryImg ? (
                                     <Image src={primaryImg} alt={product.name} fill className="object-cover" />
                                   ) : (
@@ -333,16 +365,16 @@ export default function Navbar() {
                                   )}
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                  <p className="font-inter font-medium text-[13px] leading-none text-black line-clamp-1">
+                                  <p className="font-inter font-medium text-[13px] leading-none text-ink line-clamp-1">
                                     {product.name}
                                   </p>
                                   {product.brand && (
-                                    <p className="font-inter font-normal text-[11px] leading-none text-[#575F6E] mt-1">
+                                    <p className="font-inter font-normal text-[11px] leading-none text-ink-2 mt-1">
                                       {product.brand.name}
                                     </p>
                                   )}
                                 </div>
-                                <span className="font-montserrat font-semibold text-[13px] leading-none text-black shrink-0">
+                                <span className="font-montserrat font-semibold text-[13px] leading-none text-ink shrink-0">
                                   Rs. {Number(product.price).toLocaleString("en-NP")}
                                 </span>
                               </Link>
@@ -354,7 +386,7 @@ export default function Navbar() {
                             router.push(`${ROUTES.PRODUCTS}?search=${encodeURIComponent(searchQuery.trim())}`);
                             closeSearch();
                           }}
-                          className="w-full px-4 py-3 text-center font-inter font-medium text-[13px] text-primary hover:bg-gray-50 transition-colors border-t border-[#F0F0F0]"
+                          className="w-full px-4 py-3 text-center font-inter font-medium text-[13px] text-primary hover:bg-gray-50 transition-colors border-t border-line"
                         >
                           See all results for &ldquo;{searchQuery}&rdquo;
                         </button>
@@ -381,7 +413,7 @@ export default function Navbar() {
                     alt={BRAND.name}
                     height={55}
                     width={200}
-                    className={`w-20 h-auto lg:w-auto lg:h-11.5 transition-opacity duration-700 ${STEP_EASE} ${stepDelay(
+                    className={`logo-on-light w-20 h-auto lg:w-auto lg:h-11.5 transition-opacity duration-700 ${STEP_EASE} ${stepDelay(
                       "delay-250",
                     )} ${stepAside ? "opacity-0" : "opacity-100"}`}
                     priority
@@ -392,7 +424,7 @@ export default function Navbar() {
                     aria-hidden
                     height={55}
                     width={200}
-                    className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${STEP_EASE} ${stepDelay(
+                    className={`logo-on-dark absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${STEP_EASE} ${stepDelay(
                       "delay-250",
                     )} ${stepAside ? "opacity-100" : "opacity-0"}`}
                   />
@@ -455,6 +487,8 @@ export default function Navbar() {
                             Profile Settings
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
+                          <ThemeMenuItem />
+                          <DropdownMenuSeparator />
                           <DropdownMenuItem onClick={handleLogout} className="text-primary cursor-pointer">
                             Logout
                           </DropdownMenuItem>
@@ -469,6 +503,8 @@ export default function Navbar() {
                           <DropdownMenuItem onClick={() => router.push(ROUTES.REGISTER)} className="cursor-pointer">
                             Sign Up
                           </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <ThemeMenuItem />
                         </>
                       )}
                     </DropdownMenuContent>
@@ -613,7 +649,7 @@ export default function Navbar() {
 
         {/* ── Mobile Menu ── */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t bg-white">
+          <div className="lg:hidden border-t bg-surface">
             <div className="page-wrapper py-4 space-y-4">
               <SearchDropdown isMobile />
 

@@ -23,27 +23,27 @@ export default function FaqSection({
       <div className="w-fit mx-auto lg:mx-0 mb-5">
         <h2
           id="faq-heading"
-          className="font-montserrat font-medium text-[18px] lg:text-2xl leading-tight text-black text-center lg:text-left"
+          className="font-montserrat font-medium text-[18px] lg:text-2xl leading-tight text-ink text-center lg:text-left"
         >
           {title}
         </h2>
         <div className="heading-rule -mx-4 mt-1.5" />
       </div>
-      <div className="border border-[#E5E5E5] rounded-[6px] divide-y divide-[#EFEFEF]">
+      <div className="border border-line rounded-[6px] divide-y divide-line">
         {items.map((faq, i) => (
           <details key={i} className="group" open={i === 0}>
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-4 py-3.5 hover:bg-[#FAFAFA] [&::-webkit-details-marker]:hidden">
-              <h3 className="font-montserrat text-[14px] lg:text-[15px] font-medium leading-snug text-[#111111]">
+            <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-4 py-3.5 hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+              <h3 className="font-montserrat text-[14px] lg:text-[15px] font-medium leading-snug text-ink">
                 {faq.question.trim()}
               </h3>
               <span
                 aria-hidden
-                className="mt-0.5 shrink-0 text-[18px] leading-none text-[#555555] transition-transform group-open:rotate-45"
+                className="mt-0.5 shrink-0 text-[18px] leading-none text-ink-2 transition-transform group-open:rotate-45"
               >
                 +
               </span>
             </summary>
-            <p className="px-4 pb-4 font-inter text-[13px] lg:text-[14px] leading-6 text-[#4B4B4B] whitespace-pre-line">
+            <p className="px-4 pb-4 font-inter text-[13px] lg:text-[14px] leading-6 text-ink-2 whitespace-pre-line">
               {faq.answer.trim()}
             </p>
           </details>

@@ -108,14 +108,14 @@ export default function CartFlyout({ open, onClose }: Props) {
   return (
     <ResponsiveFlyout open={open} onClose={onClose}>
         {/* ── Header ── */}
-        <div className="h-15.5 flex items-center justify-center shrink-0 lg:border-b-[0.5px] border-[#B9B7B7]">
+        <div className="h-15.5 flex items-center justify-center shrink-0 lg:border-b-[0.5px] border-line-2">
           <div className="relative pb-2">
             <div className="flex items-center gap-2">
               <Icon
                 icon="mdi:shopping-outline"
                 width={20}
                 height={20}
-                className="text-black"
+                className="text-ink"
               />
               <span className="font-inter font-medium text-base leading-none tracking-normal">
                 My Cart
@@ -141,7 +141,7 @@ export default function CartFlyout({ open, onClose }: Props) {
             <>
               {/* Select All / Deselect All */}
               <div
-                className="flex items-center gap-2 pb-3 border-b border-[#e5e5e5] cursor-pointer"
+                className="flex items-center gap-2 pb-3 border-b border-line cursor-pointer"
                 onClick={toggleSelectAll}
               >
                 <input
@@ -183,7 +183,7 @@ export default function CartFlyout({ open, onClose }: Props) {
                     />
 
                     {/* Image */}
-                    <Link href={`${ROUTES.PRODUCT}/${product?.slug}`} onClick={onClose} data-cursor="View" className="relative shrink-0 w-19 h-19 lg:w-30 lg:h-30 border-[0.5px] border-[#C9C9C9] overflow-hidden block">
+                    <Link href={`${ROUTES.PRODUCT}/${product?.slug}`} onClick={onClose} data-cursor="View" className="relative shrink-0 w-19 h-19 lg:w-30 lg:h-30 border-[0.5px] border-line-2 overflow-hidden block bg-photo">
                       {primaryImage ? (
                         <Image
                           src={primaryImage}
@@ -208,7 +208,7 @@ export default function CartFlyout({ open, onClose }: Props) {
                       <Link href={`${ROUTES.PRODUCT}/${product?.slug}`} onClick={onClose}>
                         <p
                           className={`font-montserrat font-medium text-[14px] lg:text-base leading-tight hover:text-primary transition-colors ${
-                            isOOS ? "text-[#747373]" : "text-foreground"
+                            isOOS ? "text-ink-3" : "text-foreground"
                           }`}
                         >
                           {product?.name}
@@ -221,15 +221,15 @@ export default function CartFlyout({ open, onClose }: Props) {
                           onClick={() => changeQty(item, -1)}
                           disabled={isOOS || qty <= 1}
                           data-cursor-disabled={isOOS ? "Out of stock" : "Minimum is 1"}
-                          className={`px-[9.5px] py-1.5 lg:p-0 lg:w-8.75 lg:h-8.75 border border-[#C9C9C9] flex items-center justify-center font-inter text-[9.6px] lg:text-sm font-normal leading-none uppercase lg:normal-case ${
-                            isOOS ? "text-[#747373]" : ""
+                          className={`px-[9.5px] py-1.5 lg:p-0 lg:w-8.75 lg:h-8.75 border border-line-2 flex items-center justify-center font-inter text-[9.6px] lg:text-sm font-normal leading-none uppercase lg:normal-case ${
+                            isOOS ? "text-ink-3" : ""
                           } disabled:cursor-not-allowed disabled:opacity-40`}
                         >
                           −
                         </button>
                         <div
-                          className={`px-[9.5px] py-1.5 lg:p-0 lg:w-8.75 lg:h-8.75 border border-[#C9C9C9] flex items-center justify-center font-inter text-[9.6px] lg:text-sm font-normal leading-none uppercase lg:normal-case ${
-                            isOOS ? "text-[#747373]" : ""
+                          className={`px-[9.5px] py-1.5 lg:p-0 lg:w-8.75 lg:h-8.75 border border-line-2 flex items-center justify-center font-inter text-[9.6px] lg:text-sm font-normal leading-none uppercase lg:normal-case ${
+                            isOOS ? "text-ink-3" : ""
                           }`}
                         >
                           {qty}
@@ -238,8 +238,8 @@ export default function CartFlyout({ open, onClose }: Props) {
                           onClick={() => changeQty(item, 1)}
                           disabled={isOOS || qty >= stock}
                           data-cursor-disabled={isOOS ? "Out of stock" : `Only ${stock} in stock`}
-                          className={`px-[9.5px] py-1.5 lg:p-0 lg:w-8.75 lg:h-8.75 border border-[#C9C9C9] flex items-center justify-center font-inter text-[9.6px] lg:text-sm font-normal leading-none uppercase lg:normal-case ${
-                            isOOS ? "text-[#747373]" : ""
+                          className={`px-[9.5px] py-1.5 lg:p-0 lg:w-8.75 lg:h-8.75 border border-line-2 flex items-center justify-center font-inter text-[9.6px] lg:text-sm font-normal leading-none uppercase lg:normal-case ${
+                            isOOS ? "text-ink-3" : ""
                           } disabled:cursor-not-allowed disabled:opacity-40`}
                         >
                           +
@@ -264,7 +264,7 @@ export default function CartFlyout({ open, onClose }: Props) {
                       <div className="flex-1 flex items-center">
                         <span
                           className={`font-montserrat font-semibold text-[12px] lg:text-base leading-none ${
-                            isOOS ? "text-[#747373]" : "text-foreground"
+                            isOOS ? "text-ink-3" : "text-foreground"
                           }`}
                         >
                           Rs.{" "}
@@ -274,7 +274,7 @@ export default function CartFlyout({ open, onClose }: Props) {
                     </div>
                   </div>
                   {idx < cartItems.length - 1 && (
-                    <div className="lg:hidden ml-7 border-t border-[#E5E5E5]" />
+                    <div className="lg:hidden ml-7 border-t border-line" />
                   )}
                   </Fragment>
                 );
@@ -284,7 +284,7 @@ export default function CartFlyout({ open, onClose }: Props) {
         </div>
 
         {/* ── Footer ── */}
-        <div className="shrink-0 px-6 pt-4 pb-8 lg:pb-4 border-t-[0.5px] border-[#B9B7B7] space-y-3">
+        <div className="shrink-0 px-6 pt-4 pb-8 lg:pb-4 border-t-[0.5px] border-line-2 space-y-3">
           {/* Total + Shipping rows */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
@@ -299,7 +299,7 @@ export default function CartFlyout({ open, onClose }: Props) {
               <span className="font-montserrat lg:font-inter font-medium text-[14px] lg:text-base leading-none shrink-0">
                 Shipping
               </span>
-              <span className="font-montserrat font-light lg:font-normal text-[14px] lg:text-base text-[#434242] leading-none text-right">
+              <span className="font-montserrat font-light lg:font-normal text-[14px] lg:text-base text-ink-2 leading-none text-right">
                 Cost will appear on checkout
               </span>
             </div>

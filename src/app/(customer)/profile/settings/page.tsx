@@ -27,18 +27,18 @@ function InfoField({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="font-inter font-normal text-[12px] lg:text-[14px] leading-none text-[#4B4B4B]">
+      <label className="font-inter font-normal text-[12px] lg:text-[14px] leading-none text-ink-2">
         {label}
       </label>
       <div className="relative">
-        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] pointer-events-none">
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-4 pointer-events-none">
           <Icon icon={icon} width={18} height={18} />
         </div>
         <input
           type="text"
           value={value}
           readOnly
-          className="w-full h-10 pl-9 pr-3 border border-[#C9C9C9] rounded-[3px] bg-[#F8F8F8] font-inter lg:font-montserrat font-normal text-[14px] leading-6 lg:leading-normal tracking-[0.02em] lg:tracking-normal text-justify lg:text-left text-[#4B4B4B] outline-none cursor-default select-none"
+          className="w-full h-10 pl-9 pr-3 border border-line-2 rounded-[3px] bg-surface-2 font-inter lg:font-montserrat font-normal text-[14px] leading-6 lg:leading-normal tracking-[0.02em] lg:tracking-normal text-justify lg:text-left text-ink-2 outline-none cursor-default select-none"
         />
       </div>
     </div>
@@ -55,13 +55,13 @@ function InfoCard({
   value: string;
 }) {
   return (
-    <div className="flex items-center gap-3 border border-[#D4D4D4] rounded-[5px] bg-[#F8F8F8] px-4 py-3">
-      <Icon icon={icon} width={20} height={20} className="shrink-0 text-[#575F6E]" />
+    <div className="flex items-center gap-3 border border-line-2 rounded-[5px] bg-surface-2 px-4 py-3">
+      <Icon icon={icon} width={20} height={20} className="shrink-0 text-ink-2" />
       <div className="flex flex-col gap-1">
-        <span className="font-montserrat font-normal text-[12px] leading-4 text-[#575F6E]">
+        <span className="font-montserrat font-normal text-[12px] leading-4 text-ink-2">
           {label}
         </span>
-        <span className="font-montserrat font-medium text-[14px] leading-none text-black">
+        <span className="font-montserrat font-medium text-[14px] leading-none text-ink">
           {value}
         </span>
       </div>
@@ -81,7 +81,7 @@ export default function ProfileSettingsPage() {
     <div className="flex flex-col gap-5">
       {/* Page title — centered on mobile, left-aligned on desktop */}
       <div className="w-fit mx-auto lg:mx-0 text-center">
-        <h1 className="font-montserrat font-medium text-[18px] lg:text-[24px] leading-none text-black">
+        <h1 className="font-montserrat font-medium text-[18px] lg:text-[24px] leading-none text-ink">
           My Profile
         </h1>
         <div className="heading-rule -mx-4 mt-1.5" />
@@ -91,8 +91,8 @@ export default function ProfileSettingsPage() {
       <ProfileNavMobile />
 
       {/* Profile Information */}
-      <div className="border border-[#E2E4E5] rounded-lg px-5 lg:px-8 py-5 flex flex-col gap-5">
-        <h2 className="font-montserrat font-semibold text-[20px] leading-7 text-black">
+      <div className="border border-line rounded-lg px-5 lg:px-8 py-5 flex flex-col gap-5">
+        <h2 className="font-montserrat font-semibold text-[20px] leading-7 text-ink">
           Profile Information
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -104,8 +104,8 @@ export default function ProfileSettingsPage() {
       </div>
 
       {/* Account Information */}
-      <div className="border border-[#E2E4E5] rounded-lg px-5 lg:px-8 py-5 flex flex-col gap-5">
-        <h2 className="font-montserrat font-semibold text-[20px] leading-7 text-black">
+      <div className="border border-line rounded-lg px-5 lg:px-8 py-5 flex flex-col gap-5">
+        <h2 className="font-montserrat font-semibold text-[20px] leading-7 text-ink">
           Account Information
         </h2>
         <div className="flex flex-col gap-3">

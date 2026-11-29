@@ -7,6 +7,10 @@
    sections, like the footer, so they still fit in one screen. */
 @custom-variant short (@media (max-height: 800px));
 
+/* `dark:` follows the store's own switch (data-theme on <html>, set only on
+   store pages), not the operating system. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* ============================================================================
    LIGHT THEME — monochrome
    Greyscale only; hue is reserved for meaning (success, failure, discount).
@@ -53,6 +57,26 @@
   --color-input: #e5e5e5;
   --color-ring: #111111; /* fallback; actual value set from BRAND.primaryColor in layout.tsx */
 
+  /* Store palette. Use these, not hex values, in store components, so the
+     dark theme (bottom of the :root section) can swap them in one place.
+     ink = text from strongest to faintest, on-ink = text on an ink fill,
+     surface = cards and panels, line = borders, photo = the backdrop behind
+     product photos (stays light in dark mode). */
+  --color-ink: #111111;
+  --color-ink-2: #4b4b4b;
+  --color-ink-3: #747373;
+  --color-ink-4: #9ca3af;
+  --color-on-ink: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f8f8f8;
+  --color-surface-3: #e9e9e9;
+  --color-line: #e5e5e5;
+  --color-line-2: #c9c9c9;
+  --color-photo: #f9fafb;
+  --color-photo-2: #f3f4f6;
+  --color-success: #1b7a3d;
+  --color-success-soft: #e7f6ec;
+
   --radius: 0.5rem;
 }
 
@@ -86,7 +110,7 @@
   /* Total height of the sticky navbar (top bar + category strip); the hero
      subtracts it to end exactly at the fold. Navbar overwrites this with the
      measured height once it mounts — these are the pre-hydration fallbacks:
-     48px below lg, 91px top bar + 62px category strip at lg. */
+     48px below lg, 80px top bar + 62px category strip at lg. */
   --nav-h: 48px;
 
   /* How far the section below rides up over the hero. The hero adds this back
@@ -105,8 +129,123 @@
 
 @media (min-width: 1024px) {
   :root {
-    --nav-h: 153px;
+    --nav-h: 142px;
   }
+}
+
+/* ============================================================================
+   DARK THEME — "Charcoal"
+   Applied when <html data-theme="dark">, which ThemeSync sets only on store
+   pages (never /admin). Black and white swap; the brand red is unchanged.
+   The page gets a soft charcoal gradient instead of pure black, and product
+   photos keep a light backdrop so white-background shots don't glow.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #1a1a1a;
+  --color-foreground: #f2f2f2;
+  --color-card: #2a2a2a;
+  --color-card-foreground: #f2f2f2;
+  --color-popover: #2a2a2a;
+  --color-popover-foreground: #f2f2f2;
+  /* !important: <html> also sets these inline from BRAND.primaryColor. */
+  --color-primary: #f2f2f2 !important;
+  --color-ring: #f2f2f2 !important;
+  --color-primary-foreground: #1a1a1a;
+  --color-secondary: #303030;
+  --color-secondary-foreground: #f2f2f2;
+  --color-muted: #303030;
+  --color-muted-foreground: #a3a3a3;
+  --color-accent: #333333;
+  --color-accent-foreground: #f2f2f2;
+  --color-border: #383838;
+  --color-input: #4a4a4a;
+
+  --color-ink: #f2f2f2;
+  --color-ink-2: #cfcfcf;
+  --color-ink-3: #a3a3a3;
+  --color-ink-4: #7d7d7d;
+  --color-on-ink: #1a1a1a;
+  --color-surface: #2a2a2a;
+  --color-surface-2: #303030;
+  --color-surface-3: #3a3a3a;
+  --color-line: #383838;
+  --color-line-2: #4a4a4a;
+  --color-photo: #ececec;
+  --color-photo-2: #e2e2e2;
+  --color-success: #7fd69c;
+  --color-success-soft: #173d25;
+
+  /* Tailwind's grey scale, reversed, for the gray-* classes in store pages. */
+  --color-gray-50: #262626;
+  --color-gray-100: #2e2e2e;
+  --color-gray-200: #3a3a3a;
+  --color-gray-300: #525252;
+  --color-gray-400: #8a8a8a;
+  --color-gray-500: #a3a3a3;
+  --color-gray-600: #bdbdbd;
+  --color-gray-700: #d4d4d4;
+  --color-gray-800: #e5e5e5;
+  --color-gray-900: #f2f2f2;
+
+  /* On a dark canvas, depth comes from a deeper shadow. */
+  --elev-1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 0 rgb(0 0 0 / 0.35);
+  --elev-2: 0 2px 4px -1px rgb(0 0 0 / 0.35), 0 4px 12px -2px rgb(0 0 0 / 0.45);
+  --elev-3: 0 4px 8px -2px rgb(0 0 0 / 0.4), 0 12px 28px -6px rgb(0 0 0 / 0.6);
+}
+
+:root[data-theme="dark"] body {
+  background: linear-gradient(180deg, #1a1a1a 0%, #262626 100%) fixed;
+}
+
+/* Navbar: the white logo (stacked behind the black one) shows instead. */
+:root[data-theme="dark"] .logo-on-light {
+  opacity: 0 !important;
+}
+:root[data-theme="dark"] .logo-on-dark {
+  opacity: 1 !important;
+}
+
+/* Add to cart stays a dark button in dark mode (other black buttons flip to
+   white). The faint outline keeps it distinct from the charcoal cards. */
+:root[data-theme="dark"] .btn-cart {
+  background-color: #0f0f0f;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), var(--elev-1);
+}
+:root[data-theme="dark"] .btn-cart:hover:not(:disabled) {
+  background-color: #000000;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28), var(--elev-2);
+}
+:root[data-theme="dark"] .btn-cart:active:not(:disabled) {
+  background-color: #000000;
+}
+
+/* Darker scrollbars for menus and dropdowns. */
+:root[data-theme="dark"] * {
+  scrollbar-color: #4a4a4a transparent;
+}
+:root[data-theme="dark"] *::-webkit-scrollbar-thumb,
+:root[data-theme="dark"] .search-dropdown::-webkit-scrollbar-thumb {
+  background: #4a4a4a;
+  background-clip: padding-box;
+}
+:root[data-theme="dark"] .search-dropdown::-webkit-scrollbar-track {
+  background: #2a2a2a;
+}
+
+/* Brand logos keep their own colours, so their tiles stay light. */
+:root[data-theme="dark"] .brand-tile-logo {
+  background: var(--color-photo);
+}
+
+/* Homepage hero and the 404 page: the circuit board in charcoal. */
+:root[data-theme="dark"] .hero {
+  --hero-bg: #1f1f1f;
+  --hero-trace: #343434;
+  --hero-node: #474747;
+  --hero-pulse: #5c5c5c;
 }
 
 /* Scroll cue: a slow dip rather than Tailwind's animate-bounce, which is too
@@ -534,7 +673,7 @@
 }
 
 /* Top bar: non-standard 0.5px border can't be done with Tailwind.
-   Mobile uses 12px top/bottom padding; desktop uses a fixed 91px height. */
+   Mobile uses 12px top/bottom padding; desktop uses a fixed 80px height. */
 /*
  * No bottom border. The bar is translucent glass, so over the black hero it
  * renders around #c7c7c7 — a #e5e5e5 hairline was *lighter* than the bar and
@@ -548,7 +687,7 @@
 
 @media (min-width: 1024px) {
   .nav-top-bar {
-    height: 91px;
+    height: 80px;
     padding-top: 0;
     padding-bottom: 0;
   }
@@ -601,7 +740,7 @@
 
   /* White card on a white page, separated by a hairline plus the faintest lift. */
   .surface-card {
-    background: #ffffff;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     box-shadow: var(--elev-1);
   }
@@ -651,7 +790,7 @@
    * the border colour sit directly on whatever is behind.
    */
   .glass {
-    background: rgba(255, 255, 255, 0.78);
+    background: color-mix(in srgb, var(--color-background) 78%, transparent);
     background-clip: padding-box;
     backdrop-filter: saturate(120%) blur(12px);
     -webkit-backdrop-filter: saturate(120%) blur(12px);
@@ -663,7 +802,7 @@
 
   /* Dark-to-mid gradient text for headings. */
   .text-gradient {
-    background: linear-gradient(135deg, #0f0f0f 0%, #6b6b6b 100%);
+    background: linear-gradient(135deg, var(--color-ink) 0%, var(--color-ink-3) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

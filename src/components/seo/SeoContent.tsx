@@ -47,19 +47,19 @@ export default function SeoContent({ content }: { content: string | null | undef
   return (
     // Set apart from the product grid in a light grey panel, text spanning its
     // full width.
-    <section className="rounded-2xl bg-[#F5F5F5] px-5 py-7 lg:px-10 lg:py-10">
-      <div className="space-y-4 font-inter text-[14px] lg:text-[15px] leading-7 text-[#4B4B4B]">
+    <section className="rounded-2xl bg-surface-2 px-5 py-7 lg:px-10 lg:py-10">
+      <div className="space-y-4 font-inter text-[14px] lg:text-[15px] leading-7 text-ink-2">
       {blocks.map((b, i) => {
         switch (b.kind) {
           case "h2":
             return (
-              <h2 key={i} className="pt-2 font-montserrat text-[18px] lg:text-[22px] font-semibold leading-tight text-[#111111] first:pt-0">
+              <h2 key={i} className="pt-2 font-montserrat text-[18px] lg:text-[22px] font-semibold leading-tight text-ink first:pt-0">
                 {b.text}
               </h2>
             );
           case "h3":
             return (
-              <h3 key={i} className="pt-1 font-montserrat text-[15px] lg:text-[17px] font-semibold text-[#111111]">
+              <h3 key={i} className="pt-1 font-montserrat text-[15px] lg:text-[17px] font-semibold text-ink">
                 {b.text}
               </h3>
             );

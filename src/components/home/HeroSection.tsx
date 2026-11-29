@@ -21,13 +21,13 @@ export default function HeroSection() {
           Everything marked data-hero-clear is kept clear of the circuit board. */}
       <div className="hero-copy page-wrapper relative z-10 flex flex-1 flex-col items-center pt-10 pb-[calc(var(--hero-overlap)+8px)]">
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <h1 data-hero-clear className="font-montserrat text-[clamp(38px,5.4vw,80px)] font-bold uppercase leading-[0.98] tracking-[-0.02em] text-[#111111]">
+          <h1 data-hero-clear className="font-montserrat text-[clamp(38px,5.4vw,80px)] font-bold uppercase leading-[0.98] tracking-[-0.02em] text-ink">
             <span className="block overflow-hidden">
               <span className="hero-boot hero-slide block" style={{ animationDelay: "0.25s" }}>
                 Premium Tech.
               </span>
             </span>{" "}
-            <span className="block overflow-hidden text-[#8A8A8A]">
+            <span className="block overflow-hidden text-ink-3">
               <span className="hero-boot hero-slide block" style={{ animationDelay: "0.38s" }}>
                 Zero Compromise<span className="text-(--hero-accent)">.</span>
               </span>
@@ -36,7 +36,7 @@ export default function HeroSection() {
 
           <p
             data-hero-clear
-            className="hero-boot hero-rise mt-6 max-w-lg font-inter text-[14px] leading-relaxed text-[#555555] lg:text-[17px]"
+            className="hero-boot hero-rise mt-6 max-w-lg font-inter text-[14px] leading-relaxed text-ink-2 lg:text-[17px]"
             style={{ animationDelay: "0.6s" }}
           >
             {BRAND.description.trim()}
@@ -49,14 +49,14 @@ export default function HeroSection() {
           >
             <Link
               href={ROUTES.PRODUCTS}
-              className="hero-btn inline-flex items-center gap-2 rounded-full bg-[#111111] px-8 py-3.5 font-montserrat text-[13px] font-semibold uppercase tracking-[0.08em] text-white lg:text-[14px]"
+              className="hero-btn inline-flex items-center gap-2 rounded-full bg-ink px-8 py-3.5 font-montserrat text-[13px] font-semibold uppercase tracking-[0.08em] text-on-ink lg:text-[14px]"
             >
               Shop All Gear
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href={`${ROUTES.PRODUCTS}?sortBy=createdAt&sortOrder=desc`}
-              className="hero-btn inline-flex items-center gap-2 rounded-full border border-[#111111]/25 px-8 py-3.5 font-montserrat text-[13px] font-semibold uppercase tracking-[0.08em] text-[#111111] lg:text-[14px]"
+              className="hero-btn inline-flex items-center gap-2 rounded-full border border-ink/25 px-8 py-3.5 font-montserrat text-[13px] font-semibold uppercase tracking-[0.08em] text-ink lg:text-[14px]"
             >
               New Arrivals
             </Link>
@@ -70,10 +70,10 @@ export default function HeroSection() {
           className="hero-boot hero-rise pointer-events-none mt-8 flex shrink-0 flex-col items-center gap-2.5"
           style={{ animationDelay: "0.95s" }}
         >
-          <span className="rounded-full bg-(--hero-bg) px-2 font-inter text-[10px] font-medium uppercase tracking-[0.22em] text-[#555555] shadow-[0_0_16px_12px_var(--hero-bg)] lg:text-[11px]">
+          <span className="rounded-full bg-(--hero-bg) px-2 font-inter text-[10px] font-medium uppercase tracking-[0.22em] text-ink-2 shadow-[0_0_16px_12px_var(--hero-bg)] lg:text-[11px]">
             Scroll down to shop your favourite gadgets
           </span>
-          <ChevronDown className="animate-scroll-cue h-5 w-5 text-[#111111]" strokeWidth={1.5} />
+          <ChevronDown className="animate-scroll-cue h-5 w-5 text-ink" strokeWidth={1.5} />
         </div>
       </div>
     </HeroStage>

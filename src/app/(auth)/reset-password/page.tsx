@@ -9,8 +9,8 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 
 const INPUT =
-  "w-full h-11 border border-[#C9C9C9] rounded-[5px] px-3 bg-white font-inter font-normal text-sm text-black placeholder:text-[#9CA3AF] outline-none focus:border-primary transition-colors";
-const LABEL = "font-montserrat font-normal text-[14px] leading-tight text-black";
+  "w-full h-11 border border-line-2 rounded-[5px] px-3 bg-surface font-inter font-normal text-sm text-ink placeholder:text-ink-4 outline-none focus:border-primary transition-colors";
+const LABEL = "font-montserrat font-normal text-[14px] leading-tight text-ink";
 
 function PasswordInput({
   value,
@@ -35,7 +35,7 @@ function PasswordInput({
       <button
         type="button"
         onClick={() => setShow((s) => !s)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-foreground transition-colors"
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-4 hover:text-foreground transition-colors"
       >
         <Icon icon={show ? "mdi:eye-off-outline" : "mdi:eye-outline"} width={18} height={18} />
       </button>
@@ -79,15 +79,15 @@ function ResetPasswordContent() {
   };
 
   return (
-    <div className="w-108.25 bg-white rounded-[5px] border-[0.5px] border-[#EDE9E9] shadow-[0px_2px_2px_0px_#0000001A] px-10 py-8.75 flex flex-col">
+    <div className="w-108.25 bg-surface rounded-[5px] border-[0.5px] border-line shadow-[0px_2px_2px_0px_#0000001A] px-10 py-8.75 flex flex-col">
       {success ? (
         <>
-          <h1 className="font-montserrat font-semibold text-[28px] leading-[1.3] tracking-[-0.01em] text-center text-black">
+          <h1 className="font-montserrat font-semibold text-[28px] leading-[1.3] tracking-[-0.01em] text-center text-ink">
             Password Reset!
           </h1>
           <div className="mt-7.5 flex flex-col items-center gap-4 text-center">
             <Icon icon="mdi:check-circle-outline" width={52} height={52} className="text-green-500" />
-            <p className="font-inter font-normal text-[16px] leading-tight text-[#000000B2]">
+            <p className="font-inter font-normal text-[16px] leading-tight text-ink-2">
               Your password has been successfully reset. Redirecting you to sign in…
             </p>
           </div>
@@ -101,12 +101,12 @@ function ResetPasswordContent() {
       ) : (
         <>
           {/* Title */}
-          <h1 className="font-montserrat font-semibold text-[28px] leading-[1.3] tracking-[-0.01em] text-center text-black">
+          <h1 className="font-montserrat font-semibold text-[28px] leading-[1.3] tracking-[-0.01em] text-center text-ink">
             Reset Password
           </h1>
 
           {/* Description */}
-          <p className="mt-7.5 font-inter font-normal text-[16px] leading-tight text-justify text-[#000000B2]">
+          <p className="mt-7.5 font-inter font-normal text-[16px] leading-tight text-justify text-ink-2">
             Enter a new password below.
           </p>
 
@@ -142,7 +142,7 @@ function ResetPasswordContent() {
             </button>
 
             {/* Remember your password — 30px below */}
-            <p className="mt-7.5 font-montserrat font-normal text-[14px] leading-tight text-center text-[#000000B2]">
+            <p className="mt-7.5 font-montserrat font-normal text-[14px] leading-tight text-center text-ink-2">
               Remember your password?{" "}
               <Link
                 href={ROUTES.LOGIN}
@@ -160,7 +160,7 @@ function ResetPasswordContent() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<Loader2 className="w-8 h-8 animate-spin text-black" />}>
+    <Suspense fallback={<Loader2 className="w-8 h-8 animate-spin text-ink" />}>
       <ResetPasswordContent />
     </Suspense>
   );

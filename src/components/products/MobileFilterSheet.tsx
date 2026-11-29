@@ -75,7 +75,7 @@ export default function MobileFilterSheet({ open, onClose, children }: Props) {
           onPointerCancel={onPointerUp}
           className="shrink-0 pt-3 pb-2 flex justify-center cursor-grab active:cursor-grabbing touch-none"
         >
-          <div className="w-10 h-1 rounded-full bg-[#D4D4D4]" />
+          <div className="w-10 h-1 rounded-full bg-surface-3" />
         </div>
 
         {/* Scrollable content */}

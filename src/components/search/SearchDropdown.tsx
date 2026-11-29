@@ -110,8 +110,8 @@ export default function SearchDropdown({
       className={`relative ${isMobile ? "w-full" : "flex-1 max-w-2xl"}`}
     >
       {/* Search Input — styled like the desktop inline search pill */}
-      <div className="flex items-center gap-2 h-10 border border-black rounded-[20px] px-3 bg-white">
-        <Search className="h-4.5 w-4.5 text-black shrink-0" />
+      <div className="flex items-center gap-2 h-10 border border-ink rounded-[20px] px-3 bg-surface">
+        <Search className="h-4.5 w-4.5 text-ink shrink-0" />
         <input
           ref={inputRef}
           type="text"
@@ -122,7 +122,7 @@ export default function SearchDropdown({
           }
           onKeyDown={handleKeyDown}
           placeholder="Type here to search"
-          className="flex-1 outline-none text-[14px] text-black bg-transparent placeholder:text-gray-400"
+          className="flex-1 outline-none text-[14px] text-ink bg-transparent placeholder:text-gray-400"
         />
 
         {(isLoading || isFetching) && (
@@ -132,7 +132,7 @@ export default function SearchDropdown({
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg max-h-[500px] overflow-y-auto z-50">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-surface border border-gray-200 rounded-lg shadow-lg max-h-[500px] overflow-y-auto z-50">
           {/* Loading State */}
           {(isLoading || isFetching) && debouncedQuery.length >= 2 && (
             <SearchResultsSkeleton />
@@ -198,7 +198,7 @@ export default function SearchDropdown({
                           className="flex items-center gap-3 p-3 hover:bg-gray-50 transition-colors"
                         >
                           {/* Product Image */}
-                          <div className="relative w-16 h-16 flex-shrink-0 bg-gray-100 rounded overflow-hidden">
+                          <div className="relative w-16 h-16 flex-shrink-0 bg-photo-2 rounded overflow-hidden">
                             <Image
                               src={imageUrl}
                               alt={product.name}

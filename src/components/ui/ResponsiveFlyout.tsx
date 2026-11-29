@@ -127,7 +127,7 @@ export default function ResponsiveFlyout({ open, onClose, children }: Props) {
             /* Closed = also visibility:hidden (after the slide finishes, via the
                visibility transition), so the off-screen sheet is never painted,
                focusable or read out by screen readers. */
-            className={`pointer-events-auto flex-1 min-h-0 flex flex-col bg-white rounded-t-[20px] overflow-hidden ${
+            className={`pointer-events-auto flex-1 min-h-0 flex flex-col bg-surface rounded-t-[20px] overflow-hidden ${
               open ? "visible" : "invisible"
             } ${dragging ? "" : "transition-[transform,visibility] duration-300 ease-out"}`}
           >
@@ -139,7 +139,7 @@ export default function ResponsiveFlyout({ open, onClose, children }: Props) {
               onPointerCancel={onPointerUp}
               className="shrink-0 pt-3 pb-2 flex justify-center cursor-grab active:cursor-grabbing touch-none"
             >
-              <div className="w-10 h-1 rounded-full bg-[#D4D4D4]" />
+              <div className="w-10 h-1 rounded-full bg-surface-3" />
             </div>
             {children}
           </div>
@@ -148,7 +148,7 @@ export default function ResponsiveFlyout({ open, onClose, children }: Props) {
         /* Desktop: right-side panel */
         <div
           style={{ width: extraWide ? "calc(40% + 250px)" : "40%" }}
-          className={`fixed top-0 right-0 h-full max-w-[90%] bg-white z-60 flex flex-col transition-[transform,visibility] duration-300 ease-in-out ${
+          className={`fixed top-0 right-0 h-full max-w-[90%] bg-surface z-60 flex flex-col transition-[transform,visibility] duration-300 ease-in-out ${
             open ? "visible translate-x-0" : "invisible translate-x-full"
           }`}
         >

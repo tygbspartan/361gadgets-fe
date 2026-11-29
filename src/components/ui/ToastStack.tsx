@@ -71,7 +71,7 @@ function ToastCard({ toast, onClose }: { toast: ToastItem; onClose: () => void }
   const isPositive = toast.variant === "positive";
   return (
     <div
-      className={`w-84.5 rounded-xl border bg-white flex items-start gap-4 py-3.75 px-5 shadow-lg pointer-events-auto ${
+      className={`w-84.5 rounded-xl border bg-surface flex items-start gap-4 py-3.75 px-5 shadow-lg pointer-events-auto ${
         isPositive ? "border-[#1FA74C]" : "border-[#C01726]"
       }`}
     >
@@ -82,11 +82,11 @@ function ToastCard({ toast, onClose }: { toast: ToastItem; onClose: () => void }
         className={`shrink-0 mt-0.5 ${isPositive ? "text-[#1FA74C]" : "text-[#C01726]"}`}
       />
       <div className="flex-1 min-w-0">
-        <p className="font-montserrat font-semibold text-sm leading-[1.4] capitalize text-black">
+        <p className="font-montserrat font-semibold text-sm leading-[1.4] capitalize text-ink">
           {toast.title}
         </p>
         {toast.description && (
-          <p className="font-inter font-normal text-xs leading-[1.6] text-[#4B4B4B] mt-0.5">
+          <p className="font-inter font-normal text-xs leading-[1.6] text-ink-2 mt-0.5">
             {toast.description}
           </p>
         )}

@@ -54,8 +54,8 @@ export default function ShippingDetails({
   return (
     <div className="flex flex-col gap-5 lg:gap-6">
       {/* Shipping Information */}
-      <div className="border border-[#E2E4E5] rounded-lg p-6">
-        <h2 className="font-montserrat font-semibold text-[18px] lg:text-[20px] leading-none text-black mb-6">
+      <div className="border border-line rounded-lg p-6">
+        <h2 className="font-montserrat font-semibold text-[18px] lg:text-[20px] leading-none text-ink mb-6">
           Shipping Information
         </h2>
 
@@ -168,8 +168,8 @@ export default function ShippingDetails({
               <p className="text-xs text-red-600 mt-1">{formErrors.city}</p>
             )}
             <div className="flex items-start gap-1.5 mt-1.5">
-              <Icon icon="ph:info-thin" width={14} height={14} className="text-[#575F6E] shrink-0 mt-px" />
-              <p className="font-montserrat font-light text-[11px] lg:text-[12px] leading-4 text-[#575F6E]">
+              <Icon icon="ph:info-thin" width={14} height={14} className="text-ink-2 shrink-0 mt-px" />
+              <p className="font-montserrat font-light text-[11px] lg:text-[12px] leading-4 text-ink-2">
                 Inside Kathmandu Valley: {rs(shippingRates.insideValley)}<br />
                 Outside Valley: {rs(shippingRates.outsideValley)}.
                 {shippingRates.freeOver > 0 && (
@@ -260,8 +260,8 @@ export default function ShippingDetails({
       </div>
 
       {/* Payment Method */}
-      <div className="border border-[#E2E4E5] rounded-lg p-6">
-        <h2 className="font-montserrat font-semibold text-[18px] lg:text-[20px] leading-none text-black mb-6">
+      <div className="border border-line rounded-lg p-6">
+        <h2 className="font-montserrat font-semibold text-[18px] lg:text-[20px] leading-none text-ink mb-6">
           Payment Method
         </h2>
 
@@ -274,10 +274,10 @@ export default function ShippingDetails({
             <label htmlFor="cod" className="flex-1 cursor-pointer flex items-center gap-3">
               <Icon icon="iconoir:wallet" width={20} height={20} className="text-gray-600 shrink-0" />
               <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-3">
-                <span className="font-montserrat font-medium text-[14px] leading-none text-black">
+                <span className="font-montserrat font-medium text-[14px] leading-none text-ink">
                   Cash on Delivery
                 </span>
-                <span className="font-montserrat font-normal text-[12px] leading-4 text-[#575F6E]">
+                <span className="font-montserrat font-normal text-[12px] leading-4 text-ink-2">
                   Pay with cash when your order is delivered
                 </span>
               </div>
@@ -290,10 +290,10 @@ export default function ShippingDetails({
               <div className="flex items-center gap-3">
                 <Icon icon="bx:qr" width={20} height={20} className="text-gray-600 shrink-0" />
                 <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-3">
-                  <span className="font-montserrat font-medium text-[14px] leading-none text-black">
+                  <span className="font-montserrat font-medium text-[14px] leading-none text-ink">
                     Pay via QR (eSewa)
                   </span>
-                  <span className="font-montserrat font-normal text-[12px] leading-4 text-[#575F6E]">
+                  <span className="font-montserrat font-normal text-[12px] leading-4 text-ink-2">
                     Scan QR code and pay using eSewa
                   </span>
                 </div>
@@ -304,7 +304,7 @@ export default function ShippingDetails({
                   {/* QR image + instructions — stacked on mobile, side by side on desktop */}
                   <div className="flex flex-col lg:flex-row gap-5 items-start">
                     {/* QR Image */}
-                    <div className="relative shrink-0 w-60 h-60 border border-[#C9C9C9] rounded-[20px] bg-white overflow-hidden">
+                    <div className="relative shrink-0 w-60 h-60 border border-line-2 rounded-[20px] bg-photo overflow-hidden">
                       <Image
                         src={ESEWA_QR_CODE}
                         alt="eSewa QR Code"
@@ -316,7 +316,7 @@ export default function ShippingDetails({
 
                     {/* Instructions */}
                     <div className="flex flex-col gap-2">
-                      <p className="font-montserrat font-semibold text-[12px] leading-4 text-[#575F6E]">
+                      <p className="font-montserrat font-semibold text-[12px] leading-4 text-ink-2">
                         Payment Instructions:
                       </p>
                       <ol className="flex flex-col gap-1.5">
@@ -330,7 +330,7 @@ export default function ShippingDetails({
                         ].map((step, i) => (
                           <li
                             key={i}
-                            className="font-montserrat font-semibold text-[12px] leading-4 text-[#575F6E]"
+                            className="font-montserrat font-semibold text-[12px] leading-4 text-ink-2"
                           >
                             {i + 1}. {step}
                           </li>
@@ -357,8 +357,8 @@ export default function ShippingDetails({
                       </p>
                     )}
                     <div className="flex items-start gap-1.5 mt-1.5">
-                      <Icon icon="ph:info-thin" width={14} height={14} className="text-[#575F6E] shrink-0 mt-px" />
-                      <p className="font-montserrat font-light text-[11px] lg:text-[12px] leading-4 text-[#575F6E]">
+                      <Icon icon="ph:info-thin" width={14} height={14} className="text-ink-2 shrink-0 mt-px" />
+                      <p className="font-montserrat font-light text-[11px] lg:text-[12px] leading-4 text-ink-2">
                         After Payment, enter the transaction code shown in eSewa.
                       </p>
                     </div>

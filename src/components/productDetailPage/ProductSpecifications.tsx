@@ -28,17 +28,17 @@ export default function ProductSpecifications({ product }: Props) {
       {/* A plain two-column table: the name in a shaded column, the value right
           beside it (left-aligned), one row per spec. Capped in width so a value
           never ends up far from its name on wide screens. */}
-      <div className="max-w-4xl overflow-hidden rounded-xl border border-[#E5E5E5]">
-        <dl className="divide-y divide-[#EBEBEB]">
+      <div className="max-w-4xl overflow-hidden rounded-xl border border-line">
+        <dl className="divide-y divide-line">
           {rows.map((row) => (
             <div
               key={row.id}
               className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:grid-cols-[14rem_minmax(0,1fr)]"
             >
-              <dt className="bg-[#F6F6F6] px-3.5 py-3 font-inter text-[13px] font-medium leading-5 text-[#111111] sm:px-5 lg:text-[14px]">
+              <dt className="bg-surface-2 px-3.5 py-3 font-inter text-[13px] font-medium leading-5 text-ink sm:px-5 lg:text-[14px]">
                 {row.key}
               </dt>
-              <dd className="px-3.5 py-3 font-inter text-[13px] leading-5 text-[#3A3A3A] break-words sm:px-5 lg:text-[14px]">
+              <dd className="px-3.5 py-3 font-inter text-[13px] leading-5 text-ink break-words sm:px-5 lg:text-[14px]">
                 {row.value}
               </dd>
             </div>

@@ -103,7 +103,7 @@ export default function ProductFilters({
 
   const optionClass = (active: boolean) =>
     `w-full text-left font-inter font-normal text-[14px] leading-7 transition-colors ${
-      active ? "text-primary" : "text-[#4B4B4B] hover:text-primary"
+      active ? "text-primary" : "text-ink-2 hover:text-primary"
     }`;
 
   return (
@@ -115,7 +115,7 @@ export default function ProductFilters({
         }`}
       >
         <div className="w-fit">
-          <h2 className="font-montserrat font-medium text-[18px] leading-7 text-black text-center">
+          <h2 className="font-montserrat font-medium text-[18px] leading-7 text-ink text-center">
             Filters
           </h2>
           <div className="heading-rule -mx-4 mt-1" />

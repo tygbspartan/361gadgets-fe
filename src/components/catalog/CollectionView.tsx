@@ -50,7 +50,7 @@ export default function CollectionView({
       >
         {/* SEO intro copy (rendered only when present) */}
         {intro && intro.trim() && (
-          <div className="mb-6 max-w-4xl font-inter text-[14px] lg:text-base leading-6 text-[#4B4B4B] whitespace-pre-line">
+          <div className="mb-6 max-w-4xl font-inter text-[14px] lg:text-base leading-6 text-ink-2 whitespace-pre-line">
             {intro}
           </div>
         )}
@@ -76,13 +76,13 @@ export default function CollectionView({
           <nav aria-label="Pagination" className="mt-12 flex justify-end">
             <div className="flex items-center gap-2 flex-wrap">
               {page > 1 && (
-                <Link href={hrefForPage(page - 1)} rel="prev" className="px-3 py-2 border border-[#E9E9E9] rounded-sm text-[14px] text-[#313131] hover:border-primary hover:text-primary">
+                <Link href={hrefForPage(page - 1)} rel="prev" className="px-3 py-2 border border-line rounded-sm text-[14px] text-ink hover:border-primary hover:text-primary">
                   Back
                 </Link>
               )}
               {pages.map((p, i) =>
                 p === "…" ? (
-                  <span key={`e${i}`} className="px-1 text-[14px] text-[#313131]">…</span>
+                  <span key={`e${i}`} className="px-1 text-[14px] text-ink">…</span>
                 ) : (
                   <Link
                     key={p}
@@ -91,7 +91,7 @@ export default function CollectionView({
                     className={`px-3 py-2 border rounded-sm text-[14px] ${
                       p === page
                         ? "bg-primary text-primary-foreground border-primary font-bold"
-                        : "border-[#E9E9E9] text-[#313131] hover:border-primary hover:text-primary"
+                        : "border-line text-ink hover:border-primary hover:text-primary"
                     }`}
                   >
                     {p}
@@ -99,7 +99,7 @@ export default function CollectionView({
                 )
               )}
               {page < totalPages && (
-                <Link href={hrefForPage(page + 1)} rel="next" className="px-3 py-2 border border-[#E9E9E9] rounded-sm text-[14px] text-[#313131] hover:border-primary hover:text-primary">
+                <Link href={hrefForPage(page + 1)} rel="next" className="px-3 py-2 border border-line rounded-sm text-[14px] text-ink hover:border-primary hover:text-primary">
                   Next
                 </Link>
               )}
@@ -108,7 +108,7 @@ export default function CollectionView({
         )}
       </CollectionFilterLayout>
 
-      {footer && <div className="space-y-10 border-t border-[#E9E9E9] pt-10">{footer}</div>}
+      {footer && <div className="space-y-10 border-t border-line pt-10">{footer}</div>}
     </div>
   );
 }

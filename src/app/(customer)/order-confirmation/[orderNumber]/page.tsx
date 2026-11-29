@@ -56,15 +56,15 @@ export default function OrderConfirmationPage() {
             </span>
             <p className={eyebrowClass}>Order confirmed</p>
           </div>
-          <h1 className="mt-5 font-montserrat text-[30px] font-semibold leading-[1.05] tracking-[-0.02em] text-[#111111] lg:text-[44px]">
+          <h1 className="mt-5 font-montserrat text-[30px] font-semibold leading-[1.05] tracking-[-0.02em] text-ink lg:text-[44px]">
             Thank you for your order<span className="text-(--brand-accent)">.</span>
           </h1>
-          <p className="mt-4 max-w-md font-inter text-[15px] leading-relaxed text-[#555555]">
+          <p className="mt-4 max-w-md font-inter text-[15px] leading-relaxed text-ink-2">
             We&apos;ve received your order and it&apos;s now being processed.
             {order && (
               <>
                 {" "}A confirmation has been sent to{" "}
-                <span className="wrap-anywhere font-medium text-[#111111]">{order.shippingEmail}</span>.
+                <span className="wrap-anywhere font-medium text-ink">{order.shippingEmail}</span>.
               </>
             )}
           </p>
@@ -76,12 +76,12 @@ export default function OrderConfirmationPage() {
             <ol className="mt-4 grid gap-4 sm:grid-cols-3 sm:gap-6">
               {NEXT_STEPS.map((step, i) => (
                 <li key={step.title} className="flex gap-3 sm:flex-col sm:gap-2.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-(--hairline-strong) font-montserrat text-[12px] font-semibold text-[#111111]">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-(--hairline-strong) font-montserrat text-[12px] font-semibold text-ink">
                     {i + 1}
                   </span>
                   <div className="pt-0.5 sm:pt-0">
-                    <p className="font-montserrat text-[14px] font-semibold text-[#111111]">{step.title}</p>
-                    <p className="mt-0.5 font-inter text-[13px] leading-relaxed text-[#555555]">{step.body}</p>
+                    <p className="font-montserrat text-[14px] font-semibold text-ink">{step.title}</p>
+                    <p className="mt-0.5 font-inter text-[13px] leading-relaxed text-ink-2">{step.body}</p>
                   </div>
                 </li>
               ))}
@@ -99,7 +99,7 @@ export default function OrderConfirmationPage() {
             {isAuthenticated && (
               <Link
                 href={ROUTES.ORDERS_HISTORY}
-                className="inline-flex items-center justify-center rounded-[3px] border border-(--hairline-strong) px-6 py-3 font-inter text-sm font-medium text-[#111111] transition-colors hover:bg-secondary"
+                className="inline-flex items-center justify-center rounded-[3px] border border-(--hairline-strong) px-6 py-3 font-inter text-sm font-medium text-ink transition-colors hover:bg-secondary"
               >
                 View my orders
               </Link>
@@ -108,11 +108,11 @@ export default function OrderConfirmationPage() {
 
           <p className="mt-8 border-t border-border pt-5 font-inter text-[13px] leading-relaxed text-muted-foreground">
             Questions about your order? Email{" "}
-            <a href={`mailto:${CONTACT.email}`} className="text-[#111111] underline underline-offset-2 hover:text-(--brand-accent)">
+            <a href={`mailto:${CONTACT.email}`} className="text-ink underline underline-offset-2 hover:text-(--brand-accent)">
               {CONTACT.email}
             </a>{" "}
             or call{" "}
-            <a href={`tel:${CONTACT.phone.tel}`} className="whitespace-nowrap text-[#111111] underline underline-offset-2 hover:text-(--brand-accent)">
+            <a href={`tel:${CONTACT.phone.tel}`} className="whitespace-nowrap text-ink underline underline-offset-2 hover:text-(--brand-accent)">
               {CONTACT.phone.label}
             </a>
             .
@@ -147,12 +147,12 @@ function OrderMeta({ orderNumber, order }: { orderNumber: string; order?: Order 
       <div className="col-span-2 sm:col-span-1">
         <dt className={eyebrowClass}>Order number</dt>
         <dd className="mt-1.5 flex items-center gap-2">
-          <span className="break-all font-montserrat text-[15px] sm:break-normal sm:whitespace-nowrap font-semibold text-[#111111]">{orderNumber}</span>
+          <span className="break-all font-montserrat text-[15px] sm:break-normal sm:whitespace-nowrap font-semibold text-ink">{orderNumber}</span>
           <button
             type="button"
             onClick={copy}
             aria-label={copied ? "Order number copied" : "Copy order number"}
-            className="shrink-0 rounded-[3px] p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-[#111111]"
+            className="shrink-0 rounded-[3px] p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-ink"
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           </button>
@@ -162,11 +162,11 @@ function OrderMeta({ orderNumber, order }: { orderNumber: string; order?: Order 
         <>
           <div>
             <dt className={eyebrowClass}>Placed on</dt>
-            <dd className="mt-1.5 font-inter text-[15px] text-[#111111]">{placedOn}</dd>
+            <dd className="mt-1.5 font-inter text-[15px] text-ink">{placedOn}</dd>
           </div>
           <div>
             <dt className={eyebrowClass}>Payment</dt>
-            <dd className="mt-1.5 font-inter text-[15px] text-[#111111]">{PAYMENT_LABELS[order.paymentMethod]}</dd>
+            <dd className="mt-1.5 font-inter text-[15px] text-ink">{PAYMENT_LABELS[order.paymentMethod]}</dd>
           </div>
         </>
       )}
@@ -188,9 +188,9 @@ function OrderSummaryCard({ order }: { order: Order }) {
   ].filter(Boolean);
 
   return (
-    <aside className="rounded-md border border-border bg-[#FAFAFA] p-5 sm:p-6">
+    <aside className="rounded-md border border-border bg-surface-2 p-5 sm:p-6">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="font-montserrat text-[16px] font-semibold text-[#111111]">Order summary</h2>
+        <h2 className="font-montserrat text-[16px] font-semibold text-ink">Order summary</h2>
         <span className="font-inter text-[13px] text-muted-foreground">
           {itemCount} {itemCount === 1 ? "item" : "items"}
         </span>
@@ -199,18 +199,18 @@ function OrderSummaryCard({ order }: { order: Order }) {
       <ul className="mt-5 max-h-72 divide-y divide-border overflow-y-auto pr-1">
         {order.items.map((item) => (
           <li key={item.id} className="flex items-center gap-3 py-3 first:pt-0">
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[3px] border border-border bg-white">
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[3px] border border-border bg-photo">
               {item.productImage && (
                 <Image src={item.productImage} alt={item.productName} fill sizes="56px" className="object-cover" />
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="line-clamp-2 font-montserrat text-[13px] font-medium leading-snug text-[#111111]">
+              <p className="line-clamp-2 font-montserrat text-[13px] font-medium leading-snug text-ink">
                 {item.productName}
               </p>
               <p className="mt-0.5 font-inter text-[12px] text-muted-foreground">Qty {item.quantity}</p>
             </div>
-            <p className="shrink-0 font-inter text-[13px] font-medium text-[#111111]">
+            <p className="shrink-0 font-inter text-[13px] font-medium text-ink">
               {formatPrice(Number(item.subtotal))}
             </p>
           </li>
@@ -228,15 +228,15 @@ function OrderSummaryCard({ order }: { order: Order }) {
           />
         )}
         <div className="flex items-baseline justify-between border-t border-border pt-3">
-          <dt className="font-montserrat font-semibold text-[#111111]">Total</dt>
-          <dd className="font-montserrat text-[18px] font-semibold text-[#111111]">{formatPrice(Number(order.total))}</dd>
+          <dt className="font-montserrat font-semibold text-ink">Total</dt>
+          <dd className="font-montserrat text-[18px] font-semibold text-ink">{formatPrice(Number(order.total))}</dd>
         </div>
       </dl>
 
       <div className="mt-6 border-t border-border pt-5">
         <h3 className={eyebrowClass}>Delivering to</h3>
-        <address className="mt-2 font-inter text-[14px] not-italic leading-relaxed text-[#555555]">
-          <span className="font-medium text-[#111111]">{order.shippingFullName}</span>
+        <address className="mt-2 font-inter text-[14px] not-italic leading-relaxed text-ink-2">
+          <span className="font-medium text-ink">{order.shippingFullName}</span>
           <br />
           {address.join(", ")}
           <br />
@@ -250,29 +250,29 @@ function OrderSummaryCard({ order }: { order: Order }) {
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className="text-[#555555]">{label}</dt>
-      <dd className="text-[#111111]">{value}</dd>
+      <dt className="text-ink-2">{label}</dt>
+      <dd className="text-ink">{value}</dd>
     </div>
   );
 }
 
 function SummarySkeleton() {
   return (
-    <div className="animate-pulse rounded-md border border-border bg-[#FAFAFA] p-5 sm:p-6" aria-hidden>
-      <div className="h-4 w-32 rounded bg-[#E9E9E9]" />
+    <div className="animate-pulse rounded-md border border-border bg-surface-2 p-5 sm:p-6" aria-hidden>
+      <div className="h-4 w-32 rounded bg-surface-3" />
       {[0, 1].map((i) => (
         <div key={i} className="mt-5 flex items-center gap-3">
-          <div className="h-14 w-14 rounded-[3px] bg-[#E9E9E9]" />
+          <div className="h-14 w-14 rounded-[3px] bg-surface-3" />
           <div className="flex-1 space-y-2">
-            <div className="h-3 w-3/4 rounded bg-[#E9E9E9]" />
-            <div className="h-3 w-1/4 rounded bg-[#E9E9E9]" />
+            <div className="h-3 w-3/4 rounded bg-surface-3" />
+            <div className="h-3 w-1/4 rounded bg-surface-3" />
           </div>
         </div>
       ))}
       <div className="mt-6 space-y-2 border-t border-border pt-4">
-        <div className="h-3 w-full rounded bg-[#E9E9E9]" />
-        <div className="h-3 w-full rounded bg-[#E9E9E9]" />
-        <div className="h-4 w-full rounded bg-[#E9E9E9]" />
+        <div className="h-3 w-full rounded bg-surface-3" />
+        <div className="h-3 w-full rounded bg-surface-3" />
+        <div className="h-4 w-full rounded bg-surface-3" />
       </div>
     </div>
   );
