@@ -18,10 +18,11 @@ import {
 import { Send, Loader2, CheckCircle, AlertCircle } from "lucide-react";
 
 interface Props {
-  type: "brand" | "category";
+  type: "brand" | "category" | "product";
 }
 
-// Vendor-facing button: opens a dialog to request a new brand/category.
+// Vendor-facing button: opens a dialog to request a new brand, category or
+// product for the catalogue.
 // Submitting emails the platform admin (does not create anything directly).
 export default function RequestCatalogButton({ type }: Props) {
   const [open, setOpen] = useState(false);
@@ -34,7 +35,7 @@ export default function RequestCatalogButton({ type }: Props) {
 
   const [createRequest, { isLoading }] = useCreateCatalogRequestMutation();
 
-  const label = type === "brand" ? "Brand" : "Category";
+  const label = type === "brand" ? "Brand" : type === "product" ? "Product" : "Category";
 
   const reset = () => {
     setName("");
@@ -106,7 +107,7 @@ export default function RequestCatalogButton({ type }: Props) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={
-                type === "brand" ? "e.g. Anker" : "e.g. Wireless Chargers"
+                type === "brand" ? "e.g. Anker" : type === "product" ? "e.g. Anker Nano Charger 45W" : "e.g. Wireless Chargers"
               }
               className="mt-2"
             />

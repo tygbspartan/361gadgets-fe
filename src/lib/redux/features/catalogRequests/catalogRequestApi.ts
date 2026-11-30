@@ -3,7 +3,7 @@ import { baseQueryWithAuth } from "../../baseQuery";
 import { API_ENDPOINTS } from "@/constants/api";
 
 export interface CatalogRequestDto {
-  type: "brand" | "category";
+  type: "brand" | "category" | "product";
   name: string;
   note?: string;
   parentName?: string;

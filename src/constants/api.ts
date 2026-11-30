@@ -16,7 +16,7 @@ export const API_ENDPOINTS = {
 
   // Products
   PRODUCTS: "/products",
-  PRODUCTS_ADMIN: "/products/admin/list", // own products (superadmin: all, ?ownerId=)
+  PRODUCTS_ADMIN: "/products/admin/list", // catalogue (superadmin manages; vendors browse to add offers; ?vendorId=)
   PRODUCTS_COMPARE: "/products/compare", // ?ids=1,2,3 (max 3)
   PRODUCT_BY_ID: (id: number) => `/products/${id}`,
   PRODUCT_BY_SLUG: (slug: string) => `/products/slug/${slug}`,

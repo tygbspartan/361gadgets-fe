@@ -19,7 +19,7 @@ export interface CheckoutRequest {
   cartItemIds?: number[];
   // Guest checkout: line items sent directly (no server-side cart). Ignored
   // by the backend when the request is authenticated.
-  items?: { productId: number; quantity: number }[];
+  items?: { productId: number; quantity: number; colorId?: number; offerId?: number }[];
 }
 
 // ← UPDATED: Order directly in data, not nested
@@ -75,7 +75,7 @@ export interface DiscountValidationRequest {
   code: string;
   // The server prices these itself and works out which ones the code covers
   // (a vendor's code only applies to that vendor's products).
-  items: { productId: number; quantity: number }[];
+  items: { productId: number; quantity: number; offerId?: number; colorId?: number }[];
 }
 
 export interface DiscountValidationResponse {

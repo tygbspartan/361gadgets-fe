@@ -78,10 +78,13 @@ export default function CheckoutPage() {
     if (user?.email) setShippingInfo((prev) => ({ ...prev, email: user.email }));
   }, [user]);
 
-  const checkoutItems =
+  // Lines whose seller no longer offers the product can't be bought; the cart
+  // shows them as unavailable, and checkout leaves them out.
+  const checkoutItems = (
     cartItemIds && cartItemIds.length > 0
       ? cartItems.filter((i) => cartItemIds.includes(i.id))
-      : cartItems;
+      : cartItems
+  ).filter((i) => !i.unavailable);
 
   const subtotal = checkoutItems.reduce((sum, item) => {
     const price =
@@ -137,7 +140,12 @@ export default function CheckoutPage() {
     try {
       const result = await validateDiscount({
         code: discountCode,
-        items: checkoutItems.map((i) => ({ productId: i.productId, quantity: i.quantity })),
+        items: checkoutItems.map((i) => ({
+          productId: i.productId,
+          quantity: i.quantity,
+          offerId: i.offerId ?? undefined,
+          colorId: i.colorId ?? undefined,
+        })),
       }).unwrap();
       if (result.data.valid && result.data.discount) {
         setAppliedDiscount(result.data.discount);
@@ -210,13 +218,14 @@ export default function CheckoutPage() {
         customerNote: customerNote.trim() || undefined,
         discountCode: appliedDiscount?.code || undefined,
         // Authenticated: server reads the cart by ids. Guest: send line items.
-        cartItemIds:
-          !isGuest && cartItemIds && cartItemIds.length > 0 ? cartItemIds : undefined,
+        // (always the lines being bought, so unavailable ones are never sent).
+        cartItemIds: !isGuest ? checkoutItems.map((i) => i.id) : undefined,
         items: isGuest
           ? checkoutItems.map((i) => ({
               productId: i.productId,
               quantity: i.quantity,
               colorId: i.colorId ?? undefined,
+              offerId: i.offerId ?? undefined,
             }))
           : undefined,
       }).unwrap();

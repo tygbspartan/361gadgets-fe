@@ -50,6 +50,7 @@ export default function GuestSync() {
               productId: item.productId,
               quantity: item.quantity,
               colorId: item.colorId ?? undefined,
+              offerId: item.offerId ?? undefined,
             })),
           }).unwrap();
         } catch {

@@ -33,7 +33,7 @@ export const cartApi = createApi({
     // The backend caps quantities at available stock and skips unavailable items.
     mergeCart: builder.mutation<
       CartApiResponse,
-      { items: { productId: number; quantity: number; colorId?: number }[] }
+      { items: { productId: number; quantity: number; colorId?: number; offerId?: number }[] }
     >({
       query: (body) => ({
         url: "/cart/merge",

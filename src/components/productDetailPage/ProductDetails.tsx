@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 import { Icon } from "@iconify/react";
-import { Product } from "@/types/product.types";
+import { Offer, Product } from "@/types/product.types";
+import ProductOffers, { AuthorisedBadge, SponsoredTag, isSponsored, offerStockFor, vendorName } from "./ProductOffers";
 import { useCart } from "@/lib/redux/features/cart/useCart";
 import { useWishlist } from "@/lib/redux/features/wishlist/useWishlist";
 import { useCompare } from "@/lib/redux/features/compare/useCompare";
@@ -61,14 +62,27 @@ export default function ProductDetails({
 
   const mainImage = images[selectedImageIndex];
 
-  const hasDiscount =
-    product.originalPrice != null && product.originalPrice > product.price;
-  const saveAmount = hasDiscount ? product.originalPrice! - product.price : 0;
+  // Vendor offers, already ranked by the server. The buy box uses the top one
+  // that has stock for the chosen colour, unless the shopper picks another.
+  const offers = product.offers ?? [];
+  const [chosenOfferId, setChosenOfferId] = useState<number | null>(null);
+  const colorKey = selectedColor?.id ?? null;
+  const chosen = offers.find((o) => o.id === chosenOfferId);
+  const buyOffer: Offer | null =
+    (chosen && offerStockFor(chosen, colorKey) > 0 ? chosen : null) ??
+    offers.find((o) => offerStockFor(o, colorKey) > 0) ??
+    offers[0] ??
+    null;
 
-  // Stock reflects the selected color when the product has color variants.
-  const effectiveStock = hasColors
-    ? selectedColor?.stockQuantity ?? 0
-    : product.stockQuantity;
+  const price = buyOffer ? Number(buyOffer.price) : product.price;
+  const originalPrice = buyOffer
+    ? buyOffer.originalPrice != null ? Number(buyOffer.originalPrice) : null
+    : product.originalPrice;
+  const hasDiscount = originalPrice != null && originalPrice > price;
+  const saveAmount = hasDiscount ? originalPrice! - price : 0;
+
+  // Stock is the buy-box offer's (for the selected colour).
+  const effectiveStock = buyOffer ? offerStockFor(buyOffer, colorKey) : 0;
   const isOOS = effectiveStock === 0;
   const isLowStock = !isOOS && effectiveStock <= product.lowStockThreshold;
   const stockLabel = isOOS
@@ -82,13 +96,30 @@ export default function ProductDetails({
       showToast({ icon: "hugeicons:alert-02", title: "Please select a color", variant: "negative" });
       return;
     }
+    if (!buyOffer) return;
     const rect = mainImgRef.current?.getBoundingClientRect();
     if (rect && mainImage) flyToCart(rect, mainImage.imageUrl);
     try {
-      await addToCart(product, quantity, selectedColor?.id);
+      await addToCart(product, quantity, selectedColor?.id, buyOffer);
       setQuantity(1);
       showToast({ icon: "hugeicons:shopping-cart-check-in-02", title: "Added to Cart!", variant: "positive" });
     } catch {}
+  };
+
+  // "Add to cart" on a row of the offers list: that seller, quantity 1.
+  const handleAddOffer = async (offer: Offer) => {
+    if (hasColors && !selectedColor) {
+      showToast({ icon: "hugeicons:alert-02", title: "Please select a color", variant: "negative" });
+      return;
+    }
+    const rect = mainImgRef.current?.getBoundingClientRect();
+    if (rect && mainImage) flyToCart(rect, mainImage.imageUrl);
+    try {
+      await addToCart(product, 1, selectedColor?.id, offer);
+      showToast({ icon: "hugeicons:shopping-cart-check-in-02", title: `Added from ${vendorName(offer)}`, variant: "positive" });
+    } catch {
+      showToast({ icon: "mdi:alert-circle", title: "Couldn't add to cart", variant: "negative" });
+    }
   };
 
   const handleWishlist = async () => {
@@ -176,11 +207,11 @@ export default function ProductDetails({
           <div className="flex items-center gap-2.5 flex-wrap">
             {hasDiscount && (
               <span className="font-montserrat font-medium text-[14px] lg:text-[22px] leading-none text-ink-3 line-through">
-                Rs. {product.originalPrice!.toLocaleString()}
+                Rs. {originalPrice!.toLocaleString()}
               </span>
             )}
             <span className="font-montserrat font-medium text-[20px] lg:text-[22px] leading-none text-ink">
-              Rs. {product.price.toLocaleString()}
+              Rs. {price.toLocaleString()}
             </span>
             {hasDiscount && (
               <span className="rounded-md bg-green-700 text-white font-inter font-semibold text-[14px] leading-5.5 text-center px-2">
@@ -188,6 +219,21 @@ export default function ProductDetails({
               </span>
             )}
           </div>
+          {/* Who the buy box sells from. */}
+          {buyOffer ? (
+            <p className="flex flex-wrap items-center gap-1.5 font-inter text-[13px] text-ink-2 lg:text-sm">
+              Sold by <span className="font-semibold text-ink">{vendorName(buyOffer)}</span>
+              {buyOffer.vendor.isAuthorized && <AuthorisedBadge />}
+              {isSponsored(buyOffer) && <SponsoredTag />}
+              {offers.length > 1 && (
+                <a href="#offers-heading" className="ml-1 underline underline-offset-2 hover:text-ink">
+                  {offers.length - 1} more {offers.length - 1 === 1 ? "offer" : "offers"}
+                </a>
+              )}
+            </p>
+          ) : (
+            <p className="font-inter text-[13px] text-ink-2 lg:text-sm">No offers right now.</p>
+          )}
         </div>
 
         {/* Rating + share + wishlist */}
@@ -334,6 +380,21 @@ export default function ProductDetails({
               </Link>
             )}
           </div>
+        </div>
+
+        {/* Every seller's offer */}
+        <div className="mt-5 lg:mt-0">
+          <ProductOffers
+            product={product}
+            offers={offers}
+            colorId={colorKey}
+            onAdd={handleAddOffer}
+            selectedOfferId={buyOffer?.id ?? null}
+            onSelect={(o) => {
+              setChosenOfferId(o.id);
+              setQuantity(1);
+            }}
+          />
         </div>
 
         {/* Product Overview */}

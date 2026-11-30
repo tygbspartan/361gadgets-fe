@@ -86,9 +86,9 @@ export const productsApi = createApi({
       providesTags: ["Products"],
     }),
 
-    // Admin product list — ownership-scoped server-side.
-    // Vendors see only their own products; superadmin sees all and can pass
-    // ownerId to filter by a specific vendor.
+    // Admin catalogue list. The superadmin manages it (vendorId narrows to
+    // products a vendor sells); vendors browse it to add offers, and each row
+    // carries their own offer as `myOffer`.
     getAdminProducts: builder.query<
       ProductsResponse,
       {
@@ -97,7 +97,7 @@ export const productsApi = createApi({
         search?: string;
         isFeatured?: boolean;
         homepageFeature?: boolean;
-        ownerId?: number;
+        vendorId?: number;
       }
     >({
       query: (params) => {
@@ -112,8 +112,8 @@ export const productsApi = createApi({
             "homepageFeature",
             params.homepageFeature.toString()
           );
-        if (params.ownerId !== undefined)
-          searchParams.append("ownerId", params.ownerId.toString());
+        if (params.vendorId !== undefined)
+          searchParams.append("vendorId", params.vendorId.toString());
 
         return `${API_ENDPOINTS.PRODUCTS_ADMIN}?${searchParams.toString()}`;
       },

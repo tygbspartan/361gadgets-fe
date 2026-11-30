@@ -84,6 +84,13 @@ const nextConfig: NextConfig = {
         hostname: "*.supabase.co",
         pathname: "/storage/v1/object/public/**",
       },
+      // Uploads on the live site. Data copied from production (and brand logos
+      // saved as full URLs) point here, so a local or staging store can show them.
+      {
+        protocol: "https",
+        hostname: "361gadgets.com",
+        pathname: "/uploads/**",
+      },
       // The API / asset origin — see assetOriginPattern above.
       ...assetOriginPattern(),
     ],

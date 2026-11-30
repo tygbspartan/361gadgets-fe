@@ -20,11 +20,22 @@ import {
   Store,
   Wallet,
   Settings,
+  BadgePercent,
   X,
 } from "lucide-react";
 
-// `superadminOnly` items are hidden from vendors (role "admin").
-const navigation = [
+// `superadminOnly` items are hidden from vendors (role "admin"); `vendorOnly`
+// items are hidden from the superadmin. `superadminName` relabels an item for
+// the superadmin. The catalogue (products, categories, brands) is managed by
+// the superadmin; vendors sell from it through their offers.
+const navigation: {
+  name: string;
+  superadminName?: string;
+  href: string;
+  icon: typeof LayoutDashboard;
+  superadminOnly?: boolean;
+  vendorOnly?: boolean;
+}[] = [
   {
     name: "Dashboard",
     href: ROUTES.ADMIN_DASHBOARD,
@@ -34,16 +45,25 @@ const navigation = [
     name: "Products",
     href: ROUTES.ADMIN_PRODUCTS,
     icon: Package,
+    superadminOnly: true,
+  },
+  {
+    name: "My Offers",
+    superadminName: "Vendor Offers",
+    href: ROUTES.ADMIN_OFFERS,
+    icon: BadgePercent,
   },
   {
     name: "Categories",
     href: ROUTES.ADMIN_CATEGORIES,
     icon: FolderTree,
+    superadminOnly: true,
   },
   {
     name: "Brands",
     href: ROUTES.ADMIN_BRANDS,
     icon: Award,
+    superadminOnly: true,
   },
   {
     name: "Orders",
@@ -101,9 +121,10 @@ export default function AdminSidebar({
   const pathname = usePathname();
   const user = useAppSelector((state) => state.auth.user);
   const role = user?.role;
-  const navItems = navigation.filter(
-    (item) => !item.superadminOnly || isSuper(role)
-  );
+  const superadmin = isSuper(role);
+  const navItems = navigation
+    .filter((item) => (superadmin ? !item.vendorOnly : !item.superadminOnly))
+    .map((item) => (superadmin && item.superadminName ? { ...item, name: item.superadminName } : item));
 
   // A vendor (non-superadmin) sees their own company branding here; the
   // superadmin keeps the platform logo.

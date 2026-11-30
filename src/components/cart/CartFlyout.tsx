@@ -159,7 +159,10 @@ export default function CartFlyout({ open, onClose }: Props) {
               {/* Cart items */}
               {cartItems.map((item, idx) => {
                 const product = item.product;
-                const isOOS = !product || product.stockQuantity === 0;
+                const isOOS = !product || item.unavailable || product.stockQuantity === 0;
+                const seller = item.offer?.vendor
+                  ? item.offer.vendor.companyName || item.offer.vendor.firstName
+                  : null;
                 const primaryImage =
                   product?.images?.find((img) => img.isPrimary)?.imageUrl ??
                   product?.images?.[0]?.imageUrl;
@@ -214,6 +217,22 @@ export default function CartFlyout({ open, onClose }: Props) {
                           {product?.name}
                         </p>
                       </Link>
+                      {item.unavailable ? (
+                        <p className="mt-1 font-inter text-[11px] lg:text-[13px] leading-snug text-(--brand-accent)">
+                          No longer available from this seller.{" "}
+                          <Link
+                            href={`${ROUTES.PRODUCT}/${product?.slug}#offers-heading`}
+                            onClick={onClose}
+                            className="font-semibold underline underline-offset-2"
+                          >
+                            See other offers
+                          </Link>
+                        </p>
+                      ) : seller ? (
+                        <p className="mt-1 font-inter text-[11px] lg:text-[13px] leading-none text-ink-3">
+                          Sold by <span className="text-ink-2">{seller}</span>
+                        </p>
+                      ) : null}
 
                       {/* Quantity stepper */}
                       <div className="flex items-center gap-1.5 mt-3">

@@ -1,9 +1,16 @@
+import type { Offer } from "@/types/product.types";
+
 export interface CartItem {
   id: number;
   userId: number;
   productId: number;
   quantity: number;
   colorId?: number | null;
+  /** The vendor offer this line buys from (a guest line may leave it to the server). */
+  offerId?: number | null;
+  offer?: Offer | null;
+  /** The offer was removed or hidden: "no longer available from this seller". */
+  unavailable?: boolean;
   color?: {
     id: number;
     name: string;
@@ -52,6 +59,7 @@ export interface AddToCartRequest {
   productId: number;
   quantity: number;
   colorId?: number;
+  offerId?: number;
 }
 
 export interface UpdateCartRequest {

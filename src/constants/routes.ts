@@ -10,6 +10,7 @@ export const ROUTES = {
   // Admin routes
   ADMIN_DASHBOARD: "/admin",
   ADMIN_PRODUCTS: "/admin/products",
+  ADMIN_OFFERS: "/admin/offers", // vendors: their offers; superadmin: all offers
   ADMIN_CATEGORIES: "/admin/categories",
   ADMIN_BRANDS: "/admin/brands",
   ADMIN_ORDERS: "/admin/orders",

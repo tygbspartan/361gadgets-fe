@@ -3,7 +3,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/lib/redux/store";
 import { CartItem } from "@/types/cart.types";
-import { Product } from "@/types/product.types";
+import { Offer, Product } from "@/types/product.types";
 import {
   useGetCartQuery,
   useAddToCartMutation,
@@ -37,11 +37,17 @@ export function useCart() {
 
   const items = isAuthenticated ? serverItems : guestItems;
 
-  const addItem = async (product: Product, quantity = 1, colorId?: number) => {
+  /**
+   * Add a product to the cart. `offer` is the seller to buy from (product page);
+   * without it the line buys the product's cheapest in-stock offer, which is
+   * the "From" price product cards show.
+   */
+  const addItem = async (product: Product, quantity = 1, colorId?: number, offer?: Offer | null) => {
+    const offerId = offer?.id ?? product.cheapestOfferId ?? undefined;
     if (isAuthenticated) {
-      await addToCart({ productId: product.id, quantity, colorId }).unwrap();
+      await addToCart({ productId: product.id, quantity, colorId, offerId }).unwrap();
     } else {
-      dispatch(addGuestCartItem({ product, quantity, colorId }));
+      dispatch(addGuestCartItem({ product, quantity, colorId, offer }));
     }
   };
 

@@ -118,6 +118,11 @@ export default function OrderSummary({
                 <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-ink-2">
                   Rs. {price.toLocaleString()} × {item.quantity}
                 </p>
+                {item.offer?.vendor && (
+                  <p className="font-inter text-[11px] lg:text-[13px] leading-none text-ink-3">
+                    Sold by {item.offer.vendor.companyName || item.offer.vendor.firstName}
+                  </p>
+                )}
               </div>
 
               {/* Item total */}

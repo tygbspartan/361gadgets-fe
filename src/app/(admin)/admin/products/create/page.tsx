@@ -182,34 +182,17 @@ export default function CreateProductPage() {
     setError("");
     setSuccess("");
 
-    if (
-      !formData.name ||
-      !formData.price ||
-      !formData.costPrice ||
-      (!formData.stockQuantity && !hasColors) ||
-      !formData.longDescription ||
-      !formData.sku
-    ) {
-      setError(
-        "Please fill in all required fields (Name, Price, Cost Price, Stock Quantity or Colors, Long Description, SKU)",
-      );
+    if (!formData.name || !formData.longDescription || !formData.sku) {
+      setError("Please fill in all required fields (Name, Long Description, SKU)");
       return;
     }
     if (!formData.brandId || !formData.categoryId) {
       setError("Please select a Brand and Category");
       return;
     }
-    if (hasColors) {
-      const invalid = colors.some(
-        (c) =>
-          !c.name.trim() ||
-          c.stockQuantity === "" ||
-          parseInt(c.stockQuantity) < 0,
-      );
-      if (invalid) {
-        setError("Each color needs a name and a valid stock quantity");
-        return;
-      }
+    if (hasColors && colors.some((c) => !c.name.trim())) {
+      setError("Each color needs a name");
+      return;
     }
     if (imageFiles.length === 0) {
       setError("Please add at least one product image");
@@ -221,15 +204,7 @@ export default function CreateProductPage() {
       const created = await createProduct({
         name: formData.name,
         longDescription: formData.longDescription,
-        price: parseFloat(formData.price),
-        originalPrice: formData.originalPrice
-          ? parseFloat(formData.originalPrice)
-          : undefined,
-        costPrice: parseFloat(formData.costPrice),
-        // With colors the server derives stock from the sum; send 0 as a base.
-        stockQuantity: hasColors
-          ? colorsStockTotal
-          : parseInt(formData.stockQuantity),
+        // Price and stock come from vendor offers once vendors list it.
         lowStockThreshold: parseInt(formData.lowStockThreshold),
         sku: formData.sku,
         brandId: parseInt(formData.brandId),
@@ -248,7 +223,6 @@ export default function CreateProductPage() {
               name: c.name.trim(),
               hexCode: c.hexCode.trim() || undefined,
               sku: c.sku.trim() || undefined,
-              stockQuantity: parseInt(c.stockQuantity) || 0,
               displayOrder: i,
             }))
           : undefined,
@@ -430,84 +404,17 @@ export default function CreateProductPage() {
           </CardContent>
         </Card>
 
-        {/* Pricing */}
+        {/* Price & stock come from vendor offers */}
         <Card>
           <CardHeader>
-            <CardTitle>Pricing</CardTitle>
-            <CardDescription>Set product pricing</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="price">
-                  Selling Price (Rs) <span className="text-primary">*</span>
-                </Label>
-                <Input
-                  id="price"
-                  name="price"
-                  type="number"
-                  step="0.01"
-                  value={formData.price}
-                  onChange={handleInputChange}
-                  placeholder="1500"
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="originalPrice">Original Price (Rs)</Label>
-                <Input
-                  id="originalPrice"
-                  name="originalPrice"
-                  type="number"
-                  step="0.01"
-                  value={formData.originalPrice}
-                  onChange={handleInputChange}
-                  placeholder="2000"
-                />
-                <p className="text-xs text-muted-foreground">
-                  Set higher than price to show a crossed-out price
-                </p>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="costPrice">
-                  Cost Price (Rs) <span className="text-primary">*</span>
-                </Label>
-                <Input
-                  id="costPrice"
-                  name="costPrice"
-                  type="number"
-                  step="0.01"
-                  value={formData.costPrice}
-                  onChange={handleInputChange}
-                  placeholder="1000"
-                />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Inventory */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Inventory</CardTitle>
-            <CardDescription>Manage stock levels</CardDescription>
+            <CardTitle>Price & stock</CardTitle>
+            <CardDescription>
+              Set by vendors in their offers. The product appears in the store
+              once at least one vendor offers it.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="stockQuantity">
-                  Stock Quantity <span className="text-primary">*</span>
-                </Label>
-                <Input
-                  id="stockQuantity"
-                  name="stockQuantity"
-                  type="number"
-                  value={formData.stockQuantity}
-                  onChange={handleInputChange}
-                  placeholder="100"
-                  required
-                />
-              </div>
               <div className="space-y-2">
                 <Label htmlFor="lowStockThreshold">Low Stock Threshold</Label>
                 <Input
@@ -528,9 +435,8 @@ export default function CreateProductPage() {
           <CardHeader>
             <CardTitle>Color Variants</CardTitle>
             <CardDescription>
-              Optional. Add colors if this product ships in multiple colors —
-              each color tracks its own stock. Leave empty for a single-stock
-              product (uses the Inventory stock above).
+              Optional. Add colors if this product comes in several colors.
+              Vendors set their stock per colour in their offers.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -564,7 +470,7 @@ export default function CreateProductPage() {
                         className="w-full h-9 rounded border cursor-pointer"
                       />
                     </div>
-                    <div className="md:col-span-3 space-y-1">
+                    <div className="md:col-span-5 space-y-1">
                       <Label className="text-xs">SKU</Label>
                       <Input
                         value={color.sku}
@@ -572,20 +478,6 @@ export default function CreateProductPage() {
                           updateColor(index, "sku", e.target.value)
                         }
                         placeholder="Optional"
-                      />
-                    </div>
-                    <div className="md:col-span-2 space-y-1">
-                      <Label className="text-xs">
-                        Stock <span className="text-primary">*</span>
-                      </Label>
-                      <Input
-                        type="number"
-                        min="0"
-                        value={color.stockQuantity}
-                        onChange={(e) =>
-                          updateColor(index, "stockQuantity", e.target.value)
-                        }
-                        placeholder="0"
                       />
                     </div>
                     <div className="md:col-span-1 flex justify-end">
@@ -600,11 +492,6 @@ export default function CreateProductPage() {
                     </div>
                   </div>
                 ))}
-                <p className="text-sm text-muted-foreground">
-                  Total stock across colors:{" "}
-                  <span className="font-medium">{colorsStockTotal}</span> (this
-                  becomes the product stock)
-                </p>
               </div>
             )}
             <Button type="button" variant="outline" onClick={addColor}>

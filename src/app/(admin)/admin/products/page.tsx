@@ -248,7 +248,7 @@ export default function ProductsPage() {
                       </th>
                       {showOwner && (
                         <th className="text-left py-3 px-4 font-semibold text-sm">
-                          Owner
+                          Sellers
                         </th>
                       )}
                       <th className="text-right py-3 px-4 font-semibold text-sm">
@@ -342,9 +342,9 @@ export default function ProductsPage() {
                         {showOwner && (
                           <td className="py-3 px-4">
                             <span className="text-sm text-muted-foreground">
-                              {product.ownerId
-                                ? `Vendor #${product.ownerId}`
-                                : "Platform"}
+                              {product.offerCount
+                                ? `${product.offerCount} seller${product.offerCount === 1 ? "" : "s"}`
+                                : "No sellers yet"}
                             </span>
                           </td>
                         )}

@@ -41,6 +41,44 @@ export interface Product {
   colors?: ProductColor[];
   stockStatus?: "in_stock" | "low_stock" | "out_of_stock";
   discountPercentage?: number;
+  /** Marketplace: number of vendors selling it (list/compare responses). */
+  offerCount?: number;
+  /** The cheapest in-stock offer (list responses): what a product card buys. */
+  cheapestOfferId?: number | null;
+  /** Every active offer, ranked (product page): sponsored, cheapest in stock, out of stock last. */
+  offers?: Offer[];
+  /** Admin catalogue list: the signed-in vendor's own offer for this product, if any. */
+  myOffer?: { id: number; price: number | string; stockQuantity: number; isActive: boolean } | null;
+}
+
+/** A vendor as shown next to their offer. */
+export interface OfferVendor {
+  id: number;
+  companyName: string | null;
+  firstName: string | null;
+  logoUrl: string | null;
+  vendorSlug: string | null;
+  isAuthorized: boolean;
+  shopAddress: string | null;
+  mapUrl: string | null;
+  phone: string | null;
+}
+
+/** A vendor's price, stock and terms for a product. Money may arrive as a string (Decimal). */
+export interface Offer {
+  id: number;
+  productId: number;
+  vendorId: number;
+  price: number | string;
+  originalPrice: number | string | null;
+  stockQuantity: number;
+  lowStockThreshold: number;
+  deliveryNote: string | null;
+  warrantyNote: string | null;
+  sponsoredUntil: string | null;
+  isActive: boolean;
+  colorStocks: { colorId: number; stockQuantity: number }[];
+  vendor: OfferVendor;
 }
 
 // A saved color variant (returned by the API).
@@ -54,13 +92,14 @@ export interface ProductColor {
   displayOrder: number;
 }
 
-// A color variant as sent to the create/update API (no id).
+// A color variant as sent to the create/update API. `id` keeps an existing
+// colour on update; stock is set per vendor offer, not here.
 export interface ProductColorInput {
+  id?: number;
   name: string;
   hexCode?: string;
   sku?: string;
   imageUrl?: string;
-  stockQuantity: number;
   displayOrder?: number;
 }
 
@@ -68,10 +107,6 @@ export interface ProductColorInput {
 export interface CreateProductRequest {
   name: string;
   longDescription?: string;
-  price: number;
-  originalPrice?: number;
-  costPrice?: number;
-  stockQuantity?: number;
   lowStockThreshold?: number;
   sku?: string;
   brandId?: number;

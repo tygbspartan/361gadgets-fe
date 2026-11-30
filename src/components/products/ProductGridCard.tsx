@@ -174,6 +174,10 @@ export default function ProductGridCard({ product }: Props) {
               otherwise it wraps below. Never shrinks: the Save badge wraps under
               the prices instead of squeezing them. */}
             <div className="flex max-w-full shrink-0 flex-wrap items-baseline gap-x-1 gap-y-1">
+              {/* The cheapest in-stock offer, which is what this card's button buys. */}
+              {(product.offerCount ?? 0) > 1 && (
+                <span className="font-inter text-[9px] @[13.5rem]:text-[12px] leading-none text-ink-3">From</span>
+              )}
               <span className="whitespace-nowrap font-montserrat font-bold text-[13px] @[13.5rem]:text-[19px] leading-none text-foreground">
                 Rs. {product.price.toLocaleString()}
               </span>
@@ -191,6 +195,14 @@ export default function ProductGridCard({ product }: Props) {
               </span>
             )}
           </div>
+          {(product.offerCount ?? 0) > 1 && (
+            <Link
+              href={`${ROUTES.PRODUCT}/${product.slug}#offers-heading`}
+              className="mt-1 block font-inter text-[9px] @[13.5rem]:text-[12px] leading-none text-ink-3 underline-offset-2 hover:text-ink hover:underline"
+            >
+              {product.offerCount} offers
+            </Link>
+          )}
 
           <button
             onClick={handleAddToCart}

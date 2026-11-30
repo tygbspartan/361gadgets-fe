@@ -22,6 +22,8 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useToastHelpers } from "@/components/ui/ToastStack";
+import { useAppSelector } from "@/lib/redux/hooks";
+import { isSuper } from "@/constants/roles";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -57,6 +59,8 @@ import { Label } from "@/components/ui/label";
 
 export default function ReviewsPage() {
   const { toastSuccess, toastError } = useToastHelpers();
+  // Vendors see reviews of what they sell; only the superadmin moderates.
+  const canModerate = isSuper(useAppSelector((s) => s.auth.user?.role));
   const confirm = useConfirm();
   const [page, setPage] = useState(1);
   const [selectedReview, setSelectedReview] = useState<Review | null>(null);
@@ -443,7 +447,7 @@ export default function ReviewsPage() {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
-                          {!review.isApproved && (
+                          {canModerate && !review.isApproved && (
                             <Button
                               variant="ghost"
                               size="sm"
@@ -453,7 +457,7 @@ export default function ReviewsPage() {
                               <CheckCircle className="h-4 w-4 text-green-500" />
                             </Button>
                           )}
-                          {review.isApproved && (
+                          {canModerate && review.isApproved && (
                             <Button
                               variant="ghost"
                               size="sm"
@@ -474,19 +478,21 @@ export default function ReviewsPage() {
                           >
                             <Eye className="h-4 w-4" />
                           </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() =>
-                              handleDelete(
-                                review.id,
-                                review.product?.name || "this product",
-                              )
-                            }
-                            title="Delete Review"
-                          >
-                            <Trash2 className="h-4 w-4 text-primary" />
-                          </Button>
+                          {canModerate && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() =>
+                                handleDelete(
+                                  review.id,
+                                  review.product?.name || "this product",
+                                )
+                              }
+                              title="Delete Review"
+                            >
+                              <Trash2 className="h-4 w-4 text-primary" />
+                            </Button>
+                          )}
                         </div>
                       </TableCell>
                     </TableRow>
