@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Icon } from "@iconify/react";
+import { ROUTES } from "@/constants/routes";
 import type { Offer, Product } from "@/types/product.types";
 
 /*
@@ -17,6 +19,18 @@ export const vendorName = (o: Offer) =>
   o.vendor.companyName || o.vendor.firstName || "Seller";
 
 export const isSponsored = (o: Offer) => !!o.sponsoredUntil && new Date(o.sponsoredUntil) > new Date();
+
+/** The seller's name, linked to their page when they have one. */
+export function VendorLink({ offer, className = "" }: { offer: Offer; className?: string }) {
+  const name = vendorName(offer);
+  return offer.vendor.vendorSlug ? (
+    <Link href={`${ROUTES.VENDORS}/${offer.vendor.vendorSlug}`} className={`hover:underline underline-offset-2 ${className}`}>
+      {name}
+    </Link>
+  ) : (
+    <span className={className}>{name}</span>
+  );
+}
 
 /** An offer's stock for a colour (or its total when the product has no colours). */
 export function offerStockFor(o: Offer, colorId: number | null) {
@@ -84,7 +98,7 @@ export default function ProductOffers({ product, offers, colorId, onAdd, selecte
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-montserrat text-[14px] font-semibold text-ink lg:text-[15px]">{vendorName(offer)}</span>
+                  <VendorLink offer={offer} className="font-montserrat text-[14px] font-semibold text-ink lg:text-[15px]" />
                   {offer.vendor.isAuthorized && <AuthorisedBadge />}
                   {isSponsored(offer) && <SponsoredTag />}
                 </div>

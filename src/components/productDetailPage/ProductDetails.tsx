@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 import { Icon } from "@iconify/react";
 import { Offer, Product } from "@/types/product.types";
-import ProductOffers, { AuthorisedBadge, SponsoredTag, isSponsored, offerStockFor, vendorName } from "./ProductOffers";
+import ProductOffers, { AuthorisedBadge, SponsoredTag, VendorLink, isSponsored, offerStockFor, vendorName } from "./ProductOffers";
 import { useCart } from "@/lib/redux/features/cart/useCart";
 import { useWishlist } from "@/lib/redux/features/wishlist/useWishlist";
 import { useCompare } from "@/lib/redux/features/compare/useCompare";
@@ -222,7 +222,7 @@ export default function ProductDetails({
           {/* Who the buy box sells from. */}
           {buyOffer ? (
             <p className="flex flex-wrap items-center gap-1.5 font-inter text-[13px] text-ink-2 lg:text-sm">
-              Sold by <span className="font-semibold text-ink">{vendorName(buyOffer)}</span>
+              Sold by <VendorLink offer={buyOffer} className="font-semibold text-ink" />
               {buyOffer.vendor.isAuthorized && <AuthorisedBadge />}
               {isSponsored(buyOffer) && <SponsoredTag />}
               {offers.length > 1 && (

@@ -126,6 +126,16 @@ export const vendorsApi = createApi({
       ],
     }),
 
+    // A vendor's own logo (Settings page): upload a file / remove it.
+    uploadMyLogo: builder.mutation<VendorDetail, FormData>({
+      query: (body) => ({ url: "/admin/me/logo", method: "POST", body }),
+      transformResponse: (response: SingleVendorApiResponse) => response.data,
+    }),
+    deleteMyLogo: builder.mutation<VendorDetail, void>({
+      query: () => ({ url: "/admin/me/logo", method: "DELETE" }),
+      transformResponse: (response: SingleVendorApiResponse) => response.data,
+    }),
+
     // Per-vendor earnings & payouts owed (optional ?startDate/?endDate)
     getVendorEarnings: builder.query<VendorEarningsSummary, EarningsFilters>({
       query: (params = {}) => {
@@ -169,6 +179,8 @@ export const {
   useSetVendorStatusMutation,
   useUploadVendorLogoMutation,
   useDeleteVendorLogoMutation,
+  useUploadMyLogoMutation,
+  useDeleteMyLogoMutation,
   useGetVendorEarningsQuery,
   useGetVendorEarningsDetailQuery,
 } = vendorsApi;

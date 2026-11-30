@@ -10,11 +10,6 @@ import {
   useUploadVendorLogoMutation,
   useDeleteVendorLogoMutation,
 } from "@/lib/redux/features/vendors/vendorsApi";
-import {
-  useGetAdminBrandsQuery,
-  useAssignBrandsToVendorMutation,
-} from "@/lib/redux/features/brands/brandsApi";
-import BrandAssignment from "@/components/admin/BrandAssignment";
 import { useToastHelpers } from "@/components/ui/ToastStack";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import {
@@ -45,7 +40,7 @@ import type { VendorDetail } from "@/types/vendor.types";
 
 function ownedCounts(v?: VendorDetail) {
   return {
-    products: v?._count?.ownedProducts ?? v?.ownedProductsCount ?? 0,
+    products: v?._count?.vendorOffers ?? v?.ownedProductsCount ?? 0,
     discounts: v?._count?.ownedDiscounts ?? v?.ownedDiscountsCount ?? 0,
   };
 }
@@ -66,12 +61,6 @@ export default function VendorDetailPage() {
     useUploadVendorLogoMutation();
   const [deleteLogo, { isLoading: isDeletingLogo }] =
     useDeleteVendorLogoMutation();
-  const [assignBrands, { isLoading: isAssigningBrands }] =
-    useAssignBrandsToVendorMutation();
-
-  // Brands currently owned by this vendor (to seed the assignment selector).
-  const { data: brandsData } = useGetAdminBrandsQuery({ ownerId: id });
-  const [assignedBrandIds, setAssignedBrandIds] = useState<number[]>([]);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -80,6 +69,11 @@ export default function VendorDetailPage() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
+  // Public profile
+  const [vendorSlug, setVendorSlug] = useState("");
+  const [shopAddress, setShopAddress] = useState("");
+  const [mapUrl, setMapUrl] = useState("");
+  const [isAuthorized, setIsAuthorized] = useState(false);
 
   // Logo: a newly picked file (uploaded on Save) + its preview.
   const [logoFile, setLogoFile] = useState<File | null>(null);
@@ -92,26 +86,12 @@ export default function VendorDetailPage() {
       setFirstName(vendor.firstName ?? "");
       setLastName(vendor.lastName ?? "");
       setPhone(vendor.phone ?? "");
+      setVendorSlug(vendor.vendorSlug ?? "");
+      setShopAddress(vendor.shopAddress ?? "");
+      setMapUrl(vendor.mapUrl ?? "");
+      setIsAuthorized(!!vendor.isAuthorized);
     }
   }, [vendor]);
-
-  // Seed the assigned brands from the brands this vendor currently owns.
-  useEffect(() => {
-    if (brandsData?.data) {
-      setAssignedBrandIds(
-        brandsData.data.filter((b) => b.ownerId === id).map((b) => b.id)
-      );
-    }
-  }, [brandsData, id]);
-
-  const handleSaveBrands = async () => {
-    try {
-      await assignBrands({ vendorId: id, brandIds: assignedBrandIds }).unwrap();
-      toastSuccess("Assigned brands updated.");
-    } catch (err: any) {
-      toastError(err?.data?.message || "Failed to update brands");
-    }
-  };
 
   const handleLogoFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -152,6 +132,10 @@ export default function VendorDetailPage() {
           firstName: firstName.trim() || undefined,
           lastName: lastName.trim() || undefined,
           phone: phone.trim() || undefined,
+          vendorSlug: vendorSlug.trim() || undefined,
+          shopAddress: shopAddress.trim() || null,
+          mapUrl: mapUrl.trim() || null,
+          isAuthorized,
         },
       }).unwrap();
 
@@ -178,7 +162,7 @@ export default function VendorDetailPage() {
         title: next ? "Activate vendor" : "Deactivate vendor",
         message: next
           ? `Activate ${vendor.email}? They will regain access immediately.`
-          : `Deactivate ${vendor.email}? They will lose access immediately and all their products will be set to inactive.`,
+          : `Deactivate ${vendor.email}? They will lose access immediately and their offers will stop showing in the store.`,
         confirmText: next ? "Activate" : "Deactivate",
         destructive: !next,
       }))
@@ -187,7 +171,7 @@ export default function VendorDetailPage() {
     try {
       await setStatus({ id, isActive: next }).unwrap();
       if (!next) {
-        toastSuccess("Vendor deactivated. All of their products were set to inactive.");
+        toastSuccess("Vendor deactivated. Their offers no longer show in the store.");
       }
     } catch (err: any) {
       toastError(err?.data?.message || `Failed to ${verb} vendor`);
@@ -283,7 +267,7 @@ export default function VendorDetailPage() {
             </div>
             <div>
               <p className="text-2xl font-bold">{counts.products}</p>
-              <p className="text-sm text-gray-500">Owned products</p>
+              <p className="text-sm text-gray-500">Offers</p>
             </div>
           </CardContent>
         </Card>
@@ -413,6 +397,51 @@ export default function VendorDetailPage() {
                   className="mt-2"
                 />
               </div>
+              <div className="space-y-4 rounded-md border p-4">
+                <div>
+                  <p className="text-sm font-medium">Public page</p>
+                  <p className="text-xs text-gray-500">
+                    Shown to shoppers on the Sellers page and next to this vendor&apos;s offers.
+                  </p>
+                </div>
+                <label className="flex items-start gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={isAuthorized}
+                    onChange={(e) => setIsAuthorized(e.target.checked)}
+                    className="mt-0.5 h-4 w-4"
+                  />
+                  <span>
+                    <span className="font-medium">Authorised vendor</span>
+                    <span className="block text-xs text-gray-500">
+                      Shows the &ldquo;Authorised&rdquo; badge on their page and offers. Only grant it once you&apos;ve verified them.
+                    </span>
+                  </span>
+                </label>
+                <div>
+                  <Label htmlFor="vendorSlug">Page address</Label>
+                  <div className="mt-2 flex items-center gap-1 text-sm">
+                    <span className="text-gray-500">361gadgets.com/vendors/</span>
+                    <Input id="vendorSlug" value={vendorSlug} onChange={(e) => setVendorSlug(e.target.value)} className="flex-1" />
+                  </div>
+                  {vendor.vendorSlug && (
+                    <Link href={`${ROUTES.VENDORS}/${vendor.vendorSlug}`} target="_blank" className="mt-1 inline-block text-xs underline">
+                      View public page
+                    </Link>
+                  )}
+                </div>
+                <div>
+                  <Label htmlFor="shopAddress">Shop address</Label>
+                  <Input id="shopAddress" value={shopAddress} onChange={(e) => setShopAddress(e.target.value)} placeholder="e.g. New Road, Kathmandu" className="mt-2" maxLength={200} />
+                </div>
+                <div>
+                  <Label htmlFor="mapUrl">Google Maps link</Label>
+                  <Input id="mapUrl" value={mapUrl} onChange={(e) => setMapUrl(e.target.value)} placeholder="https://maps.app.goo.gl/…" className="mt-2" />
+                  <p className="text-xs text-gray-500 mt-1">
+                    In Google Maps, open the shop, tap Share and copy the link.
+                  </p>
+                </div>
+              </div>
               <div>
                 <Label>Email</Label>
                 <Input value={vendor.email} disabled className="mt-2" />
@@ -439,42 +468,6 @@ export default function VendorDetailPage() {
           </CardContent>
         </Card>
 
-        {/* Assigned Brands */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Assigned Brands</CardTitle>
-            <CardDescription>
-              The brands this vendor is allowed to sell. Only these appear in
-              their product form.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <BrandAssignment
-              value={assignedBrandIds}
-              onChange={setAssignedBrandIds}
-              currentVendorId={id}
-            />
-            <div className="flex justify-end">
-              <Button
-                type="button"
-                onClick={handleSaveBrands}
-                disabled={isAssigningBrands}
-              >
-                {isAssigningBrands ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    Saving...
-                  </>
-                ) : (
-                  <>
-                    <Save className="h-4 w-4 mr-2" />
-                    Save Brands
-                  </>
-                )}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );

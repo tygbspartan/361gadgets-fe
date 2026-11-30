@@ -98,6 +98,8 @@ export const productsApi = createApi({
         isFeatured?: boolean;
         homepageFeature?: boolean;
         vendorId?: number;
+        /** Only products with an offer sponsored right now. */
+        boosted?: boolean;
       }
     >({
       query: (params) => {
@@ -112,6 +114,7 @@ export const productsApi = createApi({
             "homepageFeature",
             params.homepageFeature.toString()
           );
+        if (params.boosted) searchParams.append("boosted", "true");
         if (params.vendorId !== undefined)
           searchParams.append("vendorId", params.vendorId.toString());
 

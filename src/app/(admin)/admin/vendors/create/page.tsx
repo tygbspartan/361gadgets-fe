@@ -6,7 +6,6 @@ import {
   useCreateVendorMutation,
   useUploadVendorLogoMutation,
 } from "@/lib/redux/features/vendors/vendorsApi";
-import { useAssignBrandsToVendorMutation } from "@/lib/redux/features/brands/brandsApi";
 import {
   Card,
   CardContent,
@@ -20,7 +19,6 @@ import { Label } from "@/components/ui/label";
 import { ArrowLeft, Save, Loader2, AlertCircle, Upload, X } from "lucide-react";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
-import BrandAssignment from "@/components/admin/BrandAssignment";
 import { useToastHelpers } from "@/components/ui/ToastStack";
 
 export default function CreateVendorPage() {
@@ -29,9 +27,7 @@ export default function CreateVendorPage() {
   const { toastSuccess, toastError } = useToastHelpers();
   const [uploadVendorLogo, { isLoading: isUploadingLogo }] =
     useUploadVendorLogoMutation();
-  const [assignBrands, { isLoading: isAssigning }] =
-    useAssignBrandsToVendorMutation();
-  const isLoading = isCreating || isUploadingLogo || isAssigning;
+  const isLoading = isCreating || isUploadingLogo;
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -43,7 +39,10 @@ export default function CreateVendorPage() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
-  const [assignedBrandIds, setAssignedBrandIds] = useState<number[]>([]);
+  // Public profile (Sellers page and offers)
+  const [shopAddress, setShopAddress] = useState("");
+  const [mapUrl, setMapUrl] = useState("");
+  const [isAuthorized, setIsAuthorized] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const handleLogoFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -94,6 +93,9 @@ export default function CreateVendorPage() {
         firstName: firstName.trim() || undefined,
         lastName: lastName.trim() || undefined,
         phone: phone.trim() || undefined,
+        shopAddress: shopAddress.trim() || undefined,
+        mapUrl: mapUrl.trim() || undefined,
+        isAuthorized,
       }).unwrap();
 
       // Upload the logo (if chosen) to the freshly-created vendor.
@@ -101,14 +103,6 @@ export default function CreateVendorPage() {
         const fd = new FormData();
         fd.append("logo", logoFile);
         await uploadVendorLogo({ id: vendor.id, body: fd }).unwrap();
-      }
-
-      // Assign the selected brands to the new vendor.
-      if (assignedBrandIds.length > 0 && vendor.id) {
-        await assignBrands({
-          vendorId: vendor.id,
-          brandIds: assignedBrandIds,
-        }).unwrap();
       }
 
       toastSuccess("Vendor created successfully!");
@@ -298,21 +292,32 @@ export default function CreateVendorPage() {
           </CardContent>
         </Card>
 
-        {/* Assigned Brands */}
+        {/* Public page */}
         <Card>
           <CardHeader>
-            <CardTitle>Assigned Brands</CardTitle>
+            <CardTitle>Public page</CardTitle>
             <CardDescription>
-              Pick the brands this vendor is allowed to sell. Only these brands
-              will appear in their product form.
+              Shown to shoppers on the Sellers page and next to this vendor&apos;s offers. The page
+              address is made from the company name; you can change it later.
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <BrandAssignment
-              value={assignedBrandIds}
-              onChange={setAssignedBrandIds}
-              onlyUnassigned
-            />
+          <CardContent className="space-y-4">
+            <div>
+              <Label htmlFor="shopAddress">Shop address</Label>
+              <Input id="shopAddress" value={shopAddress} onChange={(e) => setShopAddress(e.target.value)} placeholder="e.g. New Road, Kathmandu" className="mt-2" maxLength={200} />
+            </div>
+            <div>
+              <Label htmlFor="mapUrl">Google Maps link</Label>
+              <Input id="mapUrl" value={mapUrl} onChange={(e) => setMapUrl(e.target.value)} placeholder="https://maps.app.goo.gl/…" className="mt-2" />
+              <p className="text-xs text-gray-500 mt-1">In Google Maps, open the shop, tap Share and copy the link.</p>
+            </div>
+            <label className="flex items-start gap-2 text-sm">
+              <input type="checkbox" checked={isAuthorized} onChange={(e) => setIsAuthorized(e.target.checked)} className="mt-0.5 h-4 w-4" />
+              <span>
+                <span className="font-medium">Authorised vendor</span>
+                <span className="block text-xs text-gray-500">Shows the &ldquo;Authorised&rdquo; badge. Grant it once you&apos;ve verified them.</span>
+              </span>
+            </label>
           </CardContent>
         </Card>
 

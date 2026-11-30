@@ -20,7 +20,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Save, Loader2, AlertCircle, KeyRound, CheckCircle } from "lucide-react";
+import { Save, Loader2, AlertCircle, KeyRound, CheckCircle, Upload, Trash2 } from "lucide-react";
+import Image from "next/image";
+import { useRef } from "react";
+import { useUploadMyLogoMutation, useDeleteMyLogoMutation } from "@/lib/redux/features/vendors/vendorsApi";
 
 // Success / error line under a form. Declared outside the page so it keeps
 // its identity between renders.
@@ -61,7 +64,13 @@ export default function AdminSettingsPage() {
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
   const [companyName, setCompanyName] = useState("");
-  const [logoUrl, setLogoUrl] = useState("");
+  // Logo: uploaded as a file (shown in the admin header and on the public page).
+  const [uploadMyLogo, { isLoading: isUploadingLogo }] = useUploadMyLogoMutation();
+  const [deleteMyLogo, { isLoading: isDeletingLogo }] = useDeleteMyLogoMutation();
+  const logoInputRef = useRef<HTMLInputElement>(null);
+  const [logoMsg, setLogoMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [shopAddress, setShopAddress] = useState("");
+  const [mapUrl, setMapUrl] = useState("");
   const [profileMsg, setProfileMsg] = useState<{
     type: "ok" | "err";
     text: string;
@@ -73,7 +82,8 @@ export default function AdminSettingsPage() {
       setLastName(user.lastName ?? "");
       setPhone(user.phone ?? "");
       setCompanyName(user.companyName ?? "");
-      setLogoUrl(user.logoUrl ?? "");
+      setShopAddress(user.shopAddress ?? "");
+      setMapUrl(user.mapUrl ?? "");
     }
   }, [user]);
 
@@ -88,7 +98,8 @@ export default function AdminSettingsPage() {
         ...(isVendor
           ? {
               companyName: companyName.trim() || undefined,
-              logoUrl: logoUrl.trim() || undefined,
+              shopAddress: shopAddress.trim() || null,
+              mapUrl: mapUrl.trim() || null,
             }
           : {}),
       }).unwrap();
@@ -197,14 +208,109 @@ export default function AdminSettingsPage() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="logoUrl">Logo URL</Label>
+                    <Label htmlFor="logoFile">Logo</Label>
+                    <div className="mt-2 flex items-center gap-4">
+                      <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-muted">
+                        {user?.logoUrl ? (
+                          <Image src={user.logoUrl} alt="Your logo" fill sizes="64px" className="object-contain p-1" />
+                        ) : (
+                          <span className="text-xs text-muted-foreground">No logo</span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <input
+                          ref={logoInputRef}
+                          id="logoFile"
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp"
+                          className="hidden"
+                          onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            e.target.value = "";
+                            if (!file) return;
+                            setLogoMsg(null);
+                            if (file.size > 2 * 1024 * 1024) {
+                              setLogoMsg({ type: "err", text: "The image must be 2 MB or smaller." });
+                              return;
+                            }
+                            const fd = new FormData();
+                            fd.append("logo", file);
+                            try {
+                              const updated = await uploadMyLogo(fd).unwrap();
+                              dispatch(updateUser({ logoUrl: updated.logoUrl }));
+                              setLogoMsg({ type: "ok", text: "Logo updated." });
+                            } catch (err: any) {
+                              setLogoMsg({ type: "err", text: err?.data?.message || "Couldn't upload the logo." });
+                            }
+                          }}
+                        />
+                        <Button type="button" variant="outline" size="sm" disabled={isUploadingLogo} onClick={() => logoInputRef.current?.click()}>
+                          {isUploadingLogo ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
+                          {user?.logoUrl ? "Change logo" : "Upload logo"}
+                        </Button>
+                        {user?.logoUrl && (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            disabled={isDeletingLogo}
+                            onClick={async () => {
+                              setLogoMsg(null);
+                              try {
+                                await deleteMyLogo().unwrap();
+                                dispatch(updateUser({ logoUrl: null }));
+                                setLogoMsg({ type: "ok", text: "Logo removed." });
+                              } catch (err: any) {
+                                setLogoMsg({ type: "err", text: err?.data?.message || "Couldn't remove the logo." });
+                              }
+                            }}
+                          >
+                            <Trash2 className="mr-2 h-4 w-4" /> Remove
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      PNG, JPG or WebP, up to 2 MB. A square image on a plain background works best. It&apos;s
+                      saved straight away.
+                    </p>
+                    {logoMsg && (
+                      <p className={`mt-1 text-sm ${logoMsg.type === "ok" ? "text-green-700" : "text-destructive"}`}>{logoMsg.text}</p>
+                    )}
+                  </div>
+                  <div>
+                    <Label htmlFor="shopAddress">Shop address</Label>
                     <Input
-                      id="logoUrl"
-                      value={logoUrl}
-                      onChange={(e) => setLogoUrl(e.target.value)}
-                      placeholder="https://.../logo.png"
+                      id="shopAddress"
+                      value={shopAddress}
+                      onChange={(e) => setShopAddress(e.target.value)}
+                      placeholder="e.g. New Road, Kathmandu"
+                      maxLength={200}
                       className="mt-2"
                     />
+                  </div>
+                  <div>
+                    <Label htmlFor="mapUrl">Google Maps link</Label>
+                    <Input
+                      id="mapUrl"
+                      value={mapUrl}
+                      onChange={(e) => setMapUrl(e.target.value)}
+                      placeholder="https://maps.app.goo.gl/…"
+                      className="mt-2"
+                    />
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      In Google Maps, open your shop, tap Share and copy the link. Shoppers see a map and
+                      &ldquo;View on map&rdquo; on your page and offers.
+                      {user?.vendorSlug && (
+                        <>
+                          {" "}
+                          <a href={`/vendors/${user.vendorSlug}`} target="_blank" className="underline">
+                            View your public page
+                          </a>
+                          {user.isAuthorized ? " (Authorised)." : "."}
+                        </>
+                      )}
+                    </p>
                   </div>
                 </>
               )}

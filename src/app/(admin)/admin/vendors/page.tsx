@@ -192,7 +192,14 @@ export default function VendorsPage() {
                             </div>
                           )}
                           <div>
-                            <p className="font-medium">{vendorName(vendor)}</p>
+                            <p className="font-medium">
+                              {vendorName(vendor)}
+                              {vendor.isAuthorized && (
+                                <span className="ml-1.5 rounded-full bg-green-100 px-1.5 py-0.5 text-[10px] font-semibold text-green-800" title="Authorised vendor">
+                                  Authorised
+                                </span>
+                              )}
+                            </p>
                             {(vendor.firstName || vendor.lastName) &&
                               vendor.companyName && (
                                 <p className="text-xs text-gray-500">

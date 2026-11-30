@@ -24,6 +24,7 @@ import {
   Star,
   Tag,
   Home,
+  Rocket,
 } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
 import Image from "next/image";
@@ -34,7 +35,7 @@ export default function ProductsPage() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [searchInput, setSearchInput] = useState("");
-  const [filter, setFilter] = useState<"all" | "featured" | "discount" | "homepage">("all");
+  const [filter, setFilter] = useState<"all" | "featured" | "discount" | "homepage" | "boosted">("all");
 
   const isDiscountFilter = filter === "discount";
 
@@ -47,6 +48,7 @@ export default function ProductsPage() {
     search: search || undefined,
     isFeatured: filter === "featured" ? true : undefined,
     homepageFeature: filter === "homepage" ? true : undefined,
+    boosted: filter === "boosted" ? true : undefined,
   });
 
   const rawProducts = data?.data.data ?? [];
@@ -190,6 +192,15 @@ export default function ProductsPage() {
               <Home className="h-3.5 w-3.5 mr-1.5" />
               Homepage Featured
             </Button>
+            <Button
+              type="button"
+              variant={filter === "boosted" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setFilterAndReset("boosted")}
+            >
+              <Rocket className="h-3.5 w-3.5 mr-1.5" />
+              Boosted
+            </Button>
           </div>
         </CardContent>
       </Card>
@@ -293,6 +304,16 @@ export default function ProductsPage() {
                                   {product.brand.name}
                                 </p>
                               )}
+                              {product.boostedBy?.map((b) => (
+                                <p
+                                  key={b.vendorId}
+                                  className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] text-amber-800"
+                                >
+                                  <Rocket className="h-3 w-3" />
+                                  Boosted by {b.vendorName ?? "a vendor"} until{" "}
+                                  {new Date(b.until).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+                                </p>
+                              ))}
                             </div>
                           </div>
                         </td>

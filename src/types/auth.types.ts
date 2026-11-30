@@ -12,6 +12,11 @@ export interface User {
   companyName?: string | null;
   /** Vendor logo URL. Null for customers. */
   logoUrl?: string | null;
+  /** Vendor public profile (marketplace). */
+  vendorSlug?: string | null;
+  shopAddress?: string | null;
+  mapUrl?: string | null;
+  isAuthorized?: boolean;
   /**
    * Moderation flag. NOTE: the backend does NOT return this on login / register /
    * `/auth/me` — it's only present on the superadmin vendor-management endpoints
@@ -106,6 +111,8 @@ export interface UpdateProfileRequest {
   // Vendor (company) fields — ignored for customers.
   companyName?: string;
   logoUrl?: string;
+  shopAddress?: string | null;
+  mapUrl?: string | null;
 }
 
 export interface UpdateProfileResponse {

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Search, Plus, Edit, Trash2, Eye, EyeOff, Package, AlertCircle } from "lucide-react";
+import { Search, Plus, Edit, Trash2, Eye, EyeOff, Package, AlertCircle, Rocket, CircleStop } from "lucide-react";
 import { useAppSelector } from "@/lib/redux/hooks";
 import { isSuper } from "@/constants/roles";
 import { ROUTES } from "@/constants/routes";
@@ -23,6 +23,8 @@ import {
 import OfferFormDialog, { type OfferFormProduct, type OfferFormValues } from "@/components/admin/OfferFormDialog";
 import { formatPrice } from "@/lib/utils";
 import RequestCatalogButton from "@/components/admin/RequestCatalogButton";
+import BoostPanel, { BoostDialog } from "@/components/admin/BoostPanel";
+import { useStopBoostMutation } from "@/lib/redux/features/offers/boostsApi";
 
 /*
  * Vendor offers. A vendor lists products from the catalogue with their own
@@ -30,7 +32,13 @@ import RequestCatalogButton from "@/components/admin/RequestCatalogButton";
  * offers"). The superadmin sees every vendor's offers and can hide any.
  */
 
-type Tab = "offers" | "catalogue";
+type Tab = "offers" | "catalogue" | "boosts";
+
+const TAB_LABEL: Record<Tab, string> = {
+  offers: "My offers",
+  catalogue: "Find products to sell",
+  boosts: "Boosts",
+};
 
 const STATUS_FILTERS: { value: OfferStatusFilter; label: string }[] = [
   { value: "", label: "All" },
@@ -38,6 +46,7 @@ const STATUS_FILTERS: { value: OfferStatusFilter; label: string }[] = [
   { value: "hidden", label: "Hidden" },
   { value: "low_stock", label: "Low stock" },
   { value: "out_of_stock", label: "Out of stock" },
+  { value: "sponsored", label: "Boosted" },
 ];
 
 export default function OffersPage() {
@@ -56,6 +65,8 @@ export default function OffersPage() {
     setDialogOffer(offer);
     setDialogProduct({ id: offer.product.id, name: offer.product.name, colors: offer.product.colors });
   };
+  const [boostOffer, setBoostOffer] = useState<{ id: number; productName: string; sponsoredUntil: string | null } | null>(null);
+  const tabs: Tab[] = superadmin ? ["offers", "boosts"] : ["offers", "catalogue", "boosts"];
 
   return (
     <div className="space-y-6">
@@ -68,9 +79,9 @@ export default function OffersPage() {
               : "Your price and stock for each product you sell. Customers see the 5 best offers on each product page."}
           </p>
         </div>
-        {!superadmin && (
+        {(
           <div className="inline-flex rounded-lg border p-1" role="tablist">
-            {(["offers", "catalogue"] as Tab[]).map((t) => (
+            {tabs.map((t) => (
               <button
                 key={t}
                 role="tab"
@@ -78,18 +89,27 @@ export default function OffersPage() {
                 onClick={() => setTab(t)}
                 className={`rounded-md px-3 py-1.5 text-sm font-medium ${tab === t ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
-                {t === "offers" ? "My offers" : "Find products to sell"}
+                {t === "offers" && superadmin ? "All offers" : TAB_LABEL[t]}
               </button>
             ))}
           </div>
         )}
       </div>
 
-      {tab === "offers" || superadmin ? (
-        <OfferList superadmin={superadmin} onEdit={openEdit} onFind={() => setTab("catalogue")} />
+      {tab === "boosts" ? (
+        <BoostPanel superadmin={superadmin} />
+      ) : tab === "offers" || superadmin ? (
+        <OfferList
+          superadmin={superadmin}
+          onEdit={openEdit}
+          onFind={() => setTab("catalogue")}
+          onBoost={(o) => setBoostOffer({ id: o.id, productName: o.product.name, sponsoredUntil: o.sponsoredUntil })}
+        />
       ) : (
         <CatalogueList onSell={openNew} onShowMine={() => setTab("offers")} />
       )}
+
+      <BoostDialog offer={boostOffer} onClose={() => setBoostOffer(null)} />
 
       <OfferFormDialog
         open={!!dialogProduct}
@@ -105,11 +125,14 @@ function OfferList({
   superadmin,
   onEdit,
   onFind,
+  onBoost,
 }: {
   superadmin: boolean;
   onEdit: (o: ManagedOffer) => void;
   onFind: () => void;
+  onBoost: (o: ManagedOffer) => void;
 }) {
+  const [stopBoost] = useStopBoostMutation();
   const { toastSuccess, toastError } = useToastHelpers();
   const confirm = useConfirm();
   const [page, setPage] = useState(1);
@@ -261,13 +284,48 @@ function OfferList({
                           <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">Hidden</span>
                         )}
                         {o.sponsoredUntil && new Date(o.sponsoredUntil) > new Date() && (
-                          <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800">Sponsored</span>
+                          <span
+                            className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800"
+                            title={`Sponsored until ${new Date(o.sponsoredUntil).toLocaleDateString()}`}
+                          >
+                            Sponsored
+                          </span>
                         )}
                       </td>
                       <td className="py-3 text-right whitespace-nowrap">
                         <Button variant="ghost" size="icon" onClick={() => onEdit(o)} aria-label="Edit offer">
                           <Edit className="h-4 w-4" />
                         </Button>
+                        {!superadmin && o.isActive && (
+                          <Button variant="ghost" size="icon" onClick={() => onBoost(o)} aria-label="Boost offer" title="Request a boost">
+                            <Rocket className="h-4 w-4" />
+                          </Button>
+                        )}
+                        {superadmin && o.sponsoredUntil && new Date(o.sponsoredUntil) > new Date() && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label="Stop boost"
+                            title="Stop this boost now"
+                            onClick={async () => {
+                              const ok = await confirm({
+                                title: "Stop boost",
+                                message: `End the boost on "${o.product.name}" now? It's sponsored until ${new Date(o.sponsoredUntil!).toLocaleDateString()}.`,
+                                confirmText: "Stop boost",
+                                destructive: true,
+                              });
+                              if (!ok) return;
+                              try {
+                                await stopBoost(o.id).unwrap();
+                                toastSuccess("Boost stopped", o.product.name);
+                              } catch (err: any) {
+                                toastError(err?.data?.message || "Couldn't stop the boost");
+                              }
+                            }}
+                          >
+                            <CircleStop className="h-4 w-4 text-amber-600" />
+                          </Button>
+                        )}
                         <Button variant="ghost" size="icon" onClick={() => toggleActive(o)} aria-label={o.isActive ? "Hide offer" : "Show offer"}>
                           {o.isActive ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </Button>

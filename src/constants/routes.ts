@@ -39,5 +39,6 @@ export const ROUTES = {
   ABOUT: "/about",
   CONTACT: "/contact",
   BRANDS: "/brands",
+  VENDORS: "/vendors", // seller directory; /vendors/<slug> for one seller
   COMPARE: "/compare",
 };

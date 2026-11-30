@@ -5,6 +5,7 @@ import {
   getAllBrandSlugs,
 } from "@/lib/server/catalog";
 import { SITE_URL as SITE } from "@/lib/seo/jsonld";
+import { getVendorSlugs } from "@/lib/server/vendors";
 
 // Regenerate at most hourly so new products/categories/brands appear without a
 // redeploy.
@@ -23,11 +24,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/policies`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const [products, categories, brands] = await Promise.all([
+  const [products, categories, brands, vendors] = await Promise.all([
     getAllProductSlugs(),
     getAllCategorySlugs(),
     getAllBrandSlugs(),
+    getVendorSlugs(),
   ]);
+
+  const vendorRoutes: MetadataRoute.Sitemap = [
+    { url: `${SITE}/vendors`, changeFrequency: "weekly", priority: 0.6 },
+    ...vendors.map((v) => ({
+      url: `${SITE}/vendors/${v.vendorSlug}`,
+      lastModified: v.updatedAt ? new Date(v.updatedAt) : undefined,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+    })),
+  ];
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((c) => ({
     url: `${SITE}/category/${c.slug}`,
@@ -52,5 +64,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(p.images?.length ? { images: p.images } : {}),
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...brandRoutes, ...productRoutes];
+  return [...staticRoutes, ...categoryRoutes, ...brandRoutes, ...vendorRoutes, ...productRoutes];
 }

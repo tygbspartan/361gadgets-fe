@@ -49,7 +49,7 @@ interface OfferListResponse {
   };
 }
 
-export type OfferStatusFilter = "" | "active" | "hidden" | "out_of_stock" | "low_stock";
+export type OfferStatusFilter = "" | "active" | "hidden" | "out_of_stock" | "low_stock" | "sponsored";
 
 const offersApi = productsApi.enhanceEndpoints({ addTagTypes: ["Offers"] }).injectEndpoints({
   endpoints: (builder) => ({

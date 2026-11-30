@@ -47,6 +47,8 @@ export interface Product {
   cheapestOfferId?: number | null;
   /** Every active offer, ranked (product page): sponsored, cheapest in stock, out of stock last. */
   offers?: Offer[];
+  /** Admin catalogue list: vendors sponsoring this product right now. */
+  boostedBy?: { vendorId: number; vendorName: string | null; until: string }[];
   /** Admin catalogue list: the signed-in vendor's own offer for this product, if any. */
   myOffer?: { id: number; price: number | string; stockQuantity: number; isActive: boolean } | null;
 }

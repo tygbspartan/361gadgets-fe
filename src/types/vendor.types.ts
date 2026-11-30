@@ -13,6 +13,12 @@ export interface Vendor {
   isActive: boolean;
   isEmailVerified: boolean;
   createdById: number | null;
+  // Public profile (marketplace): page /vendors/<vendorSlug>, shop address,
+  // Google Maps link, and the "Authorised" badge (superadmin only).
+  vendorSlug: string | null;
+  shopAddress: string | null;
+  mapUrl: string | null;
+  isAuthorized: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -20,7 +26,7 @@ export interface Vendor {
 /** Vendor detail includes counts of resources they own. */
 export interface VendorDetail extends Vendor {
   _count?: {
-    ownedProducts: number;
+    vendorOffers: number;
     ownedDiscounts: number;
   };
   // Some backends flatten the counts; support both shapes.
@@ -36,6 +42,9 @@ export interface CreateVendorDto {
   firstName?: string;
   lastName?: string;
   phone?: string;
+  shopAddress?: string;
+  mapUrl?: string;
+  isAuthorized?: boolean;
 }
 
 export interface UpdateVendorDto {
@@ -44,6 +53,10 @@ export interface UpdateVendorDto {
   firstName?: string;
   lastName?: string;
   phone?: string;
+  vendorSlug?: string;
+  shopAddress?: string | null;
+  mapUrl?: string | null;
+  isAuthorized?: boolean;
 }
 
 export interface VendorFilters {

@@ -45,6 +45,13 @@ function assetOriginPattern(): RemotePattern[] {
 }
 
 const nextConfig: NextConfig = {
+  // Seller pages live at /vendors/<name>; the singular form is an easy slip.
+  async redirects() {
+    return [
+      { source: "/vendor", destination: "/vendors", permanent: true },
+      { source: "/vendor/:slug", destination: "/vendors/:slug", permanent: true },
+    ];
+  },
   // Pin the project root to this folder so module/CSS resolution (e.g. the
   // `@import "tailwindcss"` in globals.css) anchors here even when dev/build is
   // launched from a parent dir like E:\mine. Without this, Next can infer the

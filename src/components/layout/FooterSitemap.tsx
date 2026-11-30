@@ -10,6 +10,7 @@ type SitemapLink = { label: string; href: string };
 const SHOP_LINKS: SitemapLink[] = [
   { label: "All Products", href: ROUTES.PRODUCTS },
   { label: "All Brands", href: ROUTES.BRANDS },
+  { label: "Sellers", href: ROUTES.VENDORS },
   { label: "About Us", href: ROUTES.ABOUT },
   { label: "Contact Us", href: ROUTES.CONTACT },
 ];
