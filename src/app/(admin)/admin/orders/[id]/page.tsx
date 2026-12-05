@@ -264,6 +264,11 @@ export default function OrderDetailsPage() {
                     {/* Product Info */}
                     <div className="min-w-0 flex-1">
                       <h3 className="font-semibold">{item.productName}</h3>
+                      {item.colorName && (
+                        <p className="text-sm text-gray-700">
+                          Colour: <span className="font-medium">{item.colorName}</span>
+                        </p>
+                      )}
                       {item.productSku && (
                         <p className="text-sm text-gray-500">
                           SKU: {item.productSku}

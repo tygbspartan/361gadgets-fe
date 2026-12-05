@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import EmptyState from "@/components/ui/EmptyState";
 import Image from "next/image";
 import Link from "next/link";
+import ColorTag from "@/components/ui/ColorTag";
 import ListSkeleton from "@/components/skeletons/ListSkeleton";
 import { RootState } from "@/lib/redux/store";
 import { useGetUserOrdersQuery } from "@/lib/redux/features/orders/ordersApi";
@@ -174,6 +175,7 @@ export default function ProfileOrdersPage() {
                                   {item.product.brand.name}
                                 </p>
                               )}
+                              <ColorTag name={item.colorName} />
                               <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-ink-2">
                                 Rs. {price.toLocaleString("en-NP")} × {item.quantity}
                               </p>

@@ -208,7 +208,9 @@ function OrderSummaryCard({ order }: { order: Order }) {
               <p className="line-clamp-2 font-montserrat text-[13px] font-medium leading-snug text-ink">
                 {item.productName}
               </p>
-              <p className="mt-0.5 font-inter text-[12px] text-muted-foreground">Qty {item.quantity}</p>
+              <p className="mt-0.5 font-inter text-[12px] text-muted-foreground">
+                {item.colorName ? `${item.colorName} · ` : ""}Qty {item.quantity}
+              </p>
             </div>
             <p className="shrink-0 font-inter text-[13px] font-medium text-ink">
               {formatPrice(Number(item.subtotal))}

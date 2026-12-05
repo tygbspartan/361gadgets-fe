@@ -22,6 +22,13 @@ export default function HeroSection() {
       <div className="hero-copy page-wrapper relative z-10 flex flex-1 flex-col items-center pt-10 pb-[calc(var(--hero-overlap)+8px)]">
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           <h1 data-hero-clear className="font-montserrat text-[clamp(38px,5.4vw,80px)] font-bold uppercase leading-[0.98] tracking-[-0.02em] text-ink">
+            {/* What the store is, for search: kept visible as a small eyebrow. */}
+            <span
+              className="hero-boot hero-rise mb-4 block font-inter text-[11px] font-semibold tracking-[0.22em] text-ink-3 lg:mb-5 lg:text-[13px]"
+              style={{ animationDelay: "0.15s" }}
+            >
+              Genuine gadgets in Nepal
+            </span>{" "}
             <span className="block overflow-hidden">
               <span className="hero-boot hero-slide block" style={{ animationDelay: "0.25s" }}>
                 Premium Tech.

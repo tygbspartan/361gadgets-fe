@@ -61,6 +61,14 @@ export async function generateMetadata({
     `Shop ${category.name} online in Nepal at 361 Gadgets — genuine tech, best prices, fast delivery across the country.`;
   const title = `${category.name} — Price in Nepal | 361 Gadgets`;
 
+  // A category with nothing listed (its subcategories included) shows "No
+  // products found": keep it out of the index until it is stocked. Same query
+  // as the page's first page, so the request is shared.
+  const isEmpty =
+    !hasFilterOrSort &&
+    pageNum === 1 &&
+    (await getProductsPage({ categorySlug: slug, page: 1, limit: LIMIT })).pagination.total === 0;
+
   return {
     title: { absolute: title },
     description,
@@ -68,7 +76,7 @@ export async function generateMetadata({
     twitter: { card: "summary_large_image", title, description },
     // Filter/sort variants are noindex,follow and canonical to the clean URL;
     // clean pagination is indexable with a self-referencing canonical.
-    robots: hasFilterOrSort ? { index: false, follow: true } : undefined,
+    robots: hasFilterOrSort || isEmpty ? { index: false, follow: true } : undefined,
     alternates: {
       canonical: hasFilterOrSort
         ? cleanPath

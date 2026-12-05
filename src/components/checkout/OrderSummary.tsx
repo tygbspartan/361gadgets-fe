@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { CartItem } from "@/types/cart.types";
+import ColorTag from "@/components/ui/ColorTag";
 import { Input } from "@/components/ui/input";
 
 const fmt = (price: number) =>
@@ -115,6 +116,7 @@ export default function OrderSummary({
                     {product.brand.name}
                   </p>
                 )}
+                <ColorTag name={item.color?.name} hex={item.color?.hexCode} />
                 <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-ink-2">
                   Rs. {price.toLocaleString()} × {item.quantity}
                 </p>

@@ -101,6 +101,8 @@ export interface OrderItem {
   productName: string;
   productSku: string | null;
   productImage: string | null;
+  /** The colour ordered, when the product has colours. */
+  colorName?: string | null;
 
   // Pricing (strings to match Decimal)
   price: string;

@@ -62,6 +62,7 @@ export interface CheckoutResponse {
       productName: string;
       productSku: string | null;
       productImage: string | null;
+      colorName?: string | null;
       price: string;
       quantity: number;
       subtotal: string;

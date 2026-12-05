@@ -54,6 +54,13 @@ export function buildProductDescription(product: Product): string {
   if (own.length >= 110) return truncate(own);
   const brand = product.brand?.name;
   const price = formatRs(product.price);
+  // When the description already names the product ("Buy X in Nepal at …"),
+  // add only the price and delivery so the name isn't said twice.
+  if (own && own.toLowerCase().includes(product.name.toLowerCase())) {
+    return truncate(
+      `${own.replace(/[.\s]*$/, ".")}${price ? ` Price ${price}.` : ""} Genuine, cash on delivery across Nepal.`
+    );
+  }
   const pitch = `Buy ${product.name}${brand && !product.name.includes(brand) ? ` by ${brand}` : ""} in Nepal${
     price ? ` for ${price}` : ""
   } at ${SITE_NAME}: genuine, delivered nationwide, cash on delivery.`;

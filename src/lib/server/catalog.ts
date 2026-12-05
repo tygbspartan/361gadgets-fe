@@ -181,12 +181,28 @@ async function getAllSlugs(
   }
 }
 
+/* Only categories that have products, counting their subcategories': a parent
+   such as "Mobiles & Wearables" holds none itself but lists its children's.
+   Empty ones show "No products found" and are noindexed, so they stay out of
+   the sitemap until something is listed in them. */
 export const getAllCategorySlugs = () =>
-  getAllSlugs("/categories", (j) =>
-    (j?.data ?? [])
-      .filter((c: any) => c?.slug && c?.isActive !== false)
-      .map((c: any) => ({ slug: c.slug, updatedAt: c.updatedAt }))
-  );
+  getAllSlugs("/categories", (j) => {
+    type Cat = { id: number; slug: string; parentId: number | null; productCount?: number; isActive?: boolean; updatedAt?: string };
+    const all = ((j?.data ?? []) as Cat[]).filter((c) => c?.slug && c.isActive !== false);
+    const total = new Map<number, number>();
+    for (const c of all) total.set(c.id, Number(c.productCount) || 0);
+    // Add each category's own count to every ancestor's total.
+    const byId = new Map(all.map((c) => [c.id, c]));
+    for (const c of all) {
+      const own = Number(c.productCount) || 0;
+      for (let p = c.parentId ? byId.get(c.parentId) : undefined; own && p; p = p.parentId ? byId.get(p.parentId) : undefined) {
+        total.set(p.id, (total.get(p.id) ?? 0) + own);
+      }
+    }
+    return all
+      .filter((c) => (total.get(c.id) ?? 0) > 0)
+      .map((c) => ({ slug: c.slug, updatedAt: c.updatedAt }));
+  });
 
 export const getAllBrandSlugs = () =>
   getAllSlugs("/brands", (j) =>

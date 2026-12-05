@@ -8,13 +8,23 @@ import { BRAND_GRID, BrandTile } from "@/components/home/ShopByBrand";
 // Built on the server; refreshed hourly or when the catalog changes.
 export const revalidate = 3600;
 
-export const metadata: Metadata = publicPage({
-  title: "Shop by Brand: Apple, Samsung, JBL & More | 361 Gadgets",
-  absoluteTitle: true,
-  description:
-    "Shop genuine gadgets by brand at 361 Gadgets Nepal: Apple, Samsung, Xiaomi, JBL, Anker, boAt, Sony, Logitech and more. Cash on delivery across Nepal.",
-  path: "/brands",
-});
+// Names only the brands actually on the site, so the snippet never promises
+// brands we don't stock.
+export async function generateMetadata(): Promise<Metadata> {
+  const names = (await getAllBrands()).map((b) => b.name);
+  const list =
+    names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] ?? "";
+  return publicPage({
+    title: names.length
+      ? `Shop by Brand: ${names.slice(0, 3).join(", ")} | 361 Gadgets`
+      : "Shop by Brand | 361 Gadgets",
+    absoluteTitle: true,
+    description: `Shop genuine gadgets by brand at 361 Gadgets Nepal${
+      list ? `: ${list}` : ""
+    }. Authorised sellers, cash on delivery across Nepal.`,
+    path: "/brands",
+  });
+}
 
 export default async function BrandsPage() {
   const brands = await getAllBrands();

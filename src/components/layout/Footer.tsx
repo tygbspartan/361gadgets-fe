@@ -43,7 +43,7 @@ export default function Footer() {
 
         <div className="grid gap-12 py-10 md:grid-cols-2 short:gap-8 short:py-6">
           <section>
-            <h2 className={headingClass}>Get in touch</h2>
+            <p className={headingClass}>Get in touch</p>
             <address className="mt-6 space-y-1.5 font-inter text-base not-italic">
               <p>{CONTACT.address}</p>
               <p>
@@ -67,12 +67,12 @@ export default function Footer() {
 
           <div className="space-y-10 short:space-y-6">
             <section>
-              <h2 className={headingClass}>Sitemap</h2>
+              <p className={headingClass}>Sitemap</p>
               <FooterSitemap />
             </section>
 
             <section>
-              <h2 className={headingClass}>Follow us on</h2>
+              <p className={headingClass}>Follow us on</p>
               <ul className="mt-6 flex flex-wrap justify-center gap-6 sm:gap-8 md:justify-start">
                 {SOCIALS.map(({ label, href, icon }) => (
                   <li key={label}>

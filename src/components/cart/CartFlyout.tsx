@@ -12,6 +12,7 @@ import { useCart } from "@/lib/redux/features/cart/useCart";
 import { useToast } from "@/components/ui/ToastStack";
 import { CartItem } from "@/types/cart.types";
 import { ROUTES } from "@/constants/routes";
+import ColorTag from "@/components/ui/ColorTag";
 
 interface Props {
   open: boolean;
@@ -217,6 +218,7 @@ export default function CartFlyout({ open, onClose }: Props) {
                           {product?.name}
                         </p>
                       </Link>
+                      <ColorTag name={item.color?.name} hex={item.color?.hexCode} className="mt-1" />
                       {item.unavailable ? (
                         <p className="mt-1 font-inter text-[11px] lg:text-[13px] leading-snug text-(--brand-accent)">
                           No longer available from this seller.{" "}
