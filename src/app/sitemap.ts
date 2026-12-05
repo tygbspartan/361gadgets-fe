@@ -6,6 +6,7 @@ import {
 } from "@/lib/server/catalog";
 import { SITE_URL as SITE } from "@/lib/seo/jsonld";
 import { getVendorSlugs } from "@/lib/server/vendors";
+import { getPublishedGuides } from "@/lib/server/guides";
 
 // Regenerate at most hourly so new products/categories/brands appear without a
 // redeploy.
@@ -24,11 +25,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/policies`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const [products, categories, brands, vendors] = await Promise.all([
+  const [products, categories, brands, vendors, guides] = await Promise.all([
     getAllProductSlugs(),
     getAllCategorySlugs(),
     getAllBrandSlugs(),
     getVendorSlugs(),
+    getPublishedGuides(),
   ]);
 
   const vendorRoutes: MetadataRoute.Sitemap = [
@@ -64,5 +66,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(p.images?.length ? { images: p.images } : {}),
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...brandRoutes, ...vendorRoutes, ...productRoutes];
+  // Published guides only (drafts aren't returned by the API).
+  const guideRoutes: MetadataRoute.Sitemap = guides.length
+    ? [
+        { url: `${SITE}/guides`, changeFrequency: "weekly", priority: 0.6 },
+        ...guides.map((g) => ({
+          url: `${SITE}/guides/${g.slug}`,
+          lastModified: new Date(g.updatedAt),
+          changeFrequency: "monthly" as const,
+          priority: 0.7,
+          ...(g.coverImageUrl ? { images: [g.coverImageUrl] } : {}),
+        })),
+      ]
+    : [];
+
+  return [...staticRoutes, ...categoryRoutes, ...brandRoutes, ...vendorRoutes, ...guideRoutes, ...productRoutes];
 }

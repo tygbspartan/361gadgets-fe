@@ -21,6 +21,7 @@ import {
   Wallet,
   Settings,
   BadgePercent,
+  BookOpen,
   X,
 } from "lucide-react";
 
@@ -63,6 +64,12 @@ const navigation: {
     name: "Brands",
     href: ROUTES.ADMIN_BRANDS,
     icon: Award,
+    superadminOnly: true,
+  },
+  {
+    name: "Guides",
+    href: ROUTES.ADMIN_GUIDES,
+    icon: BookOpen,
     superadminOnly: true,
   },
   {

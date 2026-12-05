@@ -14,6 +14,7 @@ import { checkoutApi } from "./features/checkout/checkoutApi";
 import { vendorsApi } from "./features/vendors/vendorsApi";
 import { catalogRequestApi } from "./features/catalogRequests/catalogRequestApi";
 import { settingsApi } from "./features/settings/settingsApi";
+import { guidesApi } from "./features/guides/guidesApi";
 import authReducer from "./features/auth/authSlice";
 import uiReducer from "./features/ui/uiSlice";
 import guestCartReducer from "./features/cart/guestCartSlice";
@@ -42,6 +43,7 @@ export const store = configureStore({
     [vendorsApi.reducerPath]: vendorsApi.reducer,
     [catalogRequestApi.reducerPath]: catalogRequestApi.reducer,
     [settingsApi.reducerPath]: settingsApi.reducer,
+    [guidesApi.reducerPath]: guidesApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(
@@ -60,6 +62,7 @@ export const store = configureStore({
       vendorsApi.middleware,
       catalogRequestApi.middleware,
       settingsApi.middleware,
+      guidesApi.middleware,
     ),
 });
 

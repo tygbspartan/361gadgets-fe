@@ -13,6 +13,7 @@ export const ROUTES = {
   ADMIN_OFFERS: "/admin/offers", // vendors: their offers; superadmin: all offers
   ADMIN_CATEGORIES: "/admin/categories",
   ADMIN_BRANDS: "/admin/brands",
+  ADMIN_GUIDES: "/admin/guides",
   ADMIN_ORDERS: "/admin/orders",
   ADMIN_DISCOUNTS: "/admin/discounts",
   ADMIN_REVIEWS: "/admin/reviews",
@@ -39,6 +40,7 @@ export const ROUTES = {
   ABOUT: "/about",
   CONTACT: "/contact",
   BRANDS: "/brands",
+  GUIDES: "/guides",
   VENDORS: "/vendors", // seller directory; /vendors/<slug> for one seller
   COMPARE: "/compare",
 };
