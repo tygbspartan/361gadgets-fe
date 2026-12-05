@@ -22,6 +22,7 @@ import {
   SHIPPING_COSTS,
   VALLEY_DISTRICTS,
   normalizeNepalPhone,
+  CHECKOUT_SELECTION_KEY,
 } from "@/constants/checkout";
 import { useGetPublicSettingsQuery } from "@/lib/redux/features/settings/settingsApi";
 import OrderSummary from "@/components/checkout/OrderSummary";
@@ -64,27 +65,35 @@ export default function CheckoutPage() {
   const [appliedDiscount, setAppliedDiscount] = useState<any>(null);
   const [discountError, setDiscountError] = useState("");
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
-  const [cartItemIds, setCartItemIds] = useState<number[] | null>(null);
+  // The cart lines ticked in the cart. undefined = not read yet; null = none
+  // stored (checkout opened directly), so every buyable line is used.
+  const [cartItemIds, setCartItemIds] = useState<number[] | null | undefined>(undefined);
 
+  // Kept in sessionStorage until the order is placed, so a refresh keeps the
+  // same selection instead of falling back to the whole cart.
   useEffect(() => {
-    const stored = sessionStorage.getItem("checkoutCartItemIds");
-    if (stored) {
-      try { setCartItemIds(JSON.parse(stored)); } catch { setCartItemIds(null); }
-      sessionStorage.removeItem("checkoutCartItemIds");
+    const stored = sessionStorage.getItem(CHECKOUT_SELECTION_KEY);
+    let ids: number[] | null = null;
+    try {
+      const parsed = stored ? JSON.parse(stored) : null;
+      if (Array.isArray(parsed)) ids = parsed.filter((n): n is number => typeof n === "number");
+    } catch {
+      /* unreadable: treat as no selection */
     }
+    setCartItemIds(ids);
   }, []);
 
   useEffect(() => {
     if (user?.email) setShippingInfo((prev) => ({ ...prev, email: user.email }));
   }, [user]);
 
-  // Lines whose seller no longer offers the product can't be bought; the cart
-  // shows them as unavailable, and checkout leaves them out.
-  const checkoutItems = (
-    cartItemIds && cartItemIds.length > 0
-      ? cartItems.filter((i) => cartItemIds.includes(i.id))
-      : cartItems
-  ).filter((i) => !i.unavailable);
+  // Only lines that can be bought right now: not unavailable (seller stopped
+  // offering it, or the seller was deactivated) and in stock. The cart shows
+  // the others with their reason; checkout always leaves them out.
+  const selectedItems =
+    cartItemIds && cartItemIds.length > 0 ? cartItems.filter((i) => cartItemIds.includes(i.id)) : cartItems;
+  const checkoutItems = selectedItems.filter((i) => !i.unavailable && (i.product?.stockQuantity ?? 0) > 0);
+  const leftOutCount = selectedItems.length - checkoutItems.length;
 
   const subtotal = checkoutItems.reduce((sum, item) => {
     const price =
@@ -232,6 +241,7 @@ export default function CheckoutPage() {
 
       // Order confirmed — retire this key so a future checkout starts fresh.
       idempotencyKeyRef.current = null;
+      sessionStorage.removeItem(CHECKOUT_SELECTION_KEY);
       // The cart empties next; hold this page on a redirect state rather than
       // flashing "Your cart is empty" before the confirmation page loads.
       setOrderPlaced(true);
@@ -266,7 +276,8 @@ export default function CheckoutPage() {
     }
   };
 
-  if (cartLoading) return <CheckoutSkeleton />;
+  // Wait for the stored selection too, so the whole cart never flashes first.
+  if (cartLoading || cartItemIds === undefined) return <CheckoutSkeleton />;
 
   if (orderPlaced) {
     return (
@@ -296,6 +307,13 @@ export default function CheckoutPage() {
 
   return (
     <div className="page-wrapper">
+      {leftOutCount > 0 && (
+        <p role="status" className="mt-4 rounded-md border border-line-2 bg-surface-2 px-4 py-3 font-inter text-sm text-ink-2 lg:mt-6">
+          {leftOutCount === 1 ? "1 item you selected is" : `${leftOutCount} items you selected are`} out of
+          stock or no longer sold by that seller, so {leftOutCount === 1 ? "it was" : "they were"} left out of
+          this order. It stays in your cart.
+        </p>
+      )}
       <div className="flex flex-col lg:flex-row gap-5 lg:gap-8 lg:mt-6 items-start">
         {/* Order Summary — 40%. Below lg it comes after the form, so Place
            Order sits where the shopper finishes rather than above the form. */}

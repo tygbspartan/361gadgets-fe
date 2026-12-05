@@ -12,6 +12,7 @@ import { useCart } from "@/lib/redux/features/cart/useCart";
 import { useToast } from "@/components/ui/ToastStack";
 import { CartItem } from "@/types/cart.types";
 import { ROUTES } from "@/constants/routes";
+import { CHECKOUT_SELECTION_KEY } from "@/constants/checkout";
 import ColorTag from "@/components/ui/ColorTag";
 
 interface Props {
@@ -99,7 +100,7 @@ export default function CartFlyout({ open, onClose }: Props) {
 
   const handleCheckout = () => {
     sessionStorage.setItem(
-      "checkoutCartItemIds",
+      CHECKOUT_SELECTION_KEY,
       JSON.stringify(Array.from(selectedIds))
     );
     onClose();

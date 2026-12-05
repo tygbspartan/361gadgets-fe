@@ -118,3 +118,7 @@ export const PAYMENT_METHODS = {
 } as const;
 
 export const ESEWA_QR_CODE = "/qr.jpg";
+
+// sessionStorage key: the cart line ids ticked in the cart, read by checkout.
+// Cleared once the order is placed.
+export const CHECKOUT_SELECTION_KEY = "checkoutCartItemIds";
