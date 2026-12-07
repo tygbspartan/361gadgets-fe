@@ -62,6 +62,33 @@ export default function ProductDetails({
 
   const mainImage = images[selectedImageIndex];
 
+  // Desktop thumbnail column: show an up/down arrow when it can scroll that
+  // way. Only on desktop, where the column is vertical (on mobile it scrolls
+  // sideways by swipe). The ResizeObserver also runs once on start.
+  const thumbsRef = useRef<HTMLDivElement>(null);
+  const [thumbScroll, setThumbScroll] = useState({ up: false, down: false });
+  useEffect(() => {
+    const el = thumbsRef.current;
+    if (!el) return;
+    const update = () => {
+      const vertical = getComputedStyle(el).flexDirection === "column";
+      const up = vertical && el.scrollTop > 1;
+      const down = vertical && el.scrollTop + el.clientHeight < el.scrollHeight - 1;
+      setThumbScroll((prev) => (prev.up === up && prev.down === down ? prev : { up, down }));
+    };
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, [images.length]);
+  const scrollThumbs = (dir: 1 | -1) => {
+    const el = thumbsRef.current;
+    if (el) el.scrollBy({ top: dir * el.clientHeight * 0.75 });
+  };
+
   // Vendor offers, already ranked by the server. The buy box uses the top one
   // that has stock for the chosen colour, unless the shopper picks another.
   const offers = product.offers ?? [];
@@ -144,16 +171,19 @@ export default function ProductDetails({
   return (
     <div className="flex flex-col lg:flex-row gap-10 items-start">
 
-      {/* LEFT — Image gallery (60%) */}
-      <div className="w-full lg:w-[60%] flex flex-col lg:flex-row gap-3">
+      {/* LEFT — Image gallery (50%). On desktop a grid: a fixed thumbnail
+          column, then the main image. The row's height comes from the square
+          main image only, so any number of photos never makes it grow. */}
+      <div className="w-full lg:w-1/2 flex flex-col lg:grid lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:gap-3">
 
         {/* Main image — top on mobile, right on desktop */}
-        <div ref={mainImgRef} className="order-1 lg:order-2 w-full lg:flex-1 relative aspect-square overflow-hidden rounded-[10px] bg-photo shadow-(--elev-2)">
+        <div ref={mainImgRef} className="order-1 lg:order-2 w-full relative aspect-square overflow-hidden rounded-[10px] bg-photo shadow-(--elev-2)">
           {mainImage ? (
             <Image
               src={mainImage.imageUrl}
               alt={mainImage.altText ?? product.name}
               fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-contain"
               priority
             />
@@ -164,35 +194,64 @@ export default function ProductDetails({
           )}
         </div>
 
-        {/* Thumbnails — below on mobile (3 visible, x-scroll), column on desktop */}
+        {/* Thumbnails — below on mobile (3 visible, x-scroll); on desktop a
+            column as tall as the main image that scrolls up/down. */}
         {images.length > 0 && (
-          <div className="order-2 lg:order-1 flex flex-row lg:flex-col gap-2.5 lg:gap-6.25 shrink-0 lg:w-1/6 mt-3.75 lg:mt-0 overflow-x-auto lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {images.map((img, idx) => (
+          <div className="order-2 lg:order-1 relative mt-3.75 lg:mt-0">
+            <div
+              ref={thumbsRef}
+              className="flex flex-row lg:flex-col gap-2.5 lg:gap-3 overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto lg:absolute lg:inset-0 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {images.map((img, idx) => (
+                <button
+                  key={img.id}
+                  onClick={() => setSelectedImageIndex(idx)}
+                  aria-label={`Show image ${idx + 1}`}
+                  aria-current={selectedImageIndex === idx || undefined}
+                  data-cursor={selectedImageIndex === idx ? "Showing" : "Show"}
+                  className={`relative thumb-strip-item aspect-square shrink-0 overflow-hidden bg-photo border-[0.5px] border-line-2 transition-all ${
+                    selectedImageIndex === idx
+                      ? "shadow-[0px_2px_4px_0px_#00000026]"
+                      : "opacity-60 hover:opacity-90"
+                  }`}
+                >
+                  <Image
+                    src={img.imageUrl}
+                    alt={img.altText ?? product.name}
+                    fill
+                    sizes="(min-width: 1024px) 88px, 33vw"
+                    className="object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+            {/* Desktop: arrows appear only when there are more photos than fit. */}
+            {thumbScroll.up && (
               <button
-                key={img.id}
-                onClick={() => setSelectedImageIndex(idx)}
-                aria-label={`Show image ${idx + 1}`}
-                data-cursor={selectedImageIndex === idx ? "Showing" : "Show"}
-                className={`relative thumb-strip-item aspect-square overflow-hidden bg-photo border-[0.5px] border-line-2 transition-all ${
-                  selectedImageIndex === idx
-                    ? "shadow-[0px_2px_4px_0px_#00000026]"
-                    : "opacity-60 hover:opacity-90"
-                }`}
+                type="button"
+                onClick={() => scrollThumbs(-1)}
+                aria-label="Previous photos"
+                className="absolute left-1/2 top-1 z-10 hidden h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full bg-white/95 text-ink shadow-(--elev-2) hover:bg-white lg:flex"
               >
-                <Image
-                  src={img.imageUrl}
-                  alt={img.altText ?? product.name}
-                  fill
-                  className="object-cover"
-                />
+                <Icon icon="hugeicons:arrow-up-01" className="h-4 w-4" />
               </button>
-            ))}
+            )}
+            {thumbScroll.down && (
+              <button
+                type="button"
+                onClick={() => scrollThumbs(1)}
+                aria-label="More photos"
+                className="absolute bottom-1 left-1/2 z-10 hidden h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full bg-white/95 text-ink shadow-(--elev-2) hover:bg-white lg:flex"
+              >
+                <Icon icon="hugeicons:arrow-down-01" className="h-4 w-4" />
+              </button>
+            )}
           </div>
         )}
       </div>
 
-      {/* RIGHT — Product details (40%) */}
-      <div className="w-full lg:w-[40%] flex flex-col gap-0 lg:gap-6.25">
+      {/* RIGHT — Product details (50%) */}
+      <div className="w-full lg:w-1/2 flex flex-col gap-0 lg:gap-6.25">
 
         {/* Stock status */}
         <p className="font-inter font-normal text-[14px] lg:text-base leading-none uppercase tracking-normal text-ink-2">
