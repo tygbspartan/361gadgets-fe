@@ -103,7 +103,7 @@ export default function ProductOffers({ product, offers, colorId, onAdd, selecte
                   {isSponsored(offer) && <SponsoredTag />}
                 </div>
                 <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 font-inter text-[12px] text-ink-3 lg:text-[13px]">
-                  <span className={oos ? "text-(--brand-accent)" : low ? "text-ink-2" : "text-success"}>
+                  <span className={oos ? "text-(--brand-accent) dark:text-red-400" : low ? "text-ink-2" : "text-success"}>
                     {oos ? "Out of stock" : low ? `Only ${stock} left` : "In stock"}
                   </span>
                   {offer.deliveryNote && <span>{offer.deliveryNote}</span>}

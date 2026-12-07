@@ -231,7 +231,7 @@ export default function ProductDetails({
                 type="button"
                 onClick={() => scrollThumbs(-1)}
                 aria-label="Previous photos"
-                className="absolute left-1/2 top-1 z-10 hidden h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full bg-white/95 text-ink shadow-(--elev-2) hover:bg-white lg:flex"
+                className="absolute left-1/2 top-1 z-10 hidden h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full border border-line-2 bg-surface text-ink shadow-(--elev-2) hover:bg-surface-2 lg:flex"
               >
                 <Icon icon="hugeicons:arrow-up-01" className="h-4 w-4" />
               </button>
@@ -241,7 +241,7 @@ export default function ProductDetails({
                 type="button"
                 onClick={() => scrollThumbs(1)}
                 aria-label="More photos"
-                className="absolute bottom-1 left-1/2 z-10 hidden h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full bg-white/95 text-ink shadow-(--elev-2) hover:bg-white lg:flex"
+                className="absolute bottom-1 left-1/2 z-10 hidden h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full border border-line-2 bg-surface text-ink shadow-(--elev-2) hover:bg-surface-2 lg:flex"
               >
                 <Icon icon="hugeicons:arrow-down-01" className="h-4 w-4" />
               </button>
@@ -251,7 +251,7 @@ export default function ProductDetails({
       </div>
 
       {/* RIGHT — Product details (50%) */}
-      <div className="w-full lg:w-1/2 flex flex-col gap-0 lg:gap-6.25">
+      <div className="w-full lg:w-1/2 flex flex-col gap-0 lg:gap-4">
 
         {/* Stock status */}
         <p className="font-inter font-normal text-[14px] lg:text-base leading-none uppercase tracking-normal text-ink-2">
@@ -296,7 +296,7 @@ export default function ProductDetails({
         </div>
 
         {/* Rating + share + wishlist */}
-        <div className="flex items-center gap-3 mt-5 lg:mt-0">
+        <div className="flex items-center gap-3 mt-4 lg:mt-0">
           <StarDisplay rating={summary?.averageRating ?? 0} size={24} />
           <span className="font-inter font-medium text-[20px] leading-none text-ink-2">
             ({summary?.totalReviews ?? 0})
@@ -338,7 +338,7 @@ export default function ProductDetails({
 
         {/* Color selector (only when the product has color variants) */}
         {hasColors && (
-          <div className="flex flex-col gap-2.5 mt-5 lg:mt-4">
+          <div className="flex flex-col gap-2.5 mt-4 lg:mt-0">
             <span className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink-2">
               Color:{" "}
               <span className="font-medium text-ink">
@@ -378,7 +378,7 @@ export default function ProductDetails({
         )}
 
         {/* Select Quantity + stepper + add to cart */}
-        <div className="flex flex-col gap-2.5 mt-5 lg:mt-4">
+        <div className="flex flex-col gap-2.5 mt-4 lg:mt-0">
           <span className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink-2">
             Select Quantity
           </span>
@@ -415,7 +415,7 @@ export default function ProductDetails({
           </div>
 
           {/* Compare: add/remove, and a shortcut to the comparison once 2+ are picked. */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
             <button
               type="button"
               onClick={() => void toggleCompare(product)}
@@ -442,7 +442,7 @@ export default function ProductDetails({
         </div>
 
         {/* Every seller's offer */}
-        <div className="mt-5 lg:mt-0">
+        <div className="mt-4 lg:mt-0">
           <ProductOffers
             product={product}
             offers={offers}
@@ -457,7 +457,7 @@ export default function ProductDetails({
         </div>
 
         {/* Product Overview */}
-        <div className="flex flex-col gap-2.5 mt-5 lg:mt-0">
+        <div className="flex flex-col gap-2.5 mt-4 lg:mt-0">
           <p className="font-inter font-normal text-[14px] lg:text-base leading-none uppercase text-primary">
             Product Overview
           </p>
