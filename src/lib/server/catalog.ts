@@ -387,17 +387,30 @@ async function getCategoryTiles(limit: number): Promise<HomeCategoryTile[]> {
   );
 }
 
+const NEW_ARRIVALS = 16;
+
 export const getHomeData = cache(async (): Promise<HomeData> => {
   const [bestSellers, newArrivals, specialOffers, spotlight, featuredBrands, categoryTiles] =
     await Promise.all([
       getProductsPage({ isFeatured: "true", limit: 16 }).then((p) => p.data),
-      getProductsPage({ limit: 16, sortBy: "createdAt", sortOrder: "desc" }).then((p) => p.data),
+      // Extra, so there are still 16 after dropping ones shown higher up.
+      getProductsPage({ limit: NEW_ARRIVALS + 32, sortBy: "createdAt", sortOrder: "desc" }).then((p) => p.data),
       getJson<Product[]>("/products/discounted?limit=5", (j) => (j as { data?: { data?: Product[] } })?.data?.data, []),
       getProductsPage({ homepageFeature: "true", limit: 10 }).then((p) => p.data),
       getJson<HomeBrand[]>("/brands/featured", (j) => (j as { data?: HomeBrand[] })?.data, []),
       getCategoryTiles(5),
     ]);
-  return { bestSellers, newArrivals, specialOffers, spotlight, featuredBrands, categoryTiles };
+  // New Arrivals comes last on the page, so it skips anything Best Sellers,
+  // Special Offers or the spotlight already show: no product twice on the page.
+  const shown = new Set([...bestSellers, ...specialOffers, ...spotlight].map((p) => p.id));
+  return {
+    bestSellers,
+    newArrivals: newArrivals.filter((p) => !shown.has(p.id)).slice(0, NEW_ARRIVALS),
+    specialOffers,
+    spotlight,
+    featuredBrands,
+    categoryTiles,
+  };
 });
 
 /** Every active brand, A–Z, for the /brands page. */

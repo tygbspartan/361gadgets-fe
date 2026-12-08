@@ -27,7 +27,7 @@ export const termsContent: { key: string; value: string }[] = [
   {
     key: "Returns and Refunds",
     value:
-      "Products may be returned within 7 days of delivery if they are unused, undamaged, and in their original packaging. Opened or used items may not be eligible for return. Approved refunds will be processed within 5–7 business days to the original payment method.",
+      "Products may be returned within 7 days of delivery if they are unused, undamaged, and in their original packaging. Opened or used items may not be eligible for return. Return shipping is paid by the customer. Approved refunds will be processed within 5–7 business days to the original payment method.",
   },
   {
     key: "Intellectual Property",

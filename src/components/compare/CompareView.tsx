@@ -243,7 +243,7 @@ export default function CompareView() {
                 <div className="flex flex-wrap items-baseline gap-x-2">
                   <span className="font-inter text-[15px] font-bold text-ink lg:text-[17px]">{rs(p.price)}</span>
                   {original && (
-                    <span className="font-inter text-[12px] text-ink-3 line-through">{rs(original)}</span>
+                    <span className="font-inter text-[12px] text-ink-3 line-through"><span className="sr-only">Was </span>{rs(original)}</span>
                   )}
                 </div>
                 {original && (

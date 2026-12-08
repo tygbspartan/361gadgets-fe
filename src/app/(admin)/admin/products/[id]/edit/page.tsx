@@ -243,6 +243,12 @@ export default function EditProductPage() {
     setImages((prev) => prev.map((img) => ({ ...img, isPrimary: false })));
   };
 
+  const setImageAltText = (index: number, altText: string) => {
+    setImages((prev) =>
+      prev.map((img, i) => (i === index ? { ...img, altText } : img)),
+    );
+  };
+
   const removeExistingImage = (index: number) => {
     setImages((prev) => {
       const wasPrimary = prev[index].isPrimary;
@@ -386,7 +392,7 @@ export default function EditProductPage() {
         countryOfOrigin: formData.countryOfOrigin || undefined,
         images: allImages.map((img) => ({
           imageUrl: img.imageUrl,
-          altText: img.altText || undefined,
+          altText: img.altText.trim() || undefined,
           isPrimary: img.isPrimary,
           displayOrder: img.displayOrder,
         })),
@@ -754,9 +760,18 @@ export default function EditProductPage() {
                     <img
                       src={img.imageUrl}
                       alt={img.altText || `Image ${index + 1}`}
+                      title={img.imageUrl}
                       className="w-12 h-12 object-cover rounded shrink-0"
                     />
-                    <p className="text-sm truncate flex-1">{img.imageUrl}</p>
+                    {/* Alt text: what the photo shows (Google Images reads it). */}
+                    <Input
+                      value={img.altText}
+                      onChange={(e) => setImageAltText(index, e.target.value)}
+                      maxLength={150}
+                      placeholder={`${formData.name || "Product"}, e.g. charging case open`}
+                      aria-label={`Alt text for image ${index + 1}`}
+                      className="h-8 flex-1 text-sm"
+                    />
                     <div className="flex items-center gap-2 shrink-0">
                       {img.isPrimary ? (
                         <span className="text-xs bg-primary text-primary-foreground px-2 py-1 rounded">

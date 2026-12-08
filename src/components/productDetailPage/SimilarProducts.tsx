@@ -13,7 +13,7 @@ export default function SimilarProducts({ products }: Props) {
 
   return (
     <div>
-      <PdpHeading>Similar Products!</PdpHeading>
+      <PdpHeading>Similar products</PdpHeading>
       <div className="home-product-grid">
         {products.map((product) => (
           <ProductGridCard key={product.id} product={product} />

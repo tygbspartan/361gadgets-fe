@@ -223,7 +223,7 @@ export default function SearchDropdown({
                               </span>
                               {hasDiscount && (
                                 <span className="text-xs text-gray-400 line-through">
-                                  {formatPrice(product.originalPrice!)}
+                                  <span className="sr-only">Was </span>{formatPrice(product.originalPrice!)}
                                 </span>
                               )}
                             </div>

@@ -196,7 +196,7 @@ export default async function VendorPage({
                     <span className="line-clamp-2 font-montserrat text-[13px] font-medium leading-snug text-ink lg:text-[15px]">{o.product.name}</span>
                     <span className="mt-auto flex flex-wrap items-baseline gap-x-1.5">
                       <span className="font-montserrat text-[14px] font-bold text-ink lg:text-[16px]">{rs(o.price)}</span>
-                      {was && <span className="font-inter text-[11px] text-ink-3 line-through">{rs(was)}</span>}
+                      {was && <span className="font-inter text-[11px] text-ink-3 line-through"><span className="sr-only">Was </span>{rs(was)}</span>}
                     </span>
                     {o.sponsored && <SponsoredTag />}
                   </Link>

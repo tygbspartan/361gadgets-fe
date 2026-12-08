@@ -183,7 +183,7 @@ export default function ProductGridCard({ product }: Props) {
               </span>
               {hasDiscount && (
                 <span className="whitespace-nowrap font-montserrat font-semibold text-[10px] @[13.5rem]:text-[13px] line-through text-ink-3">
-                  Rs. {product.originalPrice!.toLocaleString()}
+                  <span className="sr-only">Was </span>Rs. {product.originalPrice!.toLocaleString()}
                 </span>
               )}
             </div>

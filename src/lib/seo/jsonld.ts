@@ -69,6 +69,29 @@ export function buildProductDescription(product: Product): string {
 
 /* Site-wide: the store (an OnlineStore is Google's recommended Organization
    type for shops) and the website, linked by @id. */
+/**
+ * The store's return terms, as written in /terms ("Returns and Refunds"):
+ * 7 days from delivery, the customer pays return shipping. Keep the two in
+ * step: Google checks that markup matches the policy page.
+ */
+const RETURN_POLICY = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "NP",
+  returnPolicyCountry: "NP",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 7,
+  returnMethod: "https://schema.org/ReturnByMail",
+  returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+  merchantReturnLink: `${SITE_URL}/terms`,
+};
+
+/** A year from today (YYYY-MM-DD): prices are current, but Google wants an end date. */
+function priceValidUntil(): string {
+  const d = new Date();
+  d.setFullYear(d.getFullYear() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
 export function buildSiteJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -99,6 +122,7 @@ export function buildSiteJsonLd() {
           availableLanguage: ["en", "ne"],
         },
         sameAs: SOCIAL_LINKS.map((s) => s.href),
+        hasMerchantReturnPolicy: RETURN_POLICY,
       },
       {
         "@type": "WebSite",
@@ -179,12 +203,12 @@ export function buildProductJsonLd(
       url: opts.url,
       priceCurrency: "NPR",
       price: Number.isFinite(price) ? price.toFixed(2) : "0.00",
+      priceValidUntil: priceValidUntil(),
       availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "OnlineStore", "@id": ORG_ID, name: SITE_NAME, url: SITE_URL },
       shippingDetails: shippingDetails(Number.isFinite(price) ? price : 0, opts.shipping ?? DEFAULT_SHIPPING),
-      // No return policy here on purpose: only state one that matches the
-      // store's real terms exactly.
+      hasMerchantReturnPolicy: RETURN_POLICY,
     },
   };
 

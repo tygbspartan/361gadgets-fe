@@ -125,7 +125,7 @@ export default function ProductOffers({ product, offers, colorId, onAdd, selecte
               <div className="flex items-center justify-between gap-3 sm:justify-end">
                 <div className="text-right">
                   <div className="font-montserrat text-[15px] font-semibold text-ink lg:text-[16px]">{rs(offer.price)}</div>
-                  {was && <div className="font-inter text-[12px] text-ink-3 line-through">{rs(was)}</div>}
+                  {was && <div className="font-inter text-[12px] text-ink-3 line-through"><span className="sr-only">Was </span>{rs(was)}</div>}
                 </div>
                 <div className="flex items-center gap-2">
                   {onSelect && !selected && !oos && (

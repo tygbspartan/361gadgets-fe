@@ -13,7 +13,7 @@ import CollectionSkeleton from "@/components/skeletons/CollectionSkeleton";
 import ProductFilters from "@/components/products/ProductFilters";
 import ProductSort from "@/components/products/ProductSort";
 import MobileFilterSheet from "@/components/products/MobileFilterSheet";
-import SectionTitle from "@/components/home/SectionTitle";
+import ListingTitle from "@/components/products/ListingTitle";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Icon } from "@iconify/react";
 import { useGridPageSize } from "@/hooks/useGridPageSize";
@@ -172,11 +172,6 @@ function ProductListingContent() {
 
   return (
     <div className="page-wrapper">
-      {/* Mobile: centered page title */}
-      <div className="lg:hidden">
-        <SectionTitle>{pageTitle}</SectionTitle>
-      </div>
-
       <div className="flex gap-9">
         {/* Filters — 20%, desktop only */}
         <aside className="hidden lg:block w-1/5 shrink-0">
@@ -193,16 +188,7 @@ function ProductListingContent() {
 
         {/* Products — 80% */}
         <div className="flex-1 min-w-0">
-          {/* Desktop: Title + Sort */}
-          <div className="hidden lg:flex items-center justify-between mb-5">
-            <div className="w-fit">
-              <h1 className="font-montserrat font-medium text-[24px] leading-none text-ink">
-                {pageTitle}
-              </h1>
-              <div className="heading-rule -mx-4 mt-1.5" />
-            </div>
-            <ProductSort />
-          </div>
+          <ListingTitle title={pageTitle} />
 
           {/* Mobile: Filter button + Sort by */}
           <div className="lg:hidden flex items-center justify-between mt-5 mb-5">

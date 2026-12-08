@@ -106,6 +106,8 @@ export default function ProductFilters({
       active ? "text-primary" : "text-ink-2 hover:text-primary"
     }`;
 
+  const FiltersHeading = variant === "sheet" ? "p" : "h2";
+
   return (
     <div className="flex flex-col gap-5">
       {/* Filters heading */}
@@ -115,9 +117,11 @@ export default function ProductFilters({
         }`}
       >
         <div className="w-fit">
-          <h2 className="font-montserrat font-medium text-[18px] leading-7 text-ink text-center">
+          {/* The mobile sheet repeats the filters, so only the sidebar copy is
+              a heading: the page shouldn't have "Filters" twice. */}
+          <FiltersHeading className="font-montserrat font-medium text-[18px] leading-7 text-ink text-center">
             Filters
-          </h2>
+          </FiltersHeading>
           <div className="heading-rule -mx-4 mt-1" />
         </div>
         {hasActiveFilters && (

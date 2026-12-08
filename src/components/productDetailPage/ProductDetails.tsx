@@ -206,7 +206,7 @@ export default function ProductDetails({
                 <button
                   key={img.id}
                   onClick={() => setSelectedImageIndex(idx)}
-                  aria-label={`Show image ${idx + 1}`}
+                  aria-label={`Show image ${idx + 1} of ${images.length}`}
                   aria-current={selectedImageIndex === idx || undefined}
                   data-cursor={selectedImageIndex === idx ? "Showing" : "Show"}
                   className={`relative thumb-strip-item aspect-square shrink-0 overflow-hidden bg-photo border-[0.5px] border-line-2 transition-all ${
@@ -217,7 +217,9 @@ export default function ProductDetails({
                 >
                   <Image
                     src={img.imageUrl}
-                    alt={img.altText ?? product.name}
+                    // The button is labelled, so the thumbnail is decorative:
+                    // repeating the alt for every thumb only adds noise.
+                    alt=""
                     fill
                     sizes="(min-width: 1024px) 88px, 33vw"
                     className="object-cover"
@@ -266,11 +268,11 @@ export default function ProductDetails({
           <div className="flex items-center gap-2.5 flex-wrap">
             {hasDiscount && (
               <span className="font-montserrat font-medium text-[14px] lg:text-[22px] leading-none text-ink-3 line-through">
-                Rs. {originalPrice!.toLocaleString()}
+                <span className="sr-only">Was </span>Rs. {originalPrice!.toLocaleString()}
               </span>
             )}
             <span className="font-montserrat font-medium text-[20px] lg:text-[22px] leading-none text-ink">
-              Rs. {price.toLocaleString()}
+              {hasDiscount && <span className="sr-only">Now </span>}Rs. {price.toLocaleString()}
             </span>
             {hasDiscount && (
               <span className="rounded-md bg-green-700 text-white font-inter font-semibold text-[14px] leading-5.5 text-center px-2">
@@ -354,6 +356,8 @@ export default function ProductDetails({
                     key={color.id}
                     type="button"
                     title={oos ? `${color.name} — out of stock` : color.name}
+                    aria-label={oos ? `${color.name}, out of stock` : color.name}
+                    aria-pressed={active}
                     data-cursor={oos ? `${color.name} · sold out` : color.name}
                     onClick={() => {
                       setSelectedColorId(color.id);
@@ -366,9 +370,9 @@ export default function ProductDetails({
                     style={{ backgroundColor: color.hexCode || "#e5e7eb" }}
                   >
                     {oos && (
-                      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-ink/60">
-                        ✕
-                      </span>
+                      // Drawn by CSS so the mark isn't page text; the button's
+                      // label says "out of stock".
+                      <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-ink/60 after:content-['✕']" />
                     )}
                   </button>
                 );
