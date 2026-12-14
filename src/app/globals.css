@@ -222,6 +222,36 @@
   background-color: #000000;
 }
 
+/* Product cards' Add to cart: outlined at rest so a grid of cards isn't a
+   wall of black buttons; it fills when the card (or the button) is hovered,
+   as the cart runs across. */
+.cart-btn-outline,
+:root[data-theme="dark"] .cart-btn-outline {
+  background-color: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.1s ease;
+}
+.cart-btn-outline:not(:disabled):hover,
+.cart-hover-scope:hover .cart-btn-outline:not(:disabled),
+.cart-btn-outline.cart-jump {
+  background-color: #111111;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #111111, var(--elev-2);
+}
+/* Dark mode fills white, so the reveal shows on the charcoal card. */
+:root[data-theme="dark"] .cart-btn-outline:not(:disabled):hover,
+:root[data-theme="dark"] .cart-hover-scope:hover .cart-btn-outline:not(:disabled),
+:root[data-theme="dark"] .cart-btn-outline.cart-jump {
+  background-color: #f2f2f2;
+  color: #111111;
+  box-shadow: inset 0 0 0 1px #f2f2f2, var(--elev-2);
+}
+
 /* Darker scrollbars for menus and dropdowns. */
 :root[data-theme="dark"] * {
   scrollbar-color: #4a4a4a transparent;
@@ -748,18 +778,29 @@
     box-shadow: var(--elev-1);
   }
 
-  /* Hover lift for product/feature cards: the border firms up and the shadow
-     deepens. No glow — on a light canvas, elevation reads as shadow spread. */
+  /* Hover lift for product/feature cards: the card rises and a soft, wide
+     shadow spreads beneath it, as if picked up off the page. The border stays
+     as it is. */
   .hover-lift {
     transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease,
-      border-color 0.3s ease;
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .hover-lift:hover {
-    transform: translateY(-4px);
-    border-color: var(--hairline-strong);
-    box-shadow: var(--elev-3);
+    transform: translateY(-10px);
+    box-shadow:
+      0 10px 16px -8px rgb(0 0 0 / 0.12),
+      0 28px 48px -14px rgb(0 0 0 / 0.26);
+  }
+  :root[data-theme="dark"] .hover-lift:hover {
+    box-shadow:
+      0 10px 16px -8px rgb(0 0 0 / 0.5),
+      0 28px 48px -14px rgb(0 0 0 / 0.75);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hover-lift:hover {
+      transform: none;
+    }
   }
 
 

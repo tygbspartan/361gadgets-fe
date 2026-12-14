@@ -102,7 +102,7 @@ export default function ProductGridCard({ product }: Props) {
         >
           <div
             ref={imgRef}
-            className="relative w-full aspect-square overflow-hidden rounded-xl bg-linear-to-br from-photo to-photo-2 ring-1 ring-ink/5 transition-shadow duration-300 group-hover:ring-(--hairline)"
+            className="relative w-full aspect-square overflow-hidden rounded-xl bg-linear-to-br from-photo to-photo-2 ring-1 ring-ink/5"
           >
             {primaryImg ? (
               <>
@@ -215,7 +215,7 @@ export default function ProductGridCard({ product }: Props) {
             onAdd={handleAddToCart}
             disabled={isOOS}
             data-cursor-disabled="Out of stock"
-            className="mt-2.25 w-full font-inter font-semibold text-[10px] @[13.5rem]:text-base leading-none @[13.5rem]:leading-6 uppercase tracking-wide rounded-[8px] h-7 @[13.5rem]:h-auto px-2 @[13.5rem]:px-2.5 py-0 @[13.5rem]:py-2"
+            className="cart-btn-outline mt-2.25 w-full font-inter font-medium text-[11px] @[13.5rem]:text-[14px] leading-none rounded-[8px] h-7 @[13.5rem]:h-9 px-2 @[13.5rem]:px-2.5 py-0"
           />
         </div>
       </div>

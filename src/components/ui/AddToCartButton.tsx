@@ -78,7 +78,9 @@ export default function AddToCartButton({
       const letters = lettersRef.current.filter(Boolean) as HTMLSpanElement[];
       const last = letters[letters.length - 1];
       const textEnd = last ? last.offsetLeft + last.offsetWidth : width / 2;
-      const gap = Math.round(iconW * 0.6) + 2;
+      // A clear space (about a letter's width plus a bit) so the cart doesn't
+      // look stuck to the last letter.
+      const gap = Math.round(iconW * 0.5) + 10;
       const to = Math.max(from, Math.min(textEnd + gap, width - iconW - 2));
       btn.style.setProperty("--run-from", `${from}px`);
       btn.style.setProperty("--run-to", `${to}px`);
