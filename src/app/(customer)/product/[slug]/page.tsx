@@ -113,7 +113,7 @@ export default async function ProductDetailPage({
 
   return (
     <div className="page-wrapper space-y-12.5">
-      <JsonLd data={productJsonLd} />
+      {productJsonLd && <JsonLd data={productJsonLd} />}
       <JsonLd data={breadcrumbJsonLd} />
 
       <ProductDetails product={product} summary={summary} />

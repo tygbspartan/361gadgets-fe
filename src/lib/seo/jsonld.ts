@@ -186,7 +186,16 @@ export function buildProductJsonLd(
     shipping?: ShippingRates;
   }
 ) {
-  const images = (product.images ?? []).map((i) => i.imageUrl).filter(Boolean);
+  // Product photos, else the colour variants' photos. Google rejects a Product
+  // without an image, so with none at all we send no Product data (null).
+  const images = [
+    ...new Set(
+      [...(product.images ?? []).map((i) => i.imageUrl), ...(product.colors ?? []).map((c) => c.imageUrl)].filter(
+        (u): u is string => !!u
+      )
+    ),
+  ];
+  if (!images.length) return null;
   const inStock = (product.stockQuantity ?? 0) > 0;
   const price = Number(product.price);
 
