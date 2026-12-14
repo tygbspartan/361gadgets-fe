@@ -44,11 +44,14 @@ export default function VendorMap({
   address,
   name,
   className = "",
+  mapClassName = "h-64 lg:h-80",
 }: {
   mapUrl: string | null;
   address: string | null;
   name: string;
   className?: string;
+  /** The map's height (the link bar sits below it). */
+  mapClassName?: string;
 }) {
   if (!mapUrl && !address) return null;
   const q = mapQuery(mapUrl, address, name);
@@ -57,7 +60,7 @@ export default function VendorMap({
       <iframe
         title={`Map showing ${name}`}
         src={`https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`}
-        className="block h-64 w-full lg:h-80"
+        className={`block w-full ${mapClassName}`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       />

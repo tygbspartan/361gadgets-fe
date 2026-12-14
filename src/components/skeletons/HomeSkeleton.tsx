@@ -2,8 +2,8 @@ import Skeleton from "./Skeleton";
 import ProductCardSkeleton from "@/components/products/ProductCardSkeleton";
 
 /*
- * Placeholder for the homepage while it loads: the hero area, the brand strip,
- * then a titled product row. Same backgrounds and heights as the real
+ * Placeholder for the homepage while it loads: the hero area, then a titled
+ * product row (the brand strip is commented out while the marquee is off). Same backgrounds and heights as the real
  * sections, so the switch is seamless.
  */
 export default function HomeSkeleton() {
@@ -18,14 +18,14 @@ export default function HomeSkeleton() {
           <Skeleton className="h-12 w-36 rounded-full bg-ink/5" />
         </div>
       </div>
-      <BrandStripSkeleton />
+      {/* <BrandStripSkeleton />: brand marquee is off for now (HomePageContent). */}
       <div className="page-wrapper mt-17.5">
         <div className="flex flex-col items-center gap-2">
           <Skeleton className="h-6 w-56" />
           <Skeleton className="h-0.5 w-64" />
         </div>
-        <div className="mt-5 lg:mt-8.75 home-product-grid">
-          {Array.from({ length: 5 }).map((_, i) => (
+        <div className="mt-5 lg:mt-8.75 home-product-grid home-grid-row">
+          {Array.from({ length: 6 }).map((_, i) => (
             <ProductCardSkeleton key={i} />
           ))}
         </div>

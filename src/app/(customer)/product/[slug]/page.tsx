@@ -19,6 +19,7 @@ import FaqSection from "@/components/seo/FaqSection";
 import ProductDetails from "@/components/productDetailPage/ProductDetails";
 import ProductSpecifications from "@/components/productDetailPage/ProductSpecifications";
 import SimilarProducts from "@/components/productDetailPage/SimilarProducts";
+import ProductOverview from "@/components/productDetailPage/ProductOverview";
 import ProductReviewsList from "@/components/productDetailPage/ProductReviewsList";
 import ProductReviewsInteractive from "@/components/productDetailPage/ProductReviewsInteractive";
 
@@ -117,7 +118,16 @@ export default async function ProductDetailPage({
 
       <ProductDetails product={product} summary={summary} />
 
-      <ProductSpecifications product={product} />
+      {/* Specifications and Product overview side by side on desktop (the
+          overview takes the full width when there are no specs). */}
+      <div
+        className={`grid items-start gap-12.5 ${
+          (product.specifications ?? []).length > 0 ? "lg:grid-cols-2 lg:gap-10" : ""
+        }`}
+      >
+        <ProductSpecifications product={product} />
+        <ProductOverview product={product} />
+      </div>
 
       {/* Optional, set per product in the admin. */}
       <FaqSection faqs={product.faqs} />

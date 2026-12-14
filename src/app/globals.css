@@ -291,7 +291,7 @@
 
 /* Where each board half sits.
    Laptop and up: each half gets its own side of the hero (50% wide, the hero
-   minus breathing room top and bottom; the bottom also clears the brand strip,
+   minus breathing room top and bottom; the bottom also clears the Best Sellers sheet,
    which rides up over the hero by --hero-overlap). It is fitted inside that
    box, so the halves can never meet in the middle.
    Below lg there's no room beside the copy, so the halves frame it diagonally
@@ -569,7 +569,10 @@
   }
 }
 
-/* Homepage product grid: 2 → 3 → 4 columns, then 5 only at 1350px+.
+/* Full-width product grids (homepage sections, Similar products): one
+   column more than the listing grid (.products-grid) from 1024px, where the
+   listing loses width to the filter sidebar, so cards are about the same
+   size everywhere: 2 → 3 → 5 → 6 columns. Same breakpoints as .products-grid.
    Plain media queries so it never loses a specificity/ordering battle. */
 .home-product-grid {
   display: grid;
@@ -584,29 +587,29 @@
 }
 @media (min-width: 1024px) {
   .home-product-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.25rem;
   }
 }
 @media (min-width: 1350px) {
   .home-product-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
-/* Homepage sections showing "about 15" products (Best Sellers, New Arrivals):
-   16 are fetched, and the last one is hidden where the grid has 3 or 5
-   columns, so every row is full: 3 rows of 5, 4 of 4, 5 of 3, 8 of 2. */
-.home-grid-15 > :nth-child(n + 17) {
+/* Full rows only. 18 or 6 products are fetched; where the grid has 5 columns
+   the extras are hidden:
+     .home-grid-rows (Best Sellers, New Arrivals): 18 → 3 rows of 6, 15 at 5
+       columns, 6 rows of 3, 9 of 2.
+     .home-grid-row (Special Offers, Similar products): 6 → one row of 6, 5 at
+       5 columns, 2 rows of 3, 3 of 2. */
+.home-grid-rows > :nth-child(n + 19),
+.home-grid-row > :nth-child(n + 7) {
   display: none;
 }
-@media (min-width: 768px) and (max-width: 1023.98px) {
-  .home-grid-15 > :nth-child(16) {
-    display: none;
-  }
-}
-@media (min-width: 1350px) {
-  .home-grid-15 > :nth-child(16) {
+@media (min-width: 1024px) and (max-width: 1349.98px) {
+  .home-grid-rows > :nth-child(n + 16),
+  .home-grid-row > :nth-child(n + 6) {
     display: none;
   }
 }
@@ -654,12 +657,12 @@
   }
 }
 
-/* The listings (All Products, category and brand pages) pack cards tighter
-   than the homepage (the filter sidebar takes width), so their padding would
-   swing between 12px and 20px with card width. A flat 14px keeps every card
-   in a listing the same.
+/* Product grids (listings, homepage, Similar products): the card padding
+   would otherwise swing between 12px and 20px with card width. A flat 14px
+   keeps every card the same.
    Wins over the card's own p-3 / @[13.5rem]:p-5 by specificity. */
-.products-grid-listing .product-card {
+.products-grid-listing .product-card,
+.home-product-grid .product-card {
   padding: 14px;
 }
 
@@ -822,4 +825,79 @@
       transparent 100%
     );
   }
+}
+
+/* Add to cart (AddToCartButton): a little jump on click, so the press feels
+   answered. Up, a small squash on landing, settle. */
+@keyframes cart-jump {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-5px) scale(1.04); }
+  55% { transform: translateY(1px) scale(0.97, 1.02); }
+  75% { transform: translateY(-1px) scale(1.01); }
+  100% { transform: translateY(0) scale(1); }
+}
+.cart-jump {
+  animation: cart-jump 0.42s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-jump {
+    animation: none;
+  }
+}
+
+/* Add to cart hover (AddToCartButton): a cart rolls in from the left, each
+   letter hops over it as it passes, and it stays parked just right of the
+   label while the hover lasts (fill-mode both). The component sets
+   --run-from / --run-to (px) on the button and --hop (the delay) on each
+   letter, measured from where the letters actually sit. Runs on hovering the
+   button, or anywhere in a .cart-hover-scope (a product card); a hover that
+   ends and starts again replays it. */
+.cart-btn {
+  --run-ms: 700ms; /* keep in step with RUN_MS in AddToCartButton */
+}
+@keyframes cart-run {
+  0% { left: var(--run-from, 0px); opacity: 0; }
+  12% { opacity: 1; }
+  100% { left: var(--run-to, 0px); opacity: 1; }
+}
+@keyframes cart-hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-0.8em); }
+}
+.cart-btn:not(:disabled):hover .cart-runner,
+.cart-hover-scope:hover .cart-btn:not(:disabled) .cart-runner {
+  animation: cart-run var(--run-ms) linear both;
+}
+.cart-btn:not(:disabled):hover .cart-letter,
+.cart-hover-scope:hover .cart-btn:not(:disabled) .cart-letter {
+  animation: cart-hop 300ms ease-out var(--hop, 0ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-btn .cart-runner,
+  .cart-btn .cart-letter {
+    animation: none !important;
+  }
+}
+
+/* Vendor page: the details box, soft black on the left fading to white on
+   the right. The dark part is held to just past the middle, so the light text
+   (which sits on the left) always has dark behind it. In dark mode it fades
+   into the page's own surface instead of white. */
+/* Top to bottom on phones (details above, map below), left to right from md
+   (details left, map right), so the light text always sits on the dark end. */
+.vendor-hero {
+  --vh-dir: 180deg;
+  --vh-dark: #2b2b2b;
+  --vh-light: #ffffff;
+  background: linear-gradient(var(--vh-dir), var(--vh-dark) 0%, var(--vh-dark) 55%, var(--vh-light) 100%);
+}
+@media (min-width: 768px) {
+  .vendor-hero {
+    --vh-dir: 90deg;
+    background: linear-gradient(var(--vh-dir), var(--vh-dark) 0%, var(--vh-dark) 45%, var(--vh-light) 100%);
+  }
+}
+:root[data-theme="dark"] .vendor-hero {
+  --vh-dark: #3a3a3a;
+  --vh-light: var(--color-surface);
 }

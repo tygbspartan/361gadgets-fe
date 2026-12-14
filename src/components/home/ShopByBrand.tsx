@@ -7,32 +7,28 @@ import { ROUTES } from "@/constants/routes";
 /** Columns 2 → 3 → 4 → 6, so 6 or 12 brands fill whole rows. */
 export const BRAND_GRID = "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-6";
 
-/* One brand as a logo tile linking to its page (/brand/<slug>). Logo in grey
-   at rest, full colour on hover; the name stays in the link for screen
-   readers (and shows as text when there's no logo). */
+/* One brand as a tile linking to its page (/brand/<slug>): the logo in full
+   colour with the brand's name under it. */
 export function BrandTile({ brand }: { brand: HomeBrand }) {
   return (
     <Link
       href={`${ROUTES.BRAND}/${brand.slug}`}
       data-cursor={`Shop ${brand.name}`}
-      className={`surface-card hover-lift group flex aspect-3/2 w-full flex-col items-center justify-center gap-3 rounded-2xl p-4 lg:p-5 ${brand.logoUrl ? "brand-tile-logo" : ""}`}
+      className={`surface-card hover-lift group flex aspect-3/2 w-full flex-col items-center justify-center gap-2.5 rounded-2xl p-4 lg:p-5 ${brand.logoUrl ? "brand-tile-logo" : ""}`}
     >
       {brand.logoUrl ? (
-        <span className="relative block h-3/5 w-4/5">
+        <span className="relative block h-1/2 w-4/5">
           <Image
             src={brand.logoUrl}
-            alt={`${brand.name} logo`}
+            // The name is written right below, so the logo needs no alt.
+            alt=""
             fill
             sizes="(min-width: 1280px) 12vw, (min-width: 768px) 20vw, 40vw"
-            className="object-contain grayscale opacity-80 transition-[filter,opacity] duration-300 group-hover:grayscale-0 group-hover:opacity-100"
+            className="object-contain"
           />
         </span>
       ) : null}
-      <span
-        className={`font-montserrat text-[12px] font-semibold uppercase tracking-[0.08em] text-ink lg:text-[13px] ${
-          brand.logoUrl ? "sr-only" : ""
-        }`}
-      >
+      <span className="font-montserrat text-[12px] font-semibold uppercase tracking-[0.08em] text-ink lg:text-[13px]">
         {brand.name}
       </span>
     </Link>

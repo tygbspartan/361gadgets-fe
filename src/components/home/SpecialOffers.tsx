@@ -10,8 +10,8 @@ export default function SpecialOffers({ products }: { products: Product[] }) {
   return (
     <div>
       <SectionTitle>Special Offers</SectionTitle>
-      <div className="mt-5 lg:mt-8.75 home-product-grid">
-        {products.slice(0, 5).map((product) => (
+      <div className="mt-5 lg:mt-8.75 home-product-grid home-grid-row">
+        {products.slice(0, 6).map((product) => (
           <ProductGridCard key={product.id} product={product} />
         ))}
       </div>

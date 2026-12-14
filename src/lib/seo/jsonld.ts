@@ -92,6 +92,12 @@ function priceValidUntil(): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** When the current price started (ISO 8601): the product's last update, else now. */
+function validFrom(updatedAt?: string | null): string {
+  const d = updatedAt ? new Date(updatedAt) : new Date();
+  return (Number.isNaN(d.getTime()) ? new Date() : d).toISOString();
+}
+
 export function buildSiteJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -203,6 +209,9 @@ export function buildProductJsonLd(
       url: opts.url,
       priceCurrency: "NPR",
       price: Number.isFinite(price) ? price.toFixed(2) : "0.00",
+      // The price has held since the product was last changed (Google asks
+      // for a start date alongside priceValidUntil).
+      validFrom: validFrom(product.updatedAt),
       priceValidUntil: priceValidUntil(),
       availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",

@@ -11,8 +11,13 @@ import { useCompare } from "@/lib/redux/features/compare/useCompare";
 import { ROUTES } from "@/constants/routes";
 import { useFly } from "@/components/providers/FlyProvider";
 import { useToast } from "@/components/ui/ToastStack";
+import { rs } from "@/lib/utils";
+import AddToCartButton from "@/components/ui/AddToCartButton";
 
 interface Props {
+  /** For one seller's product (vendor page), pass it with that seller's
+   *  price/stock and `cheapestOfferId` set to their offer, so the button buys
+   *  from them. */
   product: Product;
 }
 
@@ -44,9 +49,11 @@ export default function ProductGridCard({ product }: Props) {
   const hoverImg = sortedImages[1]?.imageUrl ?? primaryImg;
 
   const inWishlist = isInWishlist(product.id);
-  const hasDiscount =
-    product.originalPrice != null && product.originalPrice > product.price;
-  const saveAmount = hasDiscount ? product.originalPrice! - product.price : 0;
+  // Prices can arrive as strings (decimal columns): compare them as numbers.
+  const price = Number(product.price);
+  const original = product.originalPrice != null ? Number(product.originalPrice) : null;
+  const hasDiscount = original != null && original > price;
+  const saveAmount = hasDiscount ? original - price : 0;
   const isOOS = product.stockQuantity === 0;
 
   const handleWishlist = async (e: React.MouseEvent) => {
@@ -65,9 +72,9 @@ export default function ProductGridCard({ product }: Props) {
     }
   };
 
-  const handleAddToCart = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (isOOS) return;
+  // Returns false when it failed, so the button doesn't say "Added".
+  const handleAddToCart = async () => {
+    if (isOOS) return false;
     const rect = imgRef.current?.getBoundingClientRect();
     if (rect && primaryImg) flyToCart(rect, primaryImg);
     try {
@@ -77,7 +84,9 @@ export default function ProductGridCard({ product }: Props) {
         title: "Added to Cart!",
         variant: "positive",
       });
-    } catch {}
+    } catch {
+      return false;
+    }
   };
 
   return (
@@ -85,7 +94,7 @@ export default function ProductGridCard({ product }: Props) {
     // same screen can hold wide homepage cards and narrow ones beside the
     // products page's filter sidebar. Large type from ~216px wide.
     <div className="@container">
-      <div className="product-card surface-card hover-lift h-full rounded-2xl p-3 @[13.5rem]:p-5 flex flex-col group">
+      <div className="product-card cart-hover-scope surface-card hover-lift h-full rounded-2xl p-3 @[13.5rem]:p-5 flex flex-col group">
         <Link
           href={`${ROUTES.PRODUCT}/${product.slug}`}
           data-cursor="View"
@@ -168,30 +177,28 @@ export default function ProductGridCard({ product }: Props) {
           </p>
         </Link>
 
-        <div className="mt-auto pt-2.25 @[13.5rem]:pt-0">
-          <div className="@[13.5rem]:mt-2.5 flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
-            {/* Prices: original sits to the right of discounted when there's room,
-              otherwise it wraps below. Never shrinks: the Save badge wraps under
-              the prices instead of squeezing them. */}
-            <div className="flex max-w-full shrink-0 flex-wrap items-baseline gap-x-1 gap-y-1">
-              {/* The cheapest in-stock offer, which is what this card's button buys. */}
-              {(product.offerCount ?? 0) > 1 && (
-                <span className="font-inter text-[9px] @[13.5rem]:text-[12px] leading-none text-ink-3">From</span>
-              )}
-              <span className="whitespace-nowrap font-montserrat font-bold text-[13px] @[13.5rem]:text-[19px] leading-none text-foreground">
-                Rs. {product.price.toLocaleString()}
-              </span>
-              {hasDiscount && (
-                <span className="whitespace-nowrap font-montserrat font-semibold text-[10px] @[13.5rem]:text-[13px] line-through text-ink-3">
-                  <span className="sr-only">Was </span>Rs. {product.originalPrice!.toLocaleString()}
-                </span>
-              )}
-            </div>
-            {/* Savings keeps its green: discount is one of the states where hue
-                still carries meaning in this otherwise monochrome palette. */}
+        {/* Order below the image: name, Save badge, price, Add to cart. */}
+        <div className="mt-auto pt-2.25 @[13.5rem]:pt-2.5">
+          {/* Savings keeps its green: discount is one of the states where hue
+              still carries meaning in this otherwise monochrome palette. */}
+          {hasDiscount && (
+            <span className="mb-1.5 inline-block rounded-md bg-green-700 px-1.5 py-px font-inter font-semibold text-[8px] @[13.5rem]:text-[12px] text-white">
+              Save {rs(saveAmount)}
+            </span>
+          )}
+          {/* Prices: the original sits to the right when there's room, otherwise
+              it wraps below. */}
+          <div className="flex max-w-full flex-wrap items-baseline gap-x-1 gap-y-1">
+            {/* The cheapest in-stock offer, which is what this card's button buys. */}
+            {(product.offerCount ?? 0) > 1 && (
+              <span className="font-inter text-[9px] @[13.5rem]:text-[12px] leading-none text-ink-3">From</span>
+            )}
+            <span className="whitespace-nowrap font-montserrat font-bold text-[13px] @[13.5rem]:text-[19px] leading-none text-foreground">
+              {rs(product.price)}
+            </span>
             {hasDiscount && (
-              <span className="shrink-0 rounded-md bg-green-700 px-1.5 py-px font-inter font-semibold text-[8px] @[13.5rem]:text-[12px] text-center text-white">
-                Save Rs. {saveAmount.toLocaleString()}
+              <span className="whitespace-nowrap font-montserrat font-semibold text-[10px] @[13.5rem]:text-[13px] line-through text-ink-3">
+                <span className="sr-only">Was </span>{rs(product.originalPrice)}
               </span>
             )}
           </div>
@@ -204,14 +211,12 @@ export default function ProductGridCard({ product }: Props) {
             </Link>
           )}
 
-          <button
-            onClick={handleAddToCart}
+          <AddToCartButton
+            onAdd={handleAddToCart}
             disabled={isOOS}
             data-cursor-disabled="Out of stock"
-            className="btn-accent btn-cart mt-2.25 w-full font-inter font-semibold text-[10px] @[13.5rem]:text-base leading-none @[13.5rem]:leading-6 uppercase tracking-wide rounded-[8px] h-7 @[13.5rem]:h-auto px-2 @[13.5rem]:px-2.5 py-0 @[13.5rem]:py-2 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed disabled:grayscale"
-          >
-            {isOOS ? "OUT OF STOCK" : "ADD TO CART"}
-          </button>
+            className="mt-2.25 w-full font-inter font-semibold text-[10px] @[13.5rem]:text-base leading-none @[13.5rem]:leading-6 uppercase tracking-wide rounded-[8px] h-7 @[13.5rem]:h-auto px-2 @[13.5rem]:px-2.5 py-0 @[13.5rem]:py-2"
+          />
         </div>
       </div>
     </div>

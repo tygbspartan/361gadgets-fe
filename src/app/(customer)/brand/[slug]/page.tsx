@@ -41,12 +41,20 @@ export async function generateMetadata({
   const title =
     brand.metaTitle?.trim() || `${brand.name} Products in Nepal — Genuine | 361 Gadgets`;
 
+  // A brand with nothing listed shows "No products found": keep it out of the
+  // index until it is stocked. Same query as the page's first page, so the
+  // request is shared.
+  const isEmpty =
+    !hasFilterOrSort &&
+    pageNum === 1 &&
+    (await getProductsPage({ brandSlug: slug, page: 1, limit: LIMIT })).pagination.total === 0;
+
   return {
     title: { absolute: title },
     description,
     openGraph: { title, description, url: cleanPath, type: "website" },
     twitter: { card: "summary_large_image", title, description },
-    robots: hasFilterOrSort ? { index: false, follow: true } : undefined,
+    robots: hasFilterOrSort || isEmpty ? { index: false, follow: true } : undefined,
     alternates: {
       canonical: hasFilterOrSort
         ? cleanPath
@@ -83,6 +91,10 @@ export default async function BrandPage({
     maxPrice: str(sp.maxPrice),
     inStock: str(sp.inStock),
   });
+
+  // Past the last page there is nothing to show: a real 404, not an empty
+  // 200 page (which Google reports as a soft 404).
+  if (page > 1 && page > pagination.totalPages) notFound();
 
   const cleanPath = `/brand/${slug}`;
   // The buying guide and FAQ go on the canonical first page only, so paginated

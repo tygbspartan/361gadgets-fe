@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { NEPAL_PROVINCES, NEPAL_DISTRICTS, ESEWA_QR_CODE } from "@/constants/checkout";
+import { rs } from "@/lib/utils";
 
 const fmt = (price: number) =>
   `Rs. ${Math.round(price).toLocaleString("en-NP")}`;
@@ -33,7 +34,6 @@ interface Props {
   shippingRates: { insideValley: number; outsideValley: number; freeOver: number };
 }
 
-const rs = (n: number) => `Rs. ${n.toLocaleString("en-IN")}`;
 
 export default function ShippingDetails({
   shippingInfo,

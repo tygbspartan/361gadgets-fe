@@ -9,8 +9,8 @@ export default function NewArrivals({ products }: { products: Product[] }) {
   return (
     <div>
       <SectionTitle>Shop New Arrivals</SectionTitle>
-      <div className="mt-5 lg:mt-8.75 home-product-grid home-grid-15">
-        {products.slice(0, 16).map((product) => (
+      <div className="mt-5 lg:mt-8.75 home-product-grid home-grid-rows">
+        {products.slice(0, 18).map((product) => (
           <ProductGridCard key={product.id} product={product} />
         ))}
       </div>

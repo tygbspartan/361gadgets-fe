@@ -341,9 +341,9 @@ export default function HeroStage({ children }: { children: ReactNode }) {
 
   return (
     /* min-height in CSS, so the space is reserved before any script runs.
-       Screen minus navbar, plus --hero-overlap: the brand strip below is
+       Screen minus navbar, plus --hero-overlap: the Best Sellers sheet below is
        pulled up over the hero by that much, and without adding it back the
-       strip would poke into the first screen as a white band. */
+       sheet would poke into the first screen as a white band. */
     <section
       ref={sectionRef}
       className="hero relative isolate flex min-h-[calc(100svh-var(--nav-h)+var(--hero-overlap))] flex-col overflow-hidden bg-(--hero-bg)"

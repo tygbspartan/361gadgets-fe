@@ -14,6 +14,7 @@ import { CartItem } from "@/types/cart.types";
 import { ROUTES } from "@/constants/routes";
 import { CHECKOUT_SELECTION_KEY } from "@/constants/checkout";
 import ColorTag from "@/components/ui/ColorTag";
+import { rs } from "@/lib/utils";
 
 interface Props {
   open: boolean;
@@ -289,8 +290,7 @@ export default function CartFlyout({ open, onClose }: Props) {
                             isOOS ? "text-ink-3" : "text-foreground"
                           }`}
                         >
-                          Rs.{" "}
-                          {((product?.price ?? 0) * qty).toLocaleString()}
+                          {rs(Number(product?.price ?? 0) * qty)}
                         </span>
                       </div>
                     </div>
@@ -314,7 +314,7 @@ export default function CartFlyout({ open, onClose }: Props) {
                 Total
               </span>
               <span className="font-montserrat font-semibold text-[14px] lg:text-base leading-none">
-                Rs. {subtotal.toLocaleString()}
+                {rs(subtotal)}
               </span>
             </div>
             <div className="flex items-start justify-between gap-4">

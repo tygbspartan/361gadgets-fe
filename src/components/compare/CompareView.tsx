@@ -14,6 +14,8 @@ import { useToast } from "@/components/ui/ToastStack";
 import { StarDisplay } from "@/components/productDetailPage/shared";
 import CompareSkeleton from "./CompareSkeleton";
 import { ROUTES } from "@/constants/routes";
+import { rs } from "@/lib/utils";
+import AddToCartButton from "@/components/ui/AddToCartButton";
 
 type CompareProduct = Product & { averageRating?: number; reviewCount?: number };
 
@@ -25,7 +27,6 @@ interface Row {
   compareKey?: string[];
 }
 
-const rs = (n: number) => `Rs. ${n.toLocaleString()}`;
 const dash = <span className="text-ink-4">—</span>;
 
 /** Ids from ?ids=1,2,3 (a shared link), else the ones picked on this device. */
@@ -64,6 +65,7 @@ export default function CompareView() {
       showToast({ icon: "hugeicons:shopping-cart-check-in-02", title: "Added to Cart!", variant: "positive" });
     } catch {
       showToast({ icon: "mdi:alert-circle", title: "Couldn't add to cart", variant: "negative" });
+      return false;
     }
   };
 
@@ -252,14 +254,11 @@ export default function CompareView() {
                     {p.discountPercentage ? ` (${p.discountPercentage}%)` : ""}
                   </span>
                 )}
-                <button
-                  type="button"
-                  onClick={() => addToCart(p)}
+                <AddToCartButton
+                  onAdd={() => addToCart(p)}
                   disabled={oos}
-                  className="btn-accent btn-cart mt-auto h-9 rounded-[8px] font-inter text-[12px] font-semibold uppercase tracking-wide disabled:cursor-not-allowed disabled:opacity-40 lg:h-10 lg:text-[13px]"
-                >
-                  {oos ? "Out of stock" : "Add to cart"}
-                </button>
+                  className="mt-auto h-9 rounded-[8px] font-inter text-[12px] font-semibold uppercase tracking-wide lg:h-10 lg:text-[13px]"
+                />
               </div>
             );
           })}

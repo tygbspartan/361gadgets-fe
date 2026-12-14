@@ -79,7 +79,7 @@ export const getVendors = cache(
 
 export const getVendorBySlug = cache(
   async (slug: string, opts: { q?: string; page?: number } = {}) => {
-    const sp = new URLSearchParams({ limit: "24", page: String(opts.page ?? 1) });
+    const sp = new URLSearchParams({ limit: "30", page: String(opts.page ?? 1) });
     if (opts.q) sp.set("q", opts.q);
     const data = await get<{
       vendor: PublicVendor;

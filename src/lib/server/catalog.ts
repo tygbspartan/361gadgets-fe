@@ -207,7 +207,8 @@ export const getAllCategorySlugs = () =>
 export const getAllBrandSlugs = () =>
   getAllSlugs("/brands", (j) =>
     (j?.data ?? [])
-      .filter((b: any) => b?.slug && b?.isActive !== false)
+      // Brands with no products show an empty page: leave them out.
+      .filter((b: any) => b?.slug && b?.isActive !== false && (b.productCount == null || Number(b.productCount) > 0))
       .map((b: any) => ({ slug: b.slug, updatedAt: b.updatedAt }))
   );
 
@@ -277,7 +278,7 @@ export const getRelatedProducts = cache(
         if (!res.ok) return [];
         const json = await res.json();
         const list: Product[] = json?.data?.data ?? [];
-        return list.filter((p) => p.id !== currentProductId).slice(0, 4);
+        return list.filter((p) => p.id !== currentProductId).slice(0, 6);
       } catch {
         return [];
       }
@@ -387,15 +388,15 @@ async function getCategoryTiles(limit: number): Promise<HomeCategoryTile[]> {
   );
 }
 
-const NEW_ARRIVALS = 16;
+const NEW_ARRIVALS = 18;
 
 export const getHomeData = cache(async (): Promise<HomeData> => {
   const [bestSellers, newArrivals, specialOffers, spotlight, featuredBrands, categoryTiles] =
     await Promise.all([
-      getProductsPage({ isFeatured: "true", limit: 16 }).then((p) => p.data),
+      getProductsPage({ isFeatured: "true", limit: 18 }).then((p) => p.data),
       // Extra, so there are still 16 after dropping ones shown higher up.
       getProductsPage({ limit: NEW_ARRIVALS + 32, sortBy: "createdAt", sortOrder: "desc" }).then((p) => p.data),
-      getJson<Product[]>("/products/discounted?limit=5", (j) => (j as { data?: { data?: Product[] } })?.data?.data, []),
+      getJson<Product[]>("/products/discounted?limit=6", (j) => (j as { data?: { data?: Product[] } })?.data?.data, []),
       getProductsPage({ homepageFeature: "true", limit: 10 }).then((p) => p.data),
       getJson<HomeBrand[]>("/brands/featured", (j) => (j as { data?: HomeBrand[] })?.data, []),
       getCategoryTiles(5),

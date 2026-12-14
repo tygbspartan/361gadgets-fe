@@ -1,6 +1,7 @@
 import type { HomeData } from "@/lib/server/catalog";
 import HeroSection from "@/components/home/HeroSection";
-import BrandsCarousel from "@/components/home/BrandCarousel";
+// Brand marquee is off for now (see below).
+// import BrandsCarousel from "@/components/home/BrandCarousel";
 import NewArrivals from "@/components/home/NewArrivals";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import SpecialOffers from "@/components/home/SpecialOffers";
@@ -23,12 +24,18 @@ export default function HomePageContent({ data }: { data: HomeData }) {
         <HeroSection />
       </div>
 
-      {/* Brand marquee — full width, flush under the hero */}
-      <BrandsCarousel />
+      {/* Brand marquee: off for now. To bring it back, uncomment this and its
+          import above, and BrandStripSkeleton in HomeSkeleton.
+      <BrandsCarousel /> */}
 
-      {/* Best Sellers — 70px below brands. ~15 products (see .home-grid-15) */}
-      <div className="page-wrapper mt-17.5">
-        <FeaturedProducts products={data.bestSellers} />
+      {/* Best Sellers. Full rows (see .home-grid-rows). Rides up over the hero
+          on a rounded top edge with an upward shadow, as the brand strip did,
+          so it reads as a separate sheet; the hero adds --hero-overlap back to
+          its own height to compensate. */}
+      <div className="relative z-10 -mt-(--hero-overlap) rounded-t-[28px] border-t border-(--hairline) bg-background pt-9 lg:pt-11 shadow-[0_-10px_30px_-14px_rgb(0_0_0/0.18)]">
+        <div className="page-wrapper">
+          <FeaturedProducts products={data.bestSellers} />
+        </div>
       </div>
 
       {/* Special Offers — 70px below best sellers */}
@@ -46,7 +53,7 @@ export default function HomePageContent({ data }: { data: HomeData }) {
         <ShopByBrand brands={data.featuredBrands} />
       </div>
 
-      {/* New Arrivals — 70px below Shop by Brand. ~15 products */}
+      {/* New Arrivals — 70px below Shop by Brand. Full rows */}
       <div className="page-wrapper mt-17.5">
         <NewArrivals products={data.newArrivals} />
       </div>

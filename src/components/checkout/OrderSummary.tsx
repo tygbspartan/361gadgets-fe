@@ -5,6 +5,7 @@ import { CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { CartItem } from "@/types/cart.types";
 import ColorTag from "@/components/ui/ColorTag";
 import { Input } from "@/components/ui/input";
+import { rs } from "@/lib/utils";
 
 const fmt = (price: number) =>
   `Rs. ${Math.round(price).toLocaleString("en-NP")}`;
@@ -118,7 +119,7 @@ export default function OrderSummary({
                 )}
                 <ColorTag name={item.color?.name} hex={item.color?.hexCode} />
                 <p className="font-montserrat font-medium text-[12px] lg:text-[16px] leading-none text-ink-2">
-                  Rs. {price.toLocaleString()} × {item.quantity}
+                  {rs(price)} × {item.quantity}
                 </p>
                 {item.offer?.vendor && (
                   <p className="font-inter text-[11px] lg:text-[13px] leading-none text-ink-3">
@@ -130,7 +131,7 @@ export default function OrderSummary({
               {/* Item total */}
               <div className="shrink-0 self-center">
                 <span className="font-montserrat font-semibold text-[12px] lg:text-[16px] leading-none text-ink">
-                  Rs. {itemTotal.toLocaleString()}
+                  {rs(itemTotal)}
                 </span>
               </div>
             </div>

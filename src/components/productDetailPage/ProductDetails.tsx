@@ -3,10 +3,9 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ROUTES } from "@/constants/routes";
 import { Icon } from "@iconify/react";
 import { Offer, Product } from "@/types/product.types";
-import ProductOffers, { AuthorisedBadge, SponsoredTag, VendorLink, isSponsored, offerStockFor, vendorName } from "./ProductOffers";
+import ProductOffers, { vendorName } from "./ProductOffers";
 import { useCart } from "@/lib/redux/features/cart/useCart";
 import { useWishlist } from "@/lib/redux/features/wishlist/useWishlist";
 import { useCompare } from "@/lib/redux/features/compare/useCompare";
@@ -37,7 +36,6 @@ export default function ProductDetails({
   const isInWishlist = mounted && isInWishlistFn(product.id);
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const [quantity, setQuantity] = useState(1);
 
   // Color variants (optional). Default to the first in-stock color.
   const colors = product.colors ?? [];
@@ -89,63 +87,24 @@ export default function ProductDetails({
     if (el) el.scrollBy({ top: dir * el.clientHeight * 0.75 });
   };
 
-  // Vendor offers, already ranked by the server. The buy box uses the top one
-  // that has stock for the chosen colour, unless the shopper picks another.
+  // Vendor offers, already ranked by the server. Each seller's card has its
+  // own price, quantity and Add to cart.
   const offers = product.offers ?? [];
-  const [chosenOfferId, setChosenOfferId] = useState<number | null>(null);
   const colorKey = selectedColor?.id ?? null;
-  const chosen = offers.find((o) => o.id === chosenOfferId);
-  const buyOffer: Offer | null =
-    (chosen && offerStockFor(chosen, colorKey) > 0 ? chosen : null) ??
-    offers.find((o) => offerStockFor(o, colorKey) > 0) ??
-    offers[0] ??
-    null;
 
-  const price = buyOffer ? Number(buyOffer.price) : product.price;
-  const originalPrice = buyOffer
-    ? buyOffer.originalPrice != null ? Number(buyOffer.originalPrice) : null
-    : product.originalPrice;
-  const hasDiscount = originalPrice != null && originalPrice > price;
-  const saveAmount = hasDiscount ? originalPrice! - price : 0;
-
-  // Stock is the buy-box offer's (for the selected colour).
-  const effectiveStock = buyOffer ? offerStockFor(buyOffer, colorKey) : 0;
-  const isOOS = effectiveStock === 0;
-  const isLowStock = !isOOS && effectiveStock <= product.lowStockThreshold;
-  const stockLabel = isOOS
-    ? "Out of Stock"
-    : isLowStock
-    ? `Low Stock — Only ${effectiveStock} left`
-    : "In Stock";
-
-  const handleAddToCart = async () => {
+  const handleAddOffer = async (offer: Offer, quantity: number) => {
     if (hasColors && !selectedColor) {
       showToast({ icon: "hugeicons:alert-02", title: "Please select a color", variant: "negative" });
-      return;
-    }
-    if (!buyOffer) return;
-    const rect = mainImgRef.current?.getBoundingClientRect();
-    if (rect && mainImage) flyToCart(rect, mainImage.imageUrl);
-    try {
-      await addToCart(product, quantity, selectedColor?.id, buyOffer);
-      setQuantity(1);
-      showToast({ icon: "hugeicons:shopping-cart-check-in-02", title: "Added to Cart!", variant: "positive" });
-    } catch {}
-  };
-
-  // "Add to cart" on a row of the offers list: that seller, quantity 1.
-  const handleAddOffer = async (offer: Offer) => {
-    if (hasColors && !selectedColor) {
-      showToast({ icon: "hugeicons:alert-02", title: "Please select a color", variant: "negative" });
-      return;
+      return false;
     }
     const rect = mainImgRef.current?.getBoundingClientRect();
     if (rect && mainImage) flyToCart(rect, mainImage.imageUrl);
     try {
-      await addToCart(product, 1, selectedColor?.id, offer);
+      await addToCart(product, quantity, selectedColor?.id, offer);
       showToast({ icon: "hugeicons:shopping-cart-check-in-02", title: `Added from ${vendorName(offer)}`, variant: "positive" });
     } catch {
       showToast({ icon: "mdi:alert-circle", title: "Couldn't add to cart", variant: "negative" });
+      return false;
     }
   };
 
@@ -255,47 +214,9 @@ export default function ProductDetails({
       {/* RIGHT — Product details (50%) */}
       <div className="w-full lg:w-1/2 flex flex-col gap-0 lg:gap-4">
 
-        {/* Stock status */}
-        <p className="font-inter font-normal text-[14px] lg:text-base leading-none uppercase tracking-normal text-ink-2">
-          {stockLabel}
-        </p>
-
-        {/* Name + Price (6px gap) */}
-        <div className="flex flex-col gap-1.5 mt-2.5 lg:mt-0">
-          <h1 className="font-montserrat font-normal text-[18px] lg:text-2xl leading-tight text-ink">
-            {product.name}
-          </h1>
-          <div className="flex items-center gap-2.5 flex-wrap">
-            {hasDiscount && (
-              <span className="font-montserrat font-medium text-[14px] lg:text-[22px] leading-none text-ink-3 line-through">
-                <span className="sr-only">Was </span>Rs. {originalPrice!.toLocaleString()}
-              </span>
-            )}
-            <span className="font-montserrat font-medium text-[20px] lg:text-[22px] leading-none text-ink">
-              {hasDiscount && <span className="sr-only">Now </span>}Rs. {price.toLocaleString()}
-            </span>
-            {hasDiscount && (
-              <span className="rounded-md bg-green-700 text-white font-inter font-semibold text-[14px] leading-5.5 text-center px-2">
-                Save Rs. {saveAmount.toLocaleString()}
-              </span>
-            )}
-          </div>
-          {/* Who the buy box sells from. */}
-          {buyOffer ? (
-            <p className="flex flex-wrap items-center gap-1.5 font-inter text-[13px] text-ink-2 lg:text-sm">
-              Sold by <VendorLink offer={buyOffer} className="font-semibold text-ink" />
-              {buyOffer.vendor.isAuthorized && <AuthorisedBadge />}
-              {isSponsored(buyOffer) && <SponsoredTag />}
-              {offers.length > 1 && (
-                <a href="#offers-heading" className="ml-1 underline underline-offset-2 hover:text-ink">
-                  {offers.length - 1} more {offers.length - 1 === 1 ? "offer" : "offers"}
-                </a>
-              )}
-            </p>
-          ) : (
-            <p className="font-inter text-[13px] text-ink-2 lg:text-sm">No offers right now.</p>
-          )}
-        </div>
+        <h1 className="font-montserrat font-normal text-[18px] lg:text-2xl leading-tight text-ink">
+          {product.name}
+        </h1>
 
         {/* Rating + share + wishlist */}
         <div className="flex items-center gap-3 mt-4 lg:mt-0">
@@ -359,10 +280,7 @@ export default function ProductDetails({
                     aria-label={oos ? `${color.name}, out of stock` : color.name}
                     aria-pressed={active}
                     data-cursor={oos ? `${color.name} · sold out` : color.name}
-                    onClick={() => {
-                      setSelectedColorId(color.id);
-                      setQuantity(1);
-                    }}
+                    onClick={() => setSelectedColorId(color.id)}
                     disabled={oos}
                     className={`relative h-9 w-9 rounded-full border-2 transition-all ${
                       active ? "border-ink" : "border-line-2"
@@ -381,139 +299,34 @@ export default function ProductDetails({
           </div>
         )}
 
-        {/* Select Quantity + stepper + add to cart */}
-        <div className="flex flex-col gap-2.5 mt-4 lg:mt-0">
-          <span className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink-2">
-            Select Quantity
-          </span>
-          <div className="flex items-center gap-2.5">
-            <div className="flex items-center gap-2.5">
-              <button
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                disabled={isOOS || quantity <= 1}
-                data-cursor-disabled={isOOS ? "Out of stock" : "Minimum is 1"}
-                className="w-10 h-10 border border-line-2 rounded-[3px] flex items-center justify-center font-inter font-normal text-base uppercase disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                −
-              </button>
-              <div className="w-10 h-10 border border-line-2 rounded-[3px] flex items-center justify-center font-inter font-normal text-base uppercase">
-                {quantity}
-              </div>
-              <button
-                onClick={() => setQuantity((q) => Math.min(effectiveStock, q + 1))}
-                disabled={isOOS || quantity >= effectiveStock}
-                data-cursor-disabled={isOOS ? "Out of stock" : `Only ${effectiveStock} in stock`}
-                className="w-10 h-10 border border-line-2 rounded-[3px] flex items-center justify-center font-inter font-normal text-base uppercase disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                +
-              </button>
-            </div>
-            <button
-              onClick={handleAddToCart}
-              disabled={isOOS}
-              data-cursor-disabled="Out of stock"
-              className="btn-accent btn-cart shrink-0 whitespace-nowrap h-10 min-w-40 font-inter font-semibold text-[14px] lg:text-base leading-none uppercase tracking-wide rounded-[8px] px-6 disabled:opacity-40 disabled:cursor-not-allowed disabled:grayscale"
-            >
-              {isOOS ? "OUT OF STOCK" : "ADD TO CART"}
-            </button>
-          </div>
-
-          {/* Compare: add/remove, and a shortcut to the comparison once 2+ are picked. */}
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <button
-              type="button"
-              onClick={() => void toggleCompare(product)}
-              aria-pressed={mounted && isCompared(product.id)}
-              className="inline-flex items-center gap-1.5 font-inter text-[13px] lg:text-sm font-medium text-ink underline-offset-4 hover:underline"
-            >
-              <Icon
-                icon={mounted && isCompared(product.id) ? "mdi:check-circle" : "mdi:compare-horizontal"}
-                width={18}
-                height={18}
-                className={mounted && isCompared(product.id) ? "text-(--brand-accent)" : ""}
-              />
-              {mounted && isCompared(product.id) ? "Added to compare (remove)" : "Add to compare"}
-            </button>
-            {mounted && isCompared(product.id) && compareItems.length >= 2 && (
-              <Link
-                href={`/compare?ids=${compareItems.map((i) => i.id).join(",")}`}
-                className="font-inter text-[13px] lg:text-sm font-semibold text-(--brand-accent) underline underline-offset-4"
-              >
-                Compare {compareItems.length} products
-              </Link>
-            )}
-          </div>
-        </div>
-
-        {/* Every seller's offer */}
+        {/* Sellers: one card each, with its own price, quantity and Add to cart. */}
         <div className="mt-4 lg:mt-0">
-          <ProductOffers
-            product={product}
-            offers={offers}
-            colorId={colorKey}
-            onAdd={handleAddOffer}
-            selectedOfferId={buyOffer?.id ?? null}
-            onSelect={(o) => {
-              setChosenOfferId(o.id);
-              setQuantity(1);
-            }}
-          />
+          <ProductOffers offers={offers} colorId={colorKey} onAdd={handleAddOffer} />
         </div>
 
-        {/* Product Overview */}
-        <div className="flex flex-col gap-2.5 mt-4 lg:mt-0">
-          <p className="font-inter font-normal text-[14px] lg:text-base leading-none uppercase text-primary">
-            Product Overview
-          </p>
-          {product.brand && (
-            <div className="flex flex-col gap-1.25">
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink">Brand</p>
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-ink-2">
-                {product.brand.slug ? (
-                  <Link
-                    href={`${ROUTES.BRAND}/${product.brand.slug}`}
-                    className="underline-offset-4 hover:text-ink hover:underline"
-                  >
-                    {product.brand.name}
-                  </Link>
-                ) : (
-                  product.brand.name
-                )}
-              </p>
-            </div>
-          )}
-          {product.category && (
-            <div className="flex flex-col gap-1.25">
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink">Product Type</p>
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-ink-2">
-                {product.category.slug ? (
-                  <Link
-                    href={`${ROUTES.CATEGORY}/${product.category.slug}`}
-                    className="underline-offset-4 hover:text-ink hover:underline"
-                  >
-                    {product.category.name}
-                  </Link>
-                ) : (
-                  product.category.name
-                )}
-              </p>
-            </div>
-          )}
-          {product.countryOfOrigin && (
-            <div className="flex flex-col gap-1.25">
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink">Country of Origin</p>
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-ink-2">
-                {product.countryOfOrigin}
-              </p>
-            </div>
-          )}
-          {product.longDescription && (
-            <div className="flex flex-col gap-1.25">
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-none capitalize text-ink">Description</p>
-              <p className="font-inter font-normal text-[14px] lg:text-base leading-5 tracking-[0.02em] text-justify text-ink-2 whitespace-pre-line">
-                {product.longDescription}
-              </p>
-            </div>
+        {/* Compare: add/remove, and a shortcut to the comparison once 2+ are picked. */}
+        <div className="mt-4 lg:mt-0 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            type="button"
+            onClick={() => void toggleCompare(product)}
+            aria-pressed={mounted && isCompared(product.id)}
+            className="inline-flex items-center gap-1.5 font-inter text-[13px] lg:text-sm font-medium text-ink underline-offset-4 hover:underline"
+          >
+            <Icon
+              icon={mounted && isCompared(product.id) ? "mdi:check-circle" : "mdi:compare-horizontal"}
+              width={18}
+              height={18}
+              className={mounted && isCompared(product.id) ? "text-(--brand-accent)" : ""}
+            />
+            {mounted && isCompared(product.id) ? "Added to compare (remove)" : "Add to compare"}
+          </button>
+          {mounted && isCompared(product.id) && compareItems.length >= 2 && (
+            <Link
+              href={`/compare?ids=${compareItems.map((i) => i.id).join(",")}`}
+              className="font-inter text-[13px] lg:text-sm font-semibold text-(--brand-accent) underline underline-offset-4"
+            >
+              Compare {compareItems.length} products
+            </Link>
           )}
         </div>
 

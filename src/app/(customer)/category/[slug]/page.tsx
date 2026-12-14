@@ -118,6 +118,10 @@ export default async function CategoryPage({
     getBrandsList(slug),
   ]);
 
+  // Past the last page there is nothing to show: a real 404, not an empty
+  // 200 page (which Google reports as a soft 404).
+  if (page > 1 && page > pagination.totalPages) notFound();
+
   const chain = chainOf(category);
   const cleanPath = `/category/${slug}`;
   // The long copy and FAQ go on the canonical first page only, so paginated and

@@ -5,15 +5,36 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Icon } from "@iconify/react";
 import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 import JsonLd from "@/components/seo/JsonLd";
-import { getVendorBySlug, vendorName } from "@/lib/server/vendors";
-import { AuthorisedBadge, SponsoredTag } from "@/components/productDetailPage/ProductOffers";
+import { getVendorBySlug, vendorName, type VendorOfferItem } from "@/lib/server/vendors";
+import { AuthorisedBadge } from "@/components/productDetailPage/ProductOffers";
+import ProductGridCard from "@/components/products/ProductGridCard";
+import type { Product } from "@/types/product.types";
 import VendorMap, { mapLink } from "@/components/vendors/VendorMap";
 import { ROUTES } from "@/constants/routes";
 
 // A seller's page: their shop, map, and everything they sell on 361 Gadgets.
 type SP = Record<string, string | string[] | undefined>;
 const str = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
-const rs = (v: number | string) => `Rs. ${Number(v).toLocaleString()}`;
+
+// One of this seller's offers as the product a card shows: their price and
+// stock, and their offer as the one Add to cart buys (cheapestOfferId is what
+// the cart sends).
+function offerAsProduct(o: VendorOfferItem): Product {
+  const p = o.product;
+  return {
+    id: p.id,
+    name: p.name,
+    slug: p.slug,
+    price: Number(o.price),
+    originalPrice: o.originalPrice != null ? Number(o.originalPrice) : null,
+    stockQuantity: o.stockQuantity,
+    lowStockThreshold: 0,
+    cheapestOfferId: o.id,
+    offerCount: 1,
+    brand: p.brand ? ({ name: p.brand.name, slug: p.brand.slug } as Product["brand"]) : undefined,
+    images: p.images.map((img, i) => ({ id: i, imageUrl: img.imageUrl, altText: img.altText, isPrimary: i === 0, displayOrder: i })),
+  } as Product;
+}
 
 export async function generateMetadata({
   params,
@@ -103,47 +124,59 @@ export default async function VendorPage({
         <span className="text-ink-2">{name}</span>
       </nav>
 
-      <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_minmax(0,420px)] lg:gap-10">
-        <header className="flex items-start gap-4">
-          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-photo lg:h-24 lg:w-24">
-            {vendor.logoUrl ? (
-              <Image src={vendor.logoUrl} alt={`${name} logo`} fill sizes="96px" className="object-contain p-1.5" />
-            ) : (
-              <span className="font-montserrat text-[28px] font-bold text-[#555555]">{name.charAt(0)}</span>
-            )}
-          </div>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-montserrat text-[22px] font-semibold leading-tight text-ink lg:text-[28px]">{name}</h1>
-              {vendor.isAuthorized && <AuthorisedBadge />}
+      {/* Vendor details in a box: a 1px border fading from ink on the left to
+          nothing on the right (top to bottom on phones), filled with a gradient from soft black (#2b2b2b,
+          not pure black) to white. The text sits on the dark side, so it's
+          light; a small map sits on the light side. */}
+      <div className="mt-4 rounded-2xl bg-linear-to-b from-ink to-transparent p-px md:bg-linear-to-r">
+        <header className="vendor-hero flex flex-col gap-5 rounded-[15px] p-5 md:flex-row md:items-center md:justify-between lg:p-6">
+          <div className="flex min-w-0 items-start gap-4">
+            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-photo lg:h-24 lg:w-24">
+              {vendor.logoUrl ? (
+                <Image src={vendor.logoUrl} alt={`${name} logo`} fill sizes="96px" className="object-contain p-1.5" />
+              ) : (
+                <span className="font-montserrat text-[28px] font-bold text-[#555555]">{name.charAt(0)}</span>
+              )}
             </div>
-            <ul className="mt-3 space-y-1.5 font-inter text-[14px] text-ink-2">
-              {vendor.shopAddress && (
-                <li className="flex items-start gap-1.5">
-                  <Icon icon="mdi:map-marker-outline" width={17} height={17} className="mt-0.5 shrink-0" />
-                  <a href={mapLink(vendor.mapUrl, vendor.shopAddress, name)} target="_blank" rel="noopener noreferrer" className="hover:text-ink hover:underline">
-                    {vendor.shopAddress}
-                  </a>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-montserrat text-[22px] font-semibold leading-tight text-white lg:text-[28px]">{name}</h1>
+                {vendor.isAuthorized && <AuthorisedBadge />}
+              </div>
+              <ul className="mt-3 space-y-1.5 font-inter text-[14px] text-white/85">
+                {vendor.shopAddress && (
+                  <li className="flex items-start gap-1.5">
+                    <Icon icon="mdi:map-marker-outline" width={17} height={17} className="mt-0.5 shrink-0" />
+                    <a href={mapLink(vendor.mapUrl, vendor.shopAddress, name)} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                      {vendor.shopAddress}
+                    </a>
+                  </li>
+                )}
+                {vendor.phone && (
+                  <li className="flex items-center gap-1.5">
+                    <Icon icon="mdi:phone-outline" width={17} height={17} className="shrink-0" />
+                    <span className="select-all">{vendor.phone}</span>
+                  </li>
+                )}
+                <li className="flex items-center gap-1.5 text-white/70">
+                  <Icon icon="mdi:package-variant-closed" width={17} height={17} className="shrink-0" />
+                  {offers.total} product{offers.total === 1 ? "" : "s"} on 361 Gadgets
                 </li>
-              )}
-              {vendor.phone && (
-                <li className="flex items-center gap-1.5">
-                  <Icon icon="mdi:phone-outline" width={17} height={17} className="shrink-0" />
-                  <span className="select-all">{vendor.phone}</span>
-                </li>
-              )}
-              <li className="flex items-center gap-1.5 text-ink-3">
-                <Icon icon="mdi:package-variant-closed" width={17} height={17} className="shrink-0" />
-                {offers.total} product{offers.total === 1 ? "" : "s"} on 361 Gadgets
-              </li>
-            </ul>
-            <p className="mt-3 max-w-xl font-inter text-[13px] leading-5 text-ink-3">
-              You pay 361 Gadgets and we deliver. Returns and warranty are handled by {name}.
-            </p>
+              </ul>
+              <p className="mt-3 max-w-md font-inter text-[13px] leading-5 text-white/70">
+                You pay 361 Gadgets and we deliver. Returns and warranty are handled by {name}.
+              </p>
+            </div>
           </div>
-        </header>
 
-        <VendorMap mapUrl={vendor.mapUrl} address={vendor.shopAddress} name={name} />
+          <VendorMap
+            mapUrl={vendor.mapUrl}
+            address={vendor.shopAddress}
+            name={name}
+            className="w-full shrink-0 bg-surface shadow-(--elev-1) md:w-72 lg:w-80"
+            mapClassName="h-36 lg:h-40"
+          />
+        </header>
       </div>
 
       <section aria-labelledby="vendor-products" className="mt-10">
@@ -169,41 +202,13 @@ export default async function VendorPage({
         {offers.items.length === 0 ? (
           <p className="mt-8 text-center font-inter text-ink-3">{q ? "No products match." : "No products right now."}</p>
         ) : (
-          <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
-            {offers.items.map((o) => {
-              const img = o.product.images[0];
-              const oos = o.stockQuantity <= 0;
-              const was = o.originalPrice != null && Number(o.originalPrice) > Number(o.price) ? o.originalPrice : null;
-              return (
-                <li key={o.id}>
-                  <Link
-                    href={`${ROUTES.PRODUCT}/${o.product.slug}#offers-heading`}
-                    className="surface-card hover-lift flex h-full flex-col gap-2 rounded-2xl p-3 lg:p-4"
-                  >
-                    <div className="relative aspect-square overflow-hidden rounded-xl bg-photo">
-                      {img ? (
-                        <Image src={img.imageUrl} alt={img.altText ?? o.product.name} fill sizes="(min-width:1024px) 22vw, 45vw" className="object-cover" />
-                      ) : null}
-                      {oos && (
-                        <span className="absolute left-2 top-2 rounded bg-black/70 px-1.5 py-0.5 font-inter text-[10px] font-semibold uppercase text-white">
-                          Out of stock
-                        </span>
-                      )}
-                    </div>
-                    {o.product.brand && (
-                      <span className="font-inter text-[10px] font-medium uppercase tracking-[0.12em] text-ink-3">{o.product.brand.name}</span>
-                    )}
-                    <span className="line-clamp-2 font-montserrat text-[13px] font-medium leading-snug text-ink lg:text-[15px]">{o.product.name}</span>
-                    <span className="mt-auto flex flex-wrap items-baseline gap-x-1.5">
-                      <span className="font-montserrat text-[14px] font-bold text-ink lg:text-[16px]">{rs(o.price)}</span>
-                      {was && <span className="font-inter text-[11px] text-ink-3 line-through"><span className="sr-only">Was </span>{rs(was)}</span>}
-                    </span>
-                    {o.sponsored && <SponsoredTag />}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          // The same card and grid as the homepage's full-width rows; 30 a page
+          // fills whole rows at 2, 3, 5 and 6 columns.
+          <div className="mt-5 home-product-grid">
+            {offers.items.map((o) => (
+              <ProductGridCard key={o.id} product={offerAsProduct(o)} />
+            ))}
+          </div>
         )}
 
         {offers.totalPages > 1 && (
