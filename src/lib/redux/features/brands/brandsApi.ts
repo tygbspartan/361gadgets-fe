@@ -65,7 +65,7 @@ export const brandsApi = createApi({
   endpoints: (builder) => ({
     // Get all brands
     getBrands: builder.query<{ status: string; data: Brand[] }, void>({
-      query: () => "/brands",
+      query: () => "/brands?isActive=true",
       providesTags: ["Brands"],
     }),
 

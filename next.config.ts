@@ -45,6 +45,24 @@ function assetOriginPattern(): RemotePattern[] {
 }
 
 const nextConfig: NextConfig = {
+  // Don't announce "X-Powered-By: Next.js".
+  poweredByHeader: false,
+  // Security headers on every page (the API sets its own through helmet).
+  // No Content-Security-Policy yet: the inline theme/boot scripts and the
+  // Google Maps embed would need a careful allow-list first.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+  },
   // Seller pages live at /vendors/<name>; the singular form is an easy slip.
   async redirects() {
     return [
