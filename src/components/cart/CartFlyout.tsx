@@ -195,6 +195,7 @@ export default function CartFlyout({ open, onClose }: Props) {
                           src={primaryImage}
                           alt={product?.name ?? "Product"}
                           fill
+                          sizes="(min-width: 1024px) 120px, 76px"
                           className="object-cover"
                         />
                       ) : (

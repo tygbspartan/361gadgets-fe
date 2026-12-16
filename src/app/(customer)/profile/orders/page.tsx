@@ -150,6 +150,7 @@ export default function ProfileOrdersPage() {
                                     src={item.productImage}
                                     alt={item.productName}
                                     fill
+                                    sizes="75px"
                                     className="object-cover"
                                   />
                                 ) : (

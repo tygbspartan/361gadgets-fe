@@ -299,6 +299,7 @@ export default function AdminHeroPage() {
                       src={image.imageUrl}
                       alt={image.altText ?? "Hero banner"}
                       fill
+                      sizes="(min-width: 640px) 160px, 100vw"
                       className="object-cover"
                       unoptimized
                     />

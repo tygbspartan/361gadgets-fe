@@ -252,6 +252,7 @@ export default function OrderDetailsPage() {
                           src={item.productImage}
                           alt={item.productName}
                           fill
+                          sizes="80px"
                           className="object-cover"
                         />
                       ) : (

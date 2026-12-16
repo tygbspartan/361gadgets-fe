@@ -286,6 +286,7 @@ export default function ProductsPage() {
                                   src={product.images[0].imageUrl}
                                   alt={product.name}
                                   fill
+                                  sizes="48px"
                                   className="object-cover"
                                 />
                               ) : (

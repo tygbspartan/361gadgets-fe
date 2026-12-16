@@ -14,7 +14,7 @@ import { Icon } from "@iconify/react";
  *             measures where each letter sits, so its hop is timed to the
  *             moment the cart reaches it.
  *   click  -> the button gives a little jump, shows "Adding…" with a spinner,
- *             then "Added" with a tick for a moment, then goes back to normal.
+ *             then "Added" with a tick for 3 seconds, then goes back to normal.
  *
  * `onAdd` does the work; return false (or throw) when it failed, and the
  * button goes straight back to normal instead of saying "Added".
@@ -24,7 +24,8 @@ import { Icon } from "@iconify/react";
 
 type State = "idle" | "adding" | "added";
 
-const ADDED_MS = 1400;
+/** How long "Added" stays before the button goes back to "Add to cart". */
+const ADDED_MS = 3000;
 /** Must match --run-ms in globals.css (.cart-btn). */
 const RUN_MS = 700;
 /** A letter's hop peaks this long after it starts (45% of the 300ms hop). */

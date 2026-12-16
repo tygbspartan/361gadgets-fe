@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useRef, useState, useCallback, useEffect } from "react";
+import { createContext, useContext, useRef, useState, useCallback, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 
 interface FlyItem {
@@ -120,8 +120,12 @@ export function FlyProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // The same object every render: a new one would re-render every product
+  // card (they all read this context) each time a bubble starts or lands.
+  const value = useMemo(() => ({ flyToCart, flyToWishlist }), [flyToCart, flyToWishlist]);
+
   return (
-    <FlyContext.Provider value={{ flyToCart, flyToWishlist }}>
+    <FlyContext.Provider value={value}>
       {children}
       {mounted &&
         createPortal(

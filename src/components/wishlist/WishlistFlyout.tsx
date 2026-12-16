@@ -10,7 +10,7 @@ import { ROUTES } from "@/constants/routes";
 import { Icon } from "@iconify/react";
 import { useBulkMoveToCartMutation } from "@/lib/redux/features/wishlist/wishlistApi";
 import { useWishlist } from "@/lib/redux/features/wishlist/useWishlist";
-import { useCart } from "@/lib/redux/features/cart/useCart";
+import { useAddToCart } from "@/lib/redux/features/cart/useCart";
 import { Product } from "@/types/product.types";
 import { useToast } from "@/components/ui/ToastStack";
 
@@ -21,7 +21,7 @@ interface Props {
 
 export default function WishlistFlyout({ open, onClose }: Props) {
   const { items: wishlistItems, isLoading, isGuest, removeItem } = useWishlist();
-  const { addItem: addToCart } = useCart();
+  const addToCart = useAddToCart();
   const [bulkMoveToCart, { isLoading: isMoving }] = useBulkMoveToCartMutation();
   const [isMovingGuest, setIsMovingGuest] = useState(false);
   const { showToast } = useToast();
@@ -171,6 +171,7 @@ export default function WishlistFlyout({ open, onClose }: Props) {
                         src={primaryImage}
                         alt={product?.name ?? "Product"}
                         fill
+                        sizes="(min-width: 1024px) 120px, 76px"
                         className="object-cover"
                       />
                     ) : (

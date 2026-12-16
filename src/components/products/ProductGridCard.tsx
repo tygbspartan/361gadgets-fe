@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { useRef } from "react";
 import { Product } from "@/types/product.types";
-import { useCart } from "@/lib/redux/features/cart/useCart";
+import { useAddToCart } from "@/lib/redux/features/cart/useCart";
 import { useWishlist } from "@/lib/redux/features/wishlist/useWishlist";
 import { useCompare } from "@/lib/redux/features/compare/useCompare";
 import { ROUTES } from "@/constants/routes";
@@ -13,6 +13,10 @@ import { useFly } from "@/components/providers/FlyProvider";
 import { useToast } from "@/components/ui/ToastStack";
 import { rs } from "@/lib/utils";
 import AddToCartButton from "@/components/ui/AddToCartButton";
+
+// How wide a card is drawn, so the browser downloads a photo that size rather
+// than a full-screen one: 2 columns on phones, 3 on tablets, 5–6 on desktop.
+const CARD_SIZES = "(min-width: 1350px) 17vw, (min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw";
 
 interface Props {
   /** For one seller's product (vendor page), pass it with that seller's
@@ -26,7 +30,7 @@ export default function ProductGridCard({ product }: Props) {
   const { showToast } = useToast();
   const imgRef = useRef<HTMLDivElement>(null);
   const { isInWishlist, addItem: addToWishlist } = useWishlist();
-  const { addItem: addToCart } = useCart();
+  const addToCart = useAddToCart();
   const { isCompared, toggle: toggleCompare } = useCompare();
   const compared = isCompared(product.id);
 
@@ -110,12 +114,14 @@ export default function ProductGridCard({ product }: Props) {
                   src={primaryImg}
                   alt={product.name}
                   fill
+                  sizes={CARD_SIZES}
                   className="object-cover transition-all duration-300 group-hover:opacity-0 group-hover:scale-105"
                 />
                 <Image
                   src={hoverImg ?? primaryImg}
                   alt={product.name}
                   fill
+                  sizes={CARD_SIZES}
                   className="object-cover scale-105 opacity-0 transition-all duration-300 group-hover:opacity-100"
                 />
               </>

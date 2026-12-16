@@ -309,6 +309,7 @@ export default function ShippingDetails({
                         src={ESEWA_QR_CODE}
                         alt="eSewa QR Code"
                         fill
+                        sizes="240px"
                         className="object-contain p-2"
                         priority
                       />

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { Offer, Product } from "@/types/product.types";
 import ProductOffers, { vendorName } from "./ProductOffers";
-import { useCart } from "@/lib/redux/features/cart/useCart";
+import { useAddToCart } from "@/lib/redux/features/cart/useCart";
 import { useWishlist } from "@/lib/redux/features/wishlist/useWishlist";
 import { useCompare } from "@/lib/redux/features/compare/useCompare";
 import { StarDisplay, ReviewSummary } from "./shared";
@@ -22,7 +22,7 @@ export default function ProductDetails({
   product,
   summary,
 }: Props) {
-  const { addItem: addToCart } = useCart();
+  const addToCart = useAddToCart();
   const { isInWishlist: isInWishlistFn, addItem: addToWishlist } = useWishlist();
   const { isCompared, toggle: toggleCompare, items: compareItems } = useCompare();
   const { flyToCart, flyToWishlist } = useFly();

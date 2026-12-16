@@ -203,6 +203,7 @@ export default function SearchDropdown({
                               src={imageUrl}
                               alt={product.name}
                               fill
+                              sizes="64px"
                               className="object-contain p-1"
                             />
                           </div>

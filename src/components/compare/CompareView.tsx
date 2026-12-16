@@ -9,7 +9,7 @@ import type { Product } from "@/types/product.types";
 import { useCompareProductsQuery } from "@/lib/redux/features/products/productsApi";
 import { useCompare } from "@/lib/redux/features/compare/useCompare";
 import { COMPARE_MAX } from "@/lib/redux/features/compare/compareSlice";
-import { useCart } from "@/lib/redux/features/cart/useCart";
+import { useAddToCart } from "@/lib/redux/features/cart/useCart";
 import { useToast } from "@/components/ui/ToastStack";
 import { StarDisplay } from "@/components/productDetailPage/shared";
 import CompareSkeleton from "./CompareSkeleton";
@@ -45,7 +45,7 @@ export default function CompareView() {
   const router = useRouter();
   const ids = useCompareIds();
   const { remove } = useCompare();
-  const { addItem } = useCart();
+  const addItem = useAddToCart();
   const { showToast } = useToast();
   const [onlyDiff, setOnlyDiff] = useState(false);
 

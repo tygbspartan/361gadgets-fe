@@ -191,6 +191,7 @@ export default function ProductDetailPage() {
                     src={displayImage}
                     alt={product.name}
                     fill
+                    sizes="(min-width: 1024px) 33vw, 100vw"
                     className="object-cover"
                   />
                 ) : (
@@ -217,6 +218,7 @@ export default function ProductDetailPage() {
                         src={img.imageUrl}
                         alt={`${product.name} - ${index + 1}`}
                         fill
+                        sizes="(min-width: 1024px) 8vw, 25vw"
                         className="object-cover"
                       />
                     </button>

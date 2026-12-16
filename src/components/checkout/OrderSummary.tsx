@@ -93,6 +93,7 @@ export default function OrderSummary({
                       src={imageUrl}
                       alt={product.name}
                       fill
+                      sizes="(min-width: 1024px) 120px, 70px"
                       className="object-cover"
                     />
                   ) : (

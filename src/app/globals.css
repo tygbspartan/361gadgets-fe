@@ -870,15 +870,21 @@
 
 /* Add to cart (AddToCartButton): a little jump on click, so the press feels
    answered. Up, a small squash on landing, settle. */
+/* Each step has its own easing, like a ball: going up slows to the top
+   (ease-out), coming down speeds into the landing (ease-in). One curve for
+   the whole animation made it stop and start at every step. */
 @keyframes cart-jump {
-  0% { transform: translateY(0) scale(1); }
-  30% { transform: translateY(-5px) scale(1.04); }
-  55% { transform: translateY(1px) scale(0.97, 1.02); }
-  75% { transform: translateY(-1px) scale(1.01); }
-  100% { transform: translateY(0) scale(1); }
+  0% { transform: translate3d(0, 0, 0) scale(1, 1); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1); }
+  10% { transform: translate3d(0, 1px, 0) scale(1.02, 0.96); animation-timing-function: cubic-bezier(0.2, 0.7, 0.35, 1); }
+  42% { transform: translate3d(0, -10px, 0) scale(1.03, 1.03); animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.45); }
+  66% { transform: translate3d(0, 0, 0) scale(1.03, 0.96); animation-timing-function: cubic-bezier(0.2, 0.7, 0.35, 1); }
+  82% { transform: translate3d(0, -2.5px, 0) scale(1, 1); animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.45); }
+  100% { transform: translate3d(0, 0, 0) scale(1, 1); }
 }
 .cart-jump {
-  animation: cart-jump 0.42s cubic-bezier(0.3, 0.7, 0.4, 1);
+  animation: cart-jump 0.72s both;
+  /* Its own compositing layer, so the bounce doesn't repaint the card. */
+  will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) {
   .cart-jump {

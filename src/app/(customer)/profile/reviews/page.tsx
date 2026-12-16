@@ -175,6 +175,7 @@ export default function ProfileReviewsPage() {
                           src={primaryImage}
                           alt={review.product?.name || "Product"}
                           fill
+                          sizes="75px"
                           className="object-cover"
                         />
                       ) : (

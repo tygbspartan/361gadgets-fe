@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback } from "react";
+import { createContext, useContext, useState, useCallback, useMemo } from "react";
 import { Icon } from "@iconify/react";
 
 export interface ToastPayload {
@@ -55,8 +55,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
+  // The same object every render, so showing a toast doesn't re-render
+  // every component that can show one (every product card).
+  const value = useMemo(() => ({ showToast }), [showToast]);
+
   return (
-    <ToastContext.Provider value={{ showToast }}>
+    <ToastContext.Provider value={value}>
       {children}
       <div className="fixed bottom-6 right-6 z-100 flex flex-col gap-3 pointer-events-none">
         {toasts.map((toast) => (
