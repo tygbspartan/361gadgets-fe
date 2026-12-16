@@ -30,7 +30,17 @@ export interface WishlistItem {
       name: string;
       slug: string;
     };
+    /** Colour variants; moving a coloured product to the cart needs one. */
+    colors?: WishlistColor[];
   };
+}
+
+export interface WishlistColor {
+  id: number;
+  name: string;
+  hexCode: string | null;
+  imageUrl: string | null;
+  stockQuantity: number;
 }
 
 export interface WishlistApiResponse {
@@ -56,6 +66,8 @@ export interface MoveToCartResponse {
 export interface BulkMoveToCartItem {
   wishlistItemId: number;
   quantity: number;
+  /** Required when the product has colours. */
+  colorId?: number;
 }
 
 export interface BulkMoveToCartRequest {

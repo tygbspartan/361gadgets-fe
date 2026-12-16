@@ -33,6 +33,13 @@ function offerAsProduct(o: VendorOfferItem): Product {
     offerCount: 1,
     brand: p.brand ? ({ name: p.brand.name, slug: p.brand.slug } as Product["brand"]) : undefined,
     images: p.images.map((img, i) => ({ id: i, imageUrl: img.imageUrl, altText: img.altText, isPrimary: i === 0, displayOrder: i })),
+    // Colours with this seller's stock of each, for the card's colour dots.
+    colors: (p.colors ?? []).map((c, i) => ({
+      ...c,
+      sku: null,
+      displayOrder: i,
+      stockQuantity: o.colorStocks?.find((s) => s.colorId === c.id)?.stockQuantity ?? 0,
+    })),
   } as Product;
 }
 

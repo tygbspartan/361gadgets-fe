@@ -50,6 +50,13 @@ export function buildGuestWishlistItem(product: Product): WishlistItem {
       category: product.category
         ? { id: product.category.id, name: product.category.name, slug: product.category.slug }
         : undefined,
+      colors: product.colors?.map((c) => ({
+        id: c.id,
+        name: c.name,
+        hexCode: c.hexCode,
+        imageUrl: c.imageUrl,
+        stockQuantity: c.stockQuantity,
+      })),
     },
   };
 }

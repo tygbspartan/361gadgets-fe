@@ -30,6 +30,8 @@ export interface VendorOfferItem {
   sponsored: boolean;
   deliveryNote: string | null;
   warrantyNote: string | null;
+  /** This seller's stock per colour. */
+  colorStocks?: { colorId: number; stockQuantity: number }[];
   product: {
     id: number;
     name: string;
@@ -37,6 +39,7 @@ export interface VendorOfferItem {
     brand: { name: string; slug: string } | null;
     category: { name: string; slug: string } | null;
     images: { imageUrl: string; altText: string | null }[];
+    colors?: { id: number; name: string; hexCode: string | null; imageUrl: string | null }[];
   };
 }
 

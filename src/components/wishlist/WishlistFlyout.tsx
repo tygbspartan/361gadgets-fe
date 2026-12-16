@@ -13,6 +13,9 @@ import { useWishlist } from "@/lib/redux/features/wishlist/useWishlist";
 import { useAddToCart } from "@/lib/redux/features/cart/useCart";
 import { Product } from "@/types/product.types";
 import { useToast } from "@/components/ui/ToastStack";
+import ColorDots, { defaultColorId } from "@/components/products/ColorDots";
+import { rs } from "@/lib/utils";
+import type { WishlistItem } from "@/types/wishlist.types";
 
 interface Props {
   open: boolean;
@@ -28,6 +31,11 @@ export default function WishlistFlyout({ open, onClose }: Props) {
 
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [quantities, setQuantities] = useState<Record<number, number>>({});
+  // Colour picked per wishlist item (coloured products need one to go in the
+  // cart); until picked, the first colour in stock.
+  const [colorPicks, setColorPicks] = useState<Record<number, number>>({});
+  const getColorId = (item: WishlistItem) =>
+    colorPicks[item.id] ?? defaultColorId(item.product?.colors) ?? undefined;
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Wishlist state (auth flag + guest items) is client-only, so the server and
@@ -70,6 +78,7 @@ export default function WishlistFlyout({ open, onClose }: Props) {
     if (isGuest) {
       setIsMovingGuest(true);
       try {
+        const failed: string[] = [];
         for (const id of Array.from(selectedIds)) {
           const item = wishlistItems.find((w) => w.id === id);
           if (!item?.product) continue;
@@ -79,20 +88,25 @@ export default function WishlistFlyout({ open, onClose }: Props) {
             originalPrice:
               item.product.originalPrice != null ? Number(item.product.originalPrice) : null,
           } as unknown as Product;
-          await addToCart(p, getQty(id));
-          await removeItem(item);
+          try {
+            await addToCart(p, getQty(id), getColorId(item));
+            await removeItem(item);
+          } catch {
+            failed.push(item.product.name);
+          }
         }
         setSelectedIds(new Set());
+        if (failed.length) setErrorMsg(`Couldn't move to cart: ${failed.join(", ")}`);
       } finally {
         setIsMovingGuest(false);
       }
       return;
     }
 
-    const items = Array.from(selectedIds).map((id) => ({
-      wishlistItemId: id,
-      quantity: getQty(id),
-    }));
+    const items = Array.from(selectedIds).map((id) => {
+      const item = wishlistItems.find((w) => w.id === id);
+      return { wishlistItemId: id, quantity: getQty(id), colorId: item ? getColorId(item) : undefined };
+    });
 
     try {
       const result = await bulkMoveToCart({ items }).unwrap();
@@ -142,7 +156,11 @@ export default function WishlistFlyout({ open, onClose }: Props) {
                 !product ||
                 product.stockQuantity === 0 ||
                 product.stockStatus === "out_of_stock";
+              const colors = product?.colors ?? [];
+              const colorId = getColorId(item) ?? null;
+              // The picked colour's own photo, when it has one.
               const primaryImage =
+                colors.find((c) => c.id === colorId)?.imageUrl ??
                 product?.images?.find((img) => img.isPrimary)?.imageUrl ??
                 product?.images?.[0]?.imageUrl;
               const stock = product?.stockQuantity ?? 0;
@@ -198,6 +216,17 @@ export default function WishlistFlyout({ open, onClose }: Props) {
                       </p>
                     </Link>
 
+                    {/* Colour (needed to move a coloured product to the cart). */}
+                    <ColorDots
+                      colors={colors}
+                      value={colorId}
+                      onChange={(cid) => setColorPicks((prev) => ({ ...prev, [item.id]: cid }))}
+                      moreHref={`${ROUTES.PRODUCT}/${product?.slug}`}
+                      dotClassName="h-3.5 w-3.5"
+                      nameClassName="text-[11px] lg:text-[12px]"
+                      className="mt-2"
+                    />
+
                     {/* Quantity stepper with gaps between boxes */}
                     <div className="flex items-center gap-1.5 mt-3">
                       <button
@@ -250,7 +279,7 @@ export default function WishlistFlyout({ open, onClose }: Props) {
                           isOOS ? "text-ink-3" : "text-foreground"
                         }`}
                       >
-                        Rs. {product?.price ?? "—"}
+                        {product ? rs(product.price) : "—"}
                       </span>
                     </div>
                   </div>

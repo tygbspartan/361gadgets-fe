@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Product } from "@/types/product.types";
 import { useAddToCart } from "@/lib/redux/features/cart/useCart";
 import { useWishlist } from "@/lib/redux/features/wishlist/useWishlist";
@@ -13,10 +13,14 @@ import { useFly } from "@/components/providers/FlyProvider";
 import { useToast } from "@/components/ui/ToastStack";
 import { rs } from "@/lib/utils";
 import AddToCartButton from "@/components/ui/AddToCartButton";
+import ColorDots, { defaultColorId } from "@/components/products/ColorDots";
+import { useHydrated } from "@/hooks/useHydrated";
 
 // How wide a card is drawn, so the browser downloads a photo that size rather
 // than a full-screen one: 2 columns on phones, 3 on tablets, 5–6 on desktop.
 const CARD_SIZES = "(min-width: 1350px) 17vw, (min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw";
+// Colour dots shown on a card before "+N".
+const MAX_DOTS = 5;
 
 interface Props {
   /** For one seller's product (vendor page), pass it with that seller's
@@ -32,7 +36,11 @@ export default function ProductGridCard({ product }: Props) {
   const { isInWishlist, addItem: addToWishlist } = useWishlist();
   const addToCart = useAddToCart();
   const { isCompared, toggle: toggleCompare } = useCompare();
-  const compared = isCompared(product.id);
+  // Wishlist and compare live in the browser (localStorage / the signed-in
+  // session): show the server's "not yet" state until hydration, or the HTML
+  // wouldn't match.
+  const hydrated = useHydrated();
+  const compared = hydrated && isCompared(product.id);
 
   // Inside the card's link: keep the click from navigating to the product.
   const handleCompare = (e: React.MouseEvent) => {
@@ -49,10 +57,17 @@ export default function ProductGridCard({ product }: Props) {
           return a.displayOrder - b.displayOrder;
         })
       : [];
-  const primaryImg = sortedImages[0]?.imageUrl;
-  const hoverImg = sortedImages[1]?.imageUrl ?? primaryImg;
+  // Products sold in colours need one picked before adding (the cart refuses
+  // a line without it). The first colour in stock is picked to start with.
+  const colors = product.colors ?? [];
+  const [colorId, setColorId] = useState<number | null>(() => defaultColorId(colors));
+  const color = colors.find((c) => c.id === colorId);
 
-  const inWishlist = isInWishlist(product.id);
+  // The picked colour's own photo, when it has one, leads the card.
+  const primaryImg = color?.imageUrl ?? sortedImages[0]?.imageUrl;
+  const hoverImg = color?.imageUrl ? sortedImages[0]?.imageUrl ?? primaryImg : sortedImages[1]?.imageUrl ?? primaryImg;
+
+  const inWishlist = hydrated && isInWishlist(product.id);
   // Prices can arrive as strings (decimal columns): compare them as numbers.
   const price = Number(product.price);
   const original = product.originalPrice != null ? Number(product.originalPrice) : null;
@@ -79,16 +94,30 @@ export default function ProductGridCard({ product }: Props) {
   // Returns false when it failed, so the button doesn't say "Added".
   const handleAddToCart = async () => {
     if (isOOS) return false;
+    if (colors.length > 0 && !colorId) {
+      showToast({ icon: "mdi:palette-outline", title: "Pick a colour first", variant: "negative" });
+      return false;
+    }
     const rect = imgRef.current?.getBoundingClientRect();
-    if (rect && primaryImg) flyToCart(rect, primaryImg);
     try {
-      await addToCart(product, 1);
+      await addToCart(product, 1, colorId ?? undefined);
+      // Only once it worked, so a failed add doesn't fly a photo to the cart.
+      if (rect && primaryImg) flyToCart(rect, primaryImg);
       showToast({
         icon: "hugeicons:shopping-cart-check-in-02",
         title: "Added to Cart!",
+        description: color ? `Colour: ${color.name}` : undefined,
         variant: "positive",
       });
-    } catch {
+    } catch (err) {
+      // Say why instead of failing silently (e.g. that colour just sold out).
+      const message = (err as { data?: { message?: string } })?.data?.message;
+      showToast({
+        icon: "mdi:alert-circle-outline",
+        title: "Couldn't add to cart",
+        description: message,
+        variant: "negative",
+      });
       return false;
     }
   };
@@ -129,6 +158,14 @@ export default function ProductGridCard({ product }: Props) {
               <div className="w-full h-full bg-gray-100" />
             )}
             <div className="absolute inset-0 bg-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl" />
+            {/* More than one shop sells it: a tag on the photo (the card's price
+                and button are the cheapest one's; the product page lists all). */}
+            {(product.offerCount ?? 0) > 1 && (
+              <span className="absolute bottom-2 left-2 inline-flex h-5.5 @[13.5rem]:h-7 items-center gap-1 rounded-full border border-ink/10 bg-surface/85 px-1.5 @[13.5rem]:px-2.5 font-inter text-[9px] @[13.5rem]:text-[11px] font-semibold text-foreground shadow-(--elev-1) backdrop-blur">
+                <Icon icon="mdi:storefront-outline" aria-hidden="true" className="h-3 w-3 @[13.5rem]:h-3.5 @[13.5rem]:w-3.5" />
+                {product.offerCount} sellers
+              </span>
+            )}
             {/* White pill rather than the dark theme's white-alpha glass, which
                 vanished against a light product backdrop. */}
             {/* Compare: shown on hover (always on touch screens, and while selected). */}
@@ -168,13 +205,7 @@ export default function ProductGridCard({ product }: Props) {
         </Link>
 
         <Link href={`${ROUTES.PRODUCT}/${product.slug}`} className="mt-2.25">
-          {/* Grey rather than full-strength ink: at 9px this is a secondary label,
-              and the black CTA already carries the emphasis in this card. */}
-          {product.brand?.name && (
-            <p className="font-inter font-medium text-[9px] @[13.5rem]:text-[11px] leading-none uppercase tracking-[0.12em] text-gray-500 mb-1">
-              {product.brand.name}
-            </p>
-          )}
+          {/* No separate brand label: product names already start with the brand. */}
           <p
             title={product.name}
             className="font-montserrat font-normal @[13.5rem]:font-medium text-[12px] @[13.5rem]:text-[16px] leading-[1.2] text-foreground line-clamp-2 hover:text-primary transition-colors"
@@ -188,7 +219,7 @@ export default function ProductGridCard({ product }: Props) {
           {/* Savings keeps its green: discount is one of the states where hue
               still carries meaning in this otherwise monochrome palette. */}
           {hasDiscount && (
-            <span className="mb-1.5 inline-block rounded-md bg-green-700 px-1.5 py-px font-inter font-semibold text-[8px] @[13.5rem]:text-[12px] text-white">
+            <span className="mb-1.5 inline-block rounded-md bg-green-700 px-1.5 py-px font-inter font-semibold text-[8px] @[13.5rem]:text-[12px] lg:text-[11px]! text-white">
               Save {rs(saveAmount)}
             </span>
           )}
@@ -196,10 +227,7 @@ export default function ProductGridCard({ product }: Props) {
               it wraps below. */}
           <div className="flex max-w-full flex-wrap items-baseline gap-x-1 gap-y-1">
             {/* The cheapest in-stock offer, which is what this card's button buys. */}
-            {(product.offerCount ?? 0) > 1 && (
-              <span className="font-inter text-[9px] @[13.5rem]:text-[12px] leading-none text-ink-3">From</span>
-            )}
-            <span className="whitespace-nowrap font-montserrat font-bold text-[13px] @[13.5rem]:text-[19px] leading-none text-foreground">
+            <span className="whitespace-nowrap font-montserrat font-bold text-[13px] @[13.5rem]:text-[19px] lg:text-[17px]! leading-none text-foreground">
               {rs(product.price)}
             </span>
             {hasDiscount && (
@@ -208,14 +236,16 @@ export default function ProductGridCard({ product }: Props) {
               </span>
             )}
           </div>
-          {(product.offerCount ?? 0) > 1 && (
-            <Link
-              href={`${ROUTES.PRODUCT}/${product.slug}#offers-heading`}
-              className="mt-1 block font-inter text-[9px] @[13.5rem]:text-[12px] leading-none text-ink-3 underline-offset-2 hover:text-ink hover:underline"
-            >
-              {product.offerCount} offers
-            </Link>
-          )}
+          <ColorDots
+            colors={colors}
+            value={colorId}
+            onChange={setColorId}
+            max={MAX_DOTS}
+            moreHref={`${ROUTES.PRODUCT}/${product.slug}`}
+            dotClassName="h-3 w-3 @[13.5rem]:h-3.5 @[13.5rem]:w-3.5"
+            nameClassName="text-[10px] @[13.5rem]:text-[12px]"
+            className="mt-2"
+          />
 
           <AddToCartButton
             onAdd={handleAddToCart}
