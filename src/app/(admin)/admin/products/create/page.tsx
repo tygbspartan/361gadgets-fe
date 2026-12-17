@@ -521,12 +521,12 @@ export default function CreateProductPage() {
                   Click to choose files
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  JPEG, PNG, WebP, GIF — max 2 MB each
+                  JPEG, PNG, WebP, AVIF, GIF — max 2 MB each
                 </p>
               </div>
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
+                accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
                 multiple
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 onChange={handleImageChange}

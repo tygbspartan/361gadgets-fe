@@ -734,12 +734,12 @@ export default function EditProductPage() {
                   Click to add images
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  JPEG, PNG, WebP, GIF — max 5 MB each. Uploaded on save.
+                  JPEG, PNG, WebP, AVIF, GIF — max 5 MB each. Uploaded on save.
                 </p>
               </div>
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
+                accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
                 multiple
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 onChange={handleImageChange}

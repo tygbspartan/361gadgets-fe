@@ -222,7 +222,7 @@ export default function AdminSettingsPage() {
                           ref={logoInputRef}
                           id="logoFile"
                           type="file"
-                          accept="image/png,image/jpeg,image/webp"
+                          accept="image/png,image/jpeg,image/webp,image/avif"
                           className="hidden"
                           onChange={async (e) => {
                             const file = e.target.files?.[0];
@@ -271,7 +271,7 @@ export default function AdminSettingsPage() {
                       </div>
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      PNG, JPG or WebP, up to 2 MB. A square image on a plain background works best. It&apos;s
+                      PNG, JPG, WebP or AVIF, up to 2 MB. A square image on a plain background works best. It&apos;s
                       saved straight away.
                     </p>
                     {logoMsg && (

@@ -298,7 +298,7 @@ export default function EditBrandPage() {
           <CardHeader>
             <CardTitle>Brand Logo</CardTitle>
             <CardDescription>
-              Upload a logo image (JPEG, PNG, WebP, GIF — max 5 MB).
+              Upload a logo image (JPEG, PNG, WebP, AVIF, GIF — max 5 MB).
               Uploading a new file replaces the current logo.
             </CardDescription>
           </CardHeader>
@@ -385,7 +385,7 @@ export default function EditBrandPage() {
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
+                accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
                 className="hidden"
                 onChange={handleLogoFileChange}
               />

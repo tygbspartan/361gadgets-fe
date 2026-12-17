@@ -294,7 +294,7 @@ export default function GuideForm({ guide }: { guide?: Guide }) {
             <Upload className="mr-2 h-4 w-4" />
             {currentCover || coverPreview ? "Replace image" : "Upload image"}
           </Button>
-          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={pickCover} />
+          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={pickCover} />
         </CardContent>
       </Card>
 

@@ -212,7 +212,7 @@ export default function CreateVendorPage() {
             <div>
               <Label>Company Logo</Label>
               <p className="text-xs text-gray-500 mb-2 mt-1">
-                Optional. JPEG, PNG, WebP, GIF — max 5 MB.
+                Optional. JPEG, PNG, WebP, AVIF, GIF — max 5 MB.
               </p>
               {logoPreviewUrl ? (
                 <div className="flex items-center gap-3">
@@ -252,7 +252,7 @@ export default function CreateVendorPage() {
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
+                accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
                 className="hidden"
                 onChange={handleLogoFileChange}
               />

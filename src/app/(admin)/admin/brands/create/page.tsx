@@ -195,7 +195,7 @@ export default function CreateBrandPage() {
           <CardHeader>
             <CardTitle>Brand Logo</CardTitle>
             <CardDescription>
-              Upload a logo image (JPEG, PNG, WebP, GIF — max 5 MB)
+              Upload a logo image (JPEG, PNG, WebP, AVIF, GIF — max 5 MB)
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -234,14 +234,14 @@ export default function CreateBrandPage() {
                   Click to upload logo
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  JPEG, PNG, WebP, GIF up to 5 MB
+                  JPEG, PNG, WebP, AVIF, GIF up to 5 MB
                 </p>
               </div>
             )}
             <input
               ref={fileInputRef}
               type="file"
-              accept="image/jpeg,image/png,image/webp,image/gif"
+              accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
               className="hidden"
               onChange={handleLogoFileChange}
             />
