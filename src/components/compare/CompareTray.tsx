@@ -51,7 +51,7 @@ export default function CompareTray() {
                       className="block h-full w-full overflow-hidden rounded-lg border border-ink/10 bg-photo"
                     >
                       {item.imageUrl ? (
-                        <Image src={item.imageUrl} alt={item.name} width={56} height={56} className="h-full w-full object-cover" />
+                        <Image src={item.imageUrl} alt={item.name} width={56} height={56} className="h-full w-full object-contain" />
                       ) : null}
                     </Link>
                     <button

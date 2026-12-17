@@ -151,7 +151,7 @@ export default function ProfileOrdersPage() {
                                     alt={item.productName}
                                     fill
                                     sizes="75px"
-                                    className="object-cover"
+                                    className="object-contain"
                                   />
                                 ) : (
                                   <div className="w-full h-full bg-gray-100" />

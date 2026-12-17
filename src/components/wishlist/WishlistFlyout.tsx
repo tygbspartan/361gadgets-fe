@@ -190,7 +190,7 @@ export default function WishlistFlyout({ open, onClose }: Props) {
                         alt={product?.name ?? "Product"}
                         fill
                         sizes="(min-width: 1024px) 120px, 76px"
-                        className="object-cover"
+                        className="object-contain"
                       />
                     ) : (
                       <div className="w-full h-full bg-gray-100" />

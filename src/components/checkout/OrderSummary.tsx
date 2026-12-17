@@ -94,7 +94,7 @@ export default function OrderSummary({
                       alt={product.name}
                       fill
                       sizes="(min-width: 1024px) 120px, 70px"
-                      className="object-cover"
+                      className="object-contain"
                     />
                   ) : (
                     <div className="w-full h-full bg-gray-100" />

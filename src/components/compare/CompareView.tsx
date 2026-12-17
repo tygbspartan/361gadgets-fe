@@ -233,7 +233,7 @@ export default function CompareView() {
                 </button>
                 <Link href={`${ROUTES.PRODUCT}/${p.slug}`} className="relative mx-auto block aspect-square w-full max-w-36 overflow-hidden rounded-xl bg-photo lg:max-w-48">
                   {img ? (
-                    <Image src={img} alt={p.name} fill sizes="(min-width: 1024px) 192px, 144px" className="object-cover" />
+                    <Image src={img} alt={p.name} fill sizes="(min-width: 1024px) 192px, 144px" className="object-contain" />
                   ) : null}
                 </Link>
                 <Link

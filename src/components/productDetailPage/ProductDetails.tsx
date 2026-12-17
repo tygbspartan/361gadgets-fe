@@ -181,7 +181,7 @@ export default function ProductDetails({
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 88px, 33vw"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </button>
               ))}

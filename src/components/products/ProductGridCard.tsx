@@ -144,14 +144,14 @@ export default function ProductGridCard({ product }: Props) {
                   alt={product.name}
                   fill
                   sizes={CARD_SIZES}
-                  className="object-cover transition-all duration-300 group-hover:opacity-0 group-hover:scale-105"
+                  className="object-contain transition-all duration-300 group-hover:opacity-0 group-hover:scale-105"
                 />
                 <Image
                   src={hoverImg ?? primaryImg}
                   alt={product.name}
                   fill
                   sizes={CARD_SIZES}
-                  className="object-cover scale-105 opacity-0 transition-all duration-300 group-hover:opacity-100"
+                  className="object-contain scale-105 opacity-0 transition-all duration-300 group-hover:opacity-100"
                 />
               </>
             ) : (

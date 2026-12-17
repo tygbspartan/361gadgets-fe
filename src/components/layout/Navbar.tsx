@@ -359,7 +359,7 @@ export default function Navbar() {
                               >
                                 <div className="relative shrink-0 w-10 h-10 border border-line bg-photo overflow-hidden rounded">
                                   {primaryImg ? (
-                                    <Image src={primaryImg} alt={product.name} fill sizes="40px" className="object-cover" />
+                                    <Image src={primaryImg} alt={product.name} fill sizes="40px" className="object-contain" />
                                   ) : (
                                     <div className="w-full h-full bg-gray-100" />
                                   )}

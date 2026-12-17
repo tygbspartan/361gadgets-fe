@@ -201,7 +201,7 @@ function OrderSummaryCard({ order }: { order: Order }) {
           <li key={item.id} className="flex items-center gap-3 py-3 first:pt-0">
             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[3px] border border-border bg-photo">
               {item.productImage && (
-                <Image src={item.productImage} alt={item.productName} fill sizes="56px" className="object-cover" />
+                <Image src={item.productImage} alt={item.productName} fill sizes="56px" className="object-contain" />
               )}
             </div>
             <div className="min-w-0 flex-1">
