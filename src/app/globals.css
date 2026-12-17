@@ -72,8 +72,10 @@
   --color-surface-3: #e9e9e9;
   --color-line: #e5e5e5;
   --color-line-2: #c9c9c9;
-  --color-photo: #f9fafb;
-  --color-photo-2: #f3f4f6;
+  /* Behind product photos: white, so a photo that doesn't fill its box
+     (object-contain, transparent PNG/AVIF) blends into it. */
+  --color-photo: #ffffff;
+  --color-photo-2: #ffffff;
   --color-success: #1b7a3d;
   --color-success-soft: #e7f6ec;
 
