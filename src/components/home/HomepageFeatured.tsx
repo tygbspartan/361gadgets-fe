@@ -30,16 +30,20 @@ function FeaturedCard({ product, index }: { product: Product; index: number }) {
   );
 
   const DetailsBlock = (
-    <div className="order-1 lg:order-0 w-full lg:w-1/2 lg:h-full px-6 lg:px-12 pb-6 md:pt-37 lg:py-0 flex flex-col relative">
-      {/* OUR BEST SELLER — in-flow on mobile, absolutely centered on desktop */}
-      <div className="lg:absolute lg:inset-0 flex items-center justify-center pointer-events-none mt-30 mb-20 pb-4 md:pb-16.25 lg:mt-0 lg:mb-0 lg:pb-0">
+    // Phones and tablets: "contents" dissolves this box so its two parts join
+    // the card's column and can be ordered around the image: title, image,
+    // then name + description. Desktop: a normal half-width column.
+    <div className="contents lg:relative lg:flex lg:h-full lg:w-1/2 lg:flex-col lg:px-12 lg:py-0">
+      {/* OUR BEST SELLER: above the image on phones/tablets, centred in the
+          column on desktop. */}
+      <div className="order-1 lg:order-0 lg:absolute lg:inset-0 flex items-center justify-center pointer-events-none px-6 lg:px-0 mt-16 mb-8 md:mt-24 md:mb-12 lg:mt-0 lg:mb-0">
         <p className="font-inter font-normal text-[27.92px] lg:text-[40px] leading-none text-foreground text-center">
           OUR BEST SELLER
         </p>
       </div>
 
       {/* Bottom row sits above the absolute title */}
-      <div className="lg:mt-auto lg:pb-12.5 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 lg:gap-6 xl:gap-25 relative z-10">
+      <div className="order-3 lg:order-0 px-6 pt-6 pb-10 md:pt-8 lg:px-0 lg:pt-0 lg:mt-auto lg:pb-12.5 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 lg:gap-6 xl:gap-25 relative z-10">
         {/* Bottom-left: name + description */}
         <div className="min-w-0 flex-1">
           <p className="font-montserrat font-normal text-[16px] md:text-[20px] lg:text-[22px] xl:text-[24px] leading-tight tracking-wide uppercase text-foreground pb-2 border-b border-(--hairline-strong)">
