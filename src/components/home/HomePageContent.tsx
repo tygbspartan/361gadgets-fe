@@ -43,8 +43,8 @@ export default function HomePageContent({ data }: { data: HomeData }) {
         <SpecialOffers products={data.specialOffers} />
       </div>
 
-      {/* Homepage Featured ("Our best seller" card) — 20px below special offers */}
-      <div className="mt-5">
+      {/* Homepage Featured ("Our best seller" card) — 70px below special offers, like every other section */}
+      <div className="mt-17.5">
         <HomepageFeatured products={data.spotlight} />
       </div>
 
