@@ -33,6 +33,8 @@ interface Props {
   // Seconds left before Apply can be used again (0 = no cooldown).
   applyCooldown: number;
   isCheckingOut: boolean;
+  // A cart change is still saving, so items and totals are about to change.
+  isUpdating?: boolean;
   onDiscountCodeChange: (val: string) => void;
   onApplyDiscount: () => void;
   onRemoveDiscount: () => void;
@@ -52,22 +54,29 @@ export default function OrderSummary({
   isValidatingDiscount,
   applyCooldown,
   isCheckingOut,
+  isUpdating = false,
   onDiscountCodeChange,
   onApplyDiscount,
   onRemoveDiscount,
   onCheckout,
 }: Props) {
   return (
-    <div className="border border-line rounded-lg p-6 flex flex-col gap-5">
+    <div className="border border-line rounded-lg p-6 flex flex-col gap-5" aria-busy={isUpdating}>
       {/* Header */}
-      <div>
+      <div className="flex items-center justify-between gap-3">
         <h2 className="font-montserrat font-semibold text-[18px] lg:text-[20px] leading-none text-ink">
           Order Summary
         </h2>
+        {isUpdating && (
+          <span role="status" className="flex items-center gap-1.5 font-inter text-[11px] lg:text-[13px] leading-none text-ink-2">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            Updating…
+          </span>
+        )}
       </div>
 
       {/* Items */}
-      <div className="flex flex-col">
+      <div className={`flex flex-col transition-opacity duration-200 ${isUpdating ? "opacity-40" : ""}`}>
         {checkoutItems.map((item) => {
           const product = item.product;
           if (!product) return null;
@@ -224,7 +233,7 @@ export default function OrderSummary({
       </div>
 
       {/* Price Breakdown */}
-      <div className="flex flex-col gap-2.5 pb-4 border-b border-line-2">
+      <div className={`flex flex-col gap-2.5 pb-4 border-b border-line-2 transition-opacity duration-200 ${isUpdating ? "opacity-40" : ""}`}>
         <div className="flex justify-between items-center">
           <span className="font-inter font-medium text-[11px] lg:text-[16px] leading-none text-ink-2">
             Sub-Total
@@ -252,7 +261,7 @@ export default function OrderSummary({
       </div>
 
       {/* Total */}
-      <div className="flex justify-between items-center -mt-2.5">
+      <div className={`flex justify-between items-center -mt-2.5 transition-opacity duration-200 ${isUpdating ? "opacity-40" : ""}`}>
         <span className="font-inter lg:font-montserrat font-bold text-[12px] lg:text-[20px] leading-none text-ink">
           Total
         </span>
@@ -277,8 +286,8 @@ export default function OrderSummary({
       {/* Place Order */}
       <button
         onClick={onCheckout}
-        disabled={isCheckingOut}
-        data-cursor-disabled="Placing order…"
+        disabled={isCheckingOut || isUpdating}
+        data-cursor-disabled={isCheckingOut ? "Placing order…" : "Updating your order…"}
         className="-mt-2.5 w-full bg-primary text-primary-foreground font-inter font-medium text-[10px] lg:text-base leading-none lg:leading-6 uppercase rounded-[3px] h-6 lg:h-auto px-2 lg:px-2.5 py-0 lg:py-1.5 flex items-center justify-center gap-2.5 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-(--primary-hover) active:bg-(--primary-active) transition-colors"
       >
         {isCheckingOut ? (

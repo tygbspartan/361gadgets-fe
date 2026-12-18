@@ -122,3 +122,6 @@ export const ESEWA_QR_CODE = "/qr.jpg";
 // sessionStorage key: the cart line ids ticked in the cart, read by checkout.
 // Cleared once the order is placed.
 export const CHECKOUT_SELECTION_KEY = "checkoutCartItemIds";
+// Window event fired after the cart writes a new selection. Going to checkout
+// while already on it doesn't remount the page, so it listens for this instead.
+export const CHECKOUT_SELECTION_EVENT = "checkout-selection-change";

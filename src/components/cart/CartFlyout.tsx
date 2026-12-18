@@ -7,12 +7,12 @@ import EmptyState from "@/components/ui/EmptyState";
 import ListSkeleton from "@/components/skeletons/ListSkeleton";
 import ResponsiveFlyout from "@/components/ui/ResponsiveFlyout";
 import { Icon } from "@iconify/react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/lib/redux/features/cart/useCart";
 import { useToast } from "@/components/ui/ToastStack";
 import { CartItem } from "@/types/cart.types";
 import { ROUTES } from "@/constants/routes";
-import { CHECKOUT_SELECTION_KEY } from "@/constants/checkout";
+import { CHECKOUT_SELECTION_EVENT, CHECKOUT_SELECTION_KEY } from "@/constants/checkout";
 import ColorTag from "@/components/ui/ColorTag";
 import { rs } from "@/lib/utils";
 
@@ -23,11 +23,19 @@ interface Props {
 
 export default function CartFlyout({ open, onClose }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
 
   const { items: cartItems, isLoading, updateQuantity, removeItem } = useCart();
   const { showToast } = useToast();
 
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  // Opened on checkout: the ticked ids it started with (sorted, joined), and
+  // whether a quantity changed or a line was removed since. Checkout stays
+  // disabled until something differs, as nothing would change otherwise.
+  // null = opened elsewhere, so no such gate.
+  const [baseline, setBaseline] = useState<string | null>(null);
+  const [edited, setEdited] = useState(false);
+  const selectionKey = (ids: Iterable<number>) => [...ids].sort((a, b) => a - b).join(",");
   const [localQuantities, setLocalQuantities] = useState<Record<number, number>>({});
 
   // Cart state (auth flag + guest items) is client-only, so SSR and the first
@@ -48,9 +56,30 @@ export default function CartFlyout({ open, onClose }: Props) {
     });
   }, [cartItems]);
 
-  // Clear selection when flyout closes
+  // Clear selection when the flyout closes. Opened on the checkout page, it
+  // starts with the lines checkout is showing already ticked: the stored
+  // selection, or every buyable line when checkout was opened directly.
   useEffect(() => {
-    if (!open) setSelectedIds(new Set());
+    setEdited(false);
+    setBaseline(null);
+    if (!open) {
+      setSelectedIds(new Set());
+      return;
+    }
+    if (pathname !== ROUTES.CHECKOUT) return;
+    const buyable = cartItems.filter((i) => !i.unavailable && (i.product?.stockQuantity ?? 0) > 0);
+    let stored: number[] = [];
+    try {
+      const parsed = JSON.parse(sessionStorage.getItem(CHECKOUT_SELECTION_KEY) ?? "null");
+      if (Array.isArray(parsed)) stored = parsed.filter((n): n is number => typeof n === "number");
+    } catch {
+      /* unreadable: treat as no selection */
+    }
+    const ids = stored.length > 0 ? buyable.filter((i) => stored.includes(i.id)) : buyable;
+    setSelectedIds(new Set(ids.map((i) => i.id)));
+    setBaseline(selectionKey(ids.map((i) => i.id)));
+    // Only on open: later cart refetches mustn't undo the shopper's ticks.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   const getQty = (item: CartItem) => localQuantities[item.id] ?? item.quantity;
@@ -83,6 +112,7 @@ export default function CartFlyout({ open, onClose }: Props) {
     if (next === current) return;
 
     setLocalQuantities((prev) => ({ ...prev, [item.id]: next }));
+    setEdited(true);
     try {
       await updateQuantity(item, next);
     } catch {
@@ -99,11 +129,14 @@ export default function CartFlyout({ open, onClose }: Props) {
     0
   );
 
+  const unchanged = baseline !== null && !edited && selectionKey(selectedIds) === baseline;
+
   const handleCheckout = () => {
     sessionStorage.setItem(
       CHECKOUT_SELECTION_KEY,
       JSON.stringify(Array.from(selectedIds))
     );
+    window.dispatchEvent(new Event(CHECKOUT_SELECTION_EVENT));
     onClose();
     router.push(ROUTES.CHECKOUT);
   };
@@ -277,6 +310,7 @@ export default function CartFlyout({ open, onClose }: Props) {
                         onClick={async () => {
                           try {
                             await removeItem(item);
+                            setEdited(true);
                             showToast({ icon: "proicons:delete", title: "Removed from Cart!", variant: "negative" });
                           } catch {}
                         }}
@@ -331,8 +365,8 @@ export default function CartFlyout({ open, onClose }: Props) {
           {/* Checkout button */}
           <button
             onClick={handleCheckout}
-            disabled={selectedIds.size === 0}
-            data-cursor-disabled="Select items first"
+            disabled={selectedIds.size === 0 || unchanged}
+            data-cursor-disabled={selectedIds.size === 0 ? "Select items first" : "No changes to checkout"}
             className="w-full bg-primary text-primary-foreground font-inter font-medium text-[10px] lg:text-base leading-none lg:leading-6 uppercase rounded-[3px] h-6 lg:h-auto px-2 lg:px-2.5 py-0 lg:py-1.5 flex items-center justify-center hover:bg-(--primary-hover) active:bg-(--primary-active) transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             CHECKOUT

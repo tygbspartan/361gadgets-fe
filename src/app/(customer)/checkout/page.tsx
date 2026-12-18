@@ -23,6 +23,7 @@ import {
   VALLEY_DISTRICTS,
   normalizeNepalPhone,
   CHECKOUT_SELECTION_KEY,
+  CHECKOUT_SELECTION_EVENT,
 } from "@/constants/checkout";
 import { useGetPublicSettingsQuery } from "@/lib/redux/features/settings/settingsApi";
 import OrderSummary from "@/components/checkout/OrderSummary";
@@ -33,7 +34,7 @@ export default function CheckoutPage() {
   const dispatch = useDispatch();
   const { user } = useSelector((state: RootState) => state.auth);
 
-  const { items: cartItems, isLoading: cartLoading, isGuest } = useCart();
+  const { items: cartItems, isLoading: cartLoading, isGuest, isSyncing } = useCart();
 
   const [checkout, { isLoading: isCheckingOut }] = useCheckoutMutation();
 
@@ -72,15 +73,30 @@ export default function CheckoutPage() {
   // Kept in sessionStorage until the order is placed, so a refresh keeps the
   // same selection instead of falling back to the whole cart.
   useEffect(() => {
-    const stored = sessionStorage.getItem(CHECKOUT_SELECTION_KEY);
-    let ids: number[] | null = null;
-    try {
-      const parsed = stored ? JSON.parse(stored) : null;
-      if (Array.isArray(parsed)) ids = parsed.filter((n): n is number => typeof n === "number");
-    } catch {
-      /* unreadable: treat as no selection */
-    }
-    setCartItemIds(ids);
+    const readSelection = () => {
+      const stored = sessionStorage.getItem(CHECKOUT_SELECTION_KEY);
+      let ids: number[] | null = null;
+      try {
+        const parsed = stored ? JSON.parse(stored) : null;
+        if (Array.isArray(parsed)) ids = parsed.filter((n): n is number => typeof n === "number");
+      } catch {
+        /* unreadable: treat as no selection */
+      }
+      return ids;
+    };
+    setCartItemIds(readSelection());
+
+    // Checking out from the cart while already here doesn't remount this
+    // page, so pick up the new selection from the cart's event. A discount
+    // applied earlier was priced for the old items, so it's dropped.
+    const onSelectionChange = () => {
+      setCartItemIds(readSelection());
+      setAppliedDiscount(null);
+      setDiscountError("");
+      idempotencyKeyRef.current = null;
+    };
+    window.addEventListener(CHECKOUT_SELECTION_EVENT, onSelectionChange);
+    return () => window.removeEventListener(CHECKOUT_SELECTION_EVENT, onSelectionChange);
   }, []);
 
   useEffect(() => {
@@ -203,6 +219,8 @@ export default function CheckoutPage() {
   };
 
   const handleCheckout = async () => {
+    // The summary is about to change (a cart edit is still saving).
+    if (isSyncing) return;
     for (const item of checkoutItems) {
       if (!item.product) continue;
       if (item.product.stockQuantity === 0) { toastError(`${item.product.name} is out of stock`); return; }
@@ -331,6 +349,7 @@ export default function CheckoutPage() {
             isValidatingDiscount={isValidatingDiscount}
             applyCooldown={applyCooldown}
             isCheckingOut={isCheckingOut}
+            isUpdating={isSyncing}
             onDiscountCodeChange={setDiscountCode}
             onApplyDiscount={handleApplyDiscount}
             onRemoveDiscount={handleRemoveDiscount}

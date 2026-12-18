@@ -18,6 +18,9 @@ import {
 
 const EMPTY: CartItem[] = [];
 
+// Cart writes whose result the cart only shows after the follow-up refetch.
+const CART_WRITES = new Set(["addToCart", "updateCartItem", "removeFromCart", "clearCart", "mergeCart"]);
+
 /**
  * Just the "add to cart" action, for components that never show the cart
  * (product cards, the product page, compare, wishlist). Unlike useCart it
@@ -54,9 +57,16 @@ export function useCart() {
   const isAuthenticated = useSelector((s: RootState) => s.auth.isAuthenticated);
   const guestItems = useSelector((s: RootState) => s.guestCart.items);
 
-  const { data: serverItems = EMPTY, isLoading } = useGetCartQuery(undefined, {
+  const { data: serverItems = EMPTY, isLoading, isFetching } = useGetCartQuery(undefined, {
     skip: !isAuthenticated,
   });
+  // A write is in flight anywhere in the app (mutation state is per hook, so
+  // read the store). Returns a boolean, so it only re-renders when it flips.
+  const writePending = useSelector((s: RootState) =>
+    Object.values(s.cartApi.mutations).some(
+      (m) => m?.status === "pending" && CART_WRITES.has(m.endpointName ?? "")
+    )
+  );
   const addItem = useAddToCart();
   const [updateCartItem] = useUpdateCartItemMutation();
   const [removeFromCart] = useRemoveFromCartMutation();
@@ -82,6 +92,9 @@ export function useCart() {
   return {
     items,
     isLoading: isAuthenticated ? isLoading : false,
+    // Signed in: a change is saving or the cart is reloading, so what's shown
+    // may be about to change. Guest carts update instantly, so never.
+    isSyncing: isAuthenticated && !isLoading && (writePending || isFetching),
     isGuest: !isAuthenticated,
     addItem,
     updateQuantity,
