@@ -8,6 +8,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { getVendors, vendorName } from "@/lib/server/vendors";
 import { AuthorisedBadge } from "@/components/productDetailPage/ProductOffers";
 import { ROUTES } from "@/constants/routes";
+import BecomeSellerBanner from "@/components/sellers/BecomeSellerBanner";
 
 // Directory of sellers on 361 Gadgets. Filters and pages come from the URL.
 type SP = Record<string, string | string[] | undefined>;
@@ -139,6 +140,8 @@ export default async function VendorsPage({ searchParams }: { searchParams: Prom
           )}
         </>
       )}
+
+      <BecomeSellerBanner className="mt-12" />
     </div>
   );
 }

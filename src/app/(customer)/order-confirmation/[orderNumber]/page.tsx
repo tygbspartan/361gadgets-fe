@@ -108,7 +108,7 @@ export default function OrderConfirmationPage() {
 
           <p className="mt-8 border-t border-border pt-5 font-inter text-[13px] leading-relaxed text-muted-foreground">
             Questions about your order? Email{" "}
-            <a href={`mailto:${CONTACT.email}`} className="text-ink underline underline-offset-2 hover:text-(--brand-accent)">
+            <a href={`mailto:${CONTACT.email}`} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 hover:text-(--brand-accent)">
               {CONTACT.email}
             </a>{" "}
             or call{" "}

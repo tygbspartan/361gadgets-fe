@@ -1,7 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { BRAND, CONTACT, SOCIAL_LINKS as SOCIALS } from "@/config/brand";
 import FooterSitemap from "@/components/layout/FooterSitemap";
+import { ROUTES } from "@/constants/routes";
+import { BECOME_SELLER_ID } from "@/components/sellers/BecomeSellerBanner";
 
 /* The studio that built the site, credited in the bottom bar. */
 const FIBISPACE_URL = "https://fibispace.com";
@@ -57,12 +60,25 @@ export default function Footer() {
               </p>
               <a
                 href={`mailto:${CONTACT.email}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-cursor="Email us"
                 className="mx-auto block w-fit transition-colors hover:text-white md:mx-0"
               >
                 {CONTACT.email}
               </a>
             </address>
+
+            {/* For shops: jumps to the "Want to become a seller?" block on /contact */}
+            <p className="mt-8 font-inter text-base short:mt-5">
+              Want to become a seller?{" "}
+              <Link
+                href={`${ROUTES.CONTACT}#${BECOME_SELLER_ID}`}
+                className="whitespace-nowrap font-medium text-white underline underline-offset-4 transition-opacity hover:opacity-70"
+              >
+                Sell on 361 Gadgets
+              </Link>
+            </p>
           </section>
 
           <div className="space-y-10 short:space-y-6">

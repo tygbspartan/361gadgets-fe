@@ -7,6 +7,7 @@ import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 import JsonLd from "@/components/seo/JsonLd";
 import { CONTACT, SOCIAL_LINKS } from "@/config/brand";
 import { ROUTES } from "@/constants/routes";
+import BecomeSellerBanner, { BECOME_SELLER_ID } from "@/components/sellers/BecomeSellerBanner";
 
 export const metadata: Metadata = publicPage({
   title: "Contact 361 Gadgets: Phone, Email & Address in Kathmandu",
@@ -68,7 +69,7 @@ export default function ContactPage() {
           <Mail className="h-5 w-5 text-(--brand-accent)" aria-hidden />
           <h2 className={`mt-3 ${label}`}>Email us</h2>
           <p className={body}>For order questions, returns and anything in writing.</p>
-          <a href={`mailto:${CONTACT.email}`} className={`${actionLink} break-all`}>
+          <a href={`mailto:${CONTACT.email}`} target="_blank" rel="noopener noreferrer" className={`${actionLink} break-all`}>
             {CONTACT.email}
           </a>
         </li>
@@ -98,6 +99,9 @@ export default function ContactPage() {
           )}
         </li>
       </ul>
+
+      {/* For shops: the footer's "Sell on 361 Gadgets" link lands here */}
+      <BecomeSellerBanner id={BECOME_SELLER_ID} className="mt-10" />
 
       {/* Socials */}
       <section className="mx-auto mt-10 max-w-5xl text-center" aria-labelledby="follow-heading">
